@@ -290,6 +290,17 @@
             },
           },
         {%- endif -%}
+        {%- if site.threads_username -%}
+          {
+            id: 'socials-threads',
+            title: 'Threads',
+            description: '',
+            section: 'Socials',
+            handler: () => {
+              window.open("https://www.threads.net/@{{ site.threads_username }}", "_blank");
+            },
+          },
+        {%- endif -%}
         {%- if site.x_username -%}
           {
             id: 'socials-x',

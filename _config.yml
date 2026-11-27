@@ -98,6 +98,7 @@ semanticscholar_id: # your Semantic Scholar ID
 spotify_id: # your spotify id
 stackoverflow_id: # your stackoverflow id
 telegram_username: # your Telegram user name
+threads_username: kwfmax_ # your Threads handle (threads.net/@<threads_username>)
 unsplash_id: # your unsplash id
 wechat_qr: # filename of your wechat qr-code saved as an image (e.g., wechat-qr.png if saved to assets/img/wechat-qr.png)
 whatsapp_number: # your WhatsApp number (full phone number in international format. Omit any zeroes, brackets, or dashes when adding the phone number in international format.)
@@ -128,8 +129,8 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: Max Academic Page # blog_name will be displayed in your blog page
-blog_description: A page to know about the research of Max working on
+blog_name: Philosophy Blog # blog_name will be displayed in your blog page
+blog_description: Notes and reflections on philosophy.
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 
@@ -163,9 +164,10 @@ disqus_shortname: al-folio # put your disqus shortname
 # External sources.
 # If you have blog posts published on medium.com or other external sources,
 # you can display them in your blog by adding a link to the RSS feed.
-external_sources:
-  - name: Vines Blog
-    rss_url: https://vinesmsuic.github.io/atom.xml
+# (Vines' Log is linked separately on the about page; this blog holds only native posts.)
+external_sources: []
+#  - name: Vines Blog
+#    rss_url: https://vinesmsuic.github.io/atom.xml
 
 # -----------------------------------------------------------------------------
 # Collections
@@ -286,8 +288,8 @@ jekyll-archives:
     tag: "/blog/tag/:name/"
     category: "/blog/category/:name/"
 
-display_tags: ["formatting", "images", "links", "math", "code", "blockquotes"] # these tags will be displayed on the front page of your blog
-display_categories: ["external-services"] # these categories will be displayed on the front page of your blog
+display_tags: [] # these tags will be displayed on the front page of your blog
+display_categories: [] # these categories will be displayed on the front page of your blog
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar
