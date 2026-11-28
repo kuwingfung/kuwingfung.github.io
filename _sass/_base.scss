@@ -760,6 +760,13 @@ footer.sticky-bottom {
 
       .badges {
         padding-bottom: 0.5rem;
+        > a {
+          display: inline-block;
+          margin-right: 0.45rem;
+          img {
+            vertical-align: middle;
+          }
+        }
         span {
           display: inline-block;
           color: $black-color;
@@ -1133,4 +1140,88 @@ ninja-keys::part(ninja-input) {
 }
 ninja-keys::part(ninja-input-wrapper) {
   background: var(--global-bg-color);
+}
+
+// Shield-style link badges for papers (arXiv, website, code stars, citations):
+// rounded pills with a border and colored background.
+.paper-badge {
+  --pb-label-bg: #555;
+  --pb-color: #555;
+  --pb-border: #3d3d3d;
+  --pb-count-text: #fff;
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1;
+  border: 1px solid var(--pb-border);
+  border-radius: 999px;
+  overflow: hidden;
+  text-decoration: none;
+  margin: 0 0.5rem 0.45rem 0;
+  transition:
+    filter 0.15s ease,
+    transform 0.15s ease;
+
+  .pb-label,
+  .pb-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.32rem 0.65rem;
+  }
+  .pb-label {
+    background: var(--pb-label-bg);
+    color: #fff;
+  }
+  .pb-count,
+  .pb-count span,
+  .pb-count i {
+    color: var(--pb-count-text) !important;
+  }
+  .pb-count {
+    background: var(--pb-color);
+    border-left: 1px solid var(--pb-border);
+    font-weight: 600;
+  }
+  .pb-count[hidden] {
+    display: none;
+  }
+  .fa-star {
+    font-size: 0.85em;
+  }
+  &:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+
+  &.pb-arxiv {
+    --pb-color: #b31b1b;
+    --pb-border: #7f1313;
+  }
+  &.pb-web {
+    --pb-label-bg: #0969da;
+    --pb-border: #0550ae;
+  }
+  &.pb-code {
+    --pb-label-bg: #24292f;
+    --pb-color: #f2c94c;
+    --pb-border: #24292f;
+    --pb-count-text: #24292f;
+  }
+  &.pb-cite {
+    --pb-color: #4285f4;
+    --pb-border: #2a62c4;
+  }
+}
+
+// Dark mode: lighter borders so pills stand off the page background.
+html[data-theme="dark"] .paper-badge {
+  --pb-border: #8b8b8b;
+  &.pb-code {
+    --pb-label-bg: #3a4048;
+    --pb-border: #8b8b8b;
+  }
 }

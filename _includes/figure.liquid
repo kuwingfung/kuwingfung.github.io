@@ -62,6 +62,13 @@
       {% endif %}
       {% if include.zoomable %}
         data-zoomable
+        {% comment %} Zoom into the largest generated rendition instead of the small srcset pick. {% endcomment %}
+        {% if site.imagemagick.enabled and site.imagemagick.widths.size > 0 %}
+          {% assign zoom_width = site.imagemagick.widths | last %}
+          data-zoom-src="{{ img_path | relative_url }}-{{ zoom_width }}.webp"
+        {% else %}
+          data-zoom-src="{{ include.path | relative_url }}"
+        {% endif %}
       {% endif %}
       {% if include.loading %}
         loading="{{ include.loading }}"

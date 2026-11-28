@@ -44,8 +44,26 @@
     </div>
   {% endif %}
 
+  {% comment %} Work out the site owner's authorship role (first / co-first / last) for filtering. {% endcomment %}
+  {% assign self_pos = 0 %}
+  {% assign self_star = false %}
+  {% assign prev_all_star = true %}
+  {% for author in entry.author_array %}
+    {% assign a_last = author.last | remove: '¶' | remove: '&' | remove: '*' | remove: '†' | remove: '^' %}
+    {% if self_pos == 0 %}
+      {% if site.scholar.last_name contains a_last and site.scholar.first_name contains author.first %}
+        {% assign self_pos = forloop.index %}
+        {% if author.last contains '*' %}{% assign self_star = true %}{% endif %}
+      {% else %}
+        {% unless author.last contains '*' %}{% assign prev_all_star = false %}{% endunless %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+  {% assign n_authors = entry.author_array | size %}
+  {% capture author_role %}{% if self_pos == 1 %}first {% elsif self_pos > 1 and self_star and prev_all_star %}cofirst {% endif %}{% if self_pos > 1 and self_pos == n_authors %}last{% endif %}{% endcapture %}
+  {% assign author_role = author_role | strip %}
   <!-- Entry bib key -->
-  <div id="{{entry.key}}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
+  <div id="{{entry.key}}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}"{% if entry.category %} data-category="{{ entry.category }}"{% endif %}{% if author_role != "" %} data-author-role="{{ author_role }}"{% endif %}>
     <!-- Title -->
     <div class="title">{{ entry.title }}</div>
     <!-- Author -->
@@ -170,6 +188,16 @@
       {{ entry.note | strip }}
     </div>
 
+    {% comment %} Badges: GitHub stars for the code repo, Google Scholar citation count. {% endcomment %}
+    {% assign gh_repo = nil %}
+    {% if entry.code contains 'github.com/' %}
+      {% assign gh_parts = entry.code | split: 'github.com/' | last | split: '/' %}
+      {% assign gh_repo = gh_parts[0] | append: '/' | append: gh_parts[1] %}
+    {% endif %}
+    {% assign show_scholar = false %}
+    {% if site.enable_publication_badges.google_scholar and entry.google_scholar_id %}
+      {% assign show_scholar = true %}
+    {% endif %}
     <!-- Links/Buttons -->
     <div class="links">
       {% if entry.award %}
@@ -181,10 +209,10 @@
         <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
       {% endif %}
       {% if entry.arxiv %}
-        <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
-      {% endif %}
-      {% if entry.bibtex_show %}
-        <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
+        <a class="paper-badge pb-arxiv" href="https://arxiv.org/abs/{{ entry.arxiv }}" title="arXiv:{{ entry.arxiv }}">
+          <span class="pb-label"><i class="ai ai-arxiv"></i> arXiv</span>
+          <span class="pb-count">{{ entry.arxiv }}</span>
+        </a>
       {% endif %}
       {% if entry.html %}
         {% if entry.html contains '://' %}
@@ -216,7 +244,9 @@
         <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" role="button">Blog</a>
       {% endif %}
       {% if entry.code %}
-        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button">Code</a>
+        {% unless entry.code contains 'github.com/' %}
+          <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button">Code</a>
+        {% endunless %}
       {% endif %}
       {% if entry.poster %}
         {% if entry.poster contains '://' %}
@@ -233,67 +263,36 @@
         {% endif %}
       {% endif %}
       {% if entry.website %}
-        <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button">Website</a>
+        <a class="paper-badge pb-web" href="{{ entry.website }}" title="Project page">
+          <span class="pb-label"><i class="fa-solid fa-globe"></i> Website</span>
+        </a>
+      {% endif %}
+      {% if gh_repo %}
+        <a class="paper-badge pb-code" href="{{ entry.code }}" title="Code on GitHub">
+          <span class="pb-label"><i class="fa-brands fa-github"></i> Code</span>
+          <span class="pb-count" data-gh-stars="{{ gh_repo }}" hidden><i class="fa-solid fa-star"></i> <span class="pb-n"></span></span>
+        </a>
+      {% endif %}
+      {% if show_scholar %}
+        {% capture citation_count %}{% google_scholar_citations site.scholar_userid entry.google_scholar_id %}{% endcapture %}
+        {% assign citation_count = citation_count | strip %}
+        {% comment %} Only show the citation badge once a paper has been cited. {% endcomment %}
+        {% assign show_citations = true %}
+        {% if citation_count == "0" or citation_count == "N/A" or citation_count == "" %}
+          {% assign show_citations = false %}
+        {% endif %}
+        {% if show_citations %}
+          <a
+            class="paper-badge pb-cite"
+            href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.scholar_userid }}&citation_for_view={{ site.scholar_userid }}:{{ entry.google_scholar_id }}"
+            title="Citations on Google Scholar"
+          >
+            <span class="pb-label"><i class="ai ai-google-scholar"></i> Citations</span>
+            <span class="pb-count">{{ citation_count }}</span>
+          </a>
+        {% endif %}
       {% endif %}
     </div>
-    {% if site.enable_publication_badges %}
-      {% assign entry_has_altmetric_badge = entry.altmetric or entry.doi or  entry.eprint or entry.pmid or entry.isbn %}
-      {% assign entry_has_dimensions_badge = entry.dimensions or entry.doi or entry.pmid %}
-      {% assign entry_has_google_scholar_badge = entry.google_scholar_id %}
-      {% if entry_has_altmetric_badge or entry_has_dimensions_badge or entry_has_google_scholar_badge %}
-        <div class="badges">
-          {% if site.enable_publication_badges.altmetric and entry_has_altmetric_badge %}
-            <span
-              class="altmetric-embed"
-              data-hide-no-mentions="true"
-              data-hide-less-than="15"
-              data-badge-type="2"
-              data-badge-popover="right"
-              {% if entry.eprint %}
-                data-arxiv-id="{{ entry.eprint }}"
-              {% elsif entry.doi %}
-                data-doi="{{ entry.doi }}"
-              {% elsif entry.altmetric %}
-                data-altmetric-id="{{ entry.altmetric }}"
-              {% elsif entry.pmid %}
-                data-pmid="{{ entry.pmid }}"
-              {% elsif entry.isbn %}
-                data-isbn="{{ entry.isbn }}"
-              {% endif %}
-            ></span>
-          {% endif %}
-          {% if site.enable_publication_badges.dimensions and entry_has_dimensions_badge %}
-            <span
-              class="__dimensions_badge_embed__"
-              {% if entry.doi %}
-                data-doi="{{ entry.doi }}"
-              {% else %}
-                data-pmid="{{ entry.pmid }}"
-              {% else %}
-                data-id="{{ entry.dimensions }}"
-              {% endif %}
-              data-hide-zero-citations="true"
-              data-style="small_rectangle"
-              data-legend="hover-right"
-              style="margin-bottom: 3px;"
-            ></span>
-          {% endif %}
-          {% if site.enable_publication_badges.google_scholar and entry_has_google_scholar_badge %}
-            <a
-              href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.scholar_userid }}&citation_for_view={{ site.scholar_userid }}:{{ entry.google_scholar_id }}"
-              aria-label="Google Scholar link"
-              role="button"
-            >
-              <img
-                src="https://img.shields.io/badge/scholar-{% google_scholar_citations site.scholar_userid entry.google_scholar_id %}-4285F4?logo=googlescholar&labelColor=beige"
-                alt="{% google_scholar_citations site.scholar_userid entry.google_scholar_id %} Google Scholar citations"
-              >
-            </a>
-          {% endif %}
-        </div>
-      {% endif %}
-    {% endif %}
-
     {% if entry.award %}
       <!-- Hidden Award block -->
       <div class="award hidden d-print-inline">

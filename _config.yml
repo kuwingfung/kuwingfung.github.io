@@ -336,6 +336,8 @@ filtered_bibtex_keywords:
     arxiv,
     award,
     award_name,
+    category,
+    summary,
     bibtex_show,
     blog,
     code,
@@ -389,7 +391,7 @@ imagemagick:
     - ".tiff"
     - ".gif"
   output_formats:
-    webp: "-resize 800x"
+    webp: "-quality 85"
 
 # Lazy loading images
 #   If you enable lazy loading, all images will add the loading="lazy" attribute.
