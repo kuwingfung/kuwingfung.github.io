@@ -7,17 +7,8 @@ module Helpers
 end
 
 module Jekyll
-  # {% google_scholar_citations scholar_id article_id %}
-  #
-  # Renders the "Cited by" count of one article. Counts are read from the
-  # author's Scholar profile page (one request per build, cached), because
-  # Scholar redirects automated requests for individual article pages.
-  # Renders "N/A" when the count cannot be determined.
   class GoogleScholarCitationsTag < Liquid::Tag
-    Profiles = {}
-
-    USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 " \
-                 "(KHTML, like Gecko) Chrome/120.0 Safari/537.36".freeze
+    Citations = { }
 
     def initialize(tag_name, params, tokens)
       super
@@ -26,39 +17,60 @@ module Jekyll
       @article_id = splitted[1]
     end
 
-    def self.profile_counts(scholar_id)
-      return Profiles[scholar_id] if Profiles.key?(scholar_id)
-
-      counts = {}
-      begin
-        url = "https://scholar.google.com/citations?user=#{scholar_id}&hl=en&cstart=0&pagesize=100"
-        doc = Nokogiri::HTML(URI.open(url, "User-Agent" => USER_AGENT, read_timeout: 20))
-        doc.css("tr.gsc_a_tr").each do |row|
-          link = row.at_css("a.gsc_a_at")
-          article = link && link["href"].to_s[/citation_for_view=[^:]+:([\w-]+)/, 1]
-          next unless article
-          cell = row.at_css("td.gsc_a_c")
-          cited = cell && cell.text.strip[/\A\d[\d,]*/]
-          counts[article] = cited ? cited.delete(",").to_i : 0
-        end
-        Jekyll.logger.info "Scholar:", "fetched #{counts.size} citation counts for #{scholar_id}"
-      rescue StandardError => e
-        Jekyll.logger.warn "Scholar:", "could not fetch profile #{scholar_id}: #{e.class} - #{e.message}"
-      end
-      Profiles[scholar_id] = counts
-    end
-
     def render(context)
       article_id = context[@article_id.strip]
       scholar_id = context[@scholar_id.strip]
-      counts = GoogleScholarCitationsTag.profile_counts(scholar_id)
-      return "N/A" unless counts.key?(article_id)
+      article_url = "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=#{scholar_id}&citation_for_view=#{scholar_id}:#{article_id}"
 
-      n = counts[article_id]
-      return n.to_s if n < 1000
+      begin
+          # If the citation count has already been fetched, return it
+          if GoogleScholarCitationsTag::Citations[article_id]
+            return GoogleScholarCitationsTag::Citations[article_id]
+          end
 
-      Helpers.number_to_human(n, format: '%n%u', precision: 1, significant: false,
-                              units: { thousand: 'K', million: 'M', billion: 'B' })
+          # Sleep for a random amount of time to avoid being blocked
+          sleep(rand(1.5..3.5))
+
+          # Fetch the article page
+          doc = Nokogiri::HTML(URI.open(article_url, "User-Agent" => "Ruby/#{RUBY_VERSION}"))
+
+          # Attempt to extract the "Cited by n" string from the meta tags
+          citation_count = 0
+
+          # Look for meta tags with "name" attribute set to "description"
+          description_meta = doc.css('meta[name="description"]')
+          og_description_meta = doc.css('meta[property="og:description"]')
+
+          if !description_meta.empty?
+            cited_by_text = description_meta[0]['content']
+            matches = cited_by_text.match(/Cited by (\d+[,\d]*)/)
+
+            if matches
+              citation_count = matches[1].sub(",", "").to_i
+            end
+
+          elsif !og_description_meta.empty?
+            cited_by_text = og_description_meta[0]['content']
+            matches = cited_by_text.match(/Cited by (\d+[,\d]*)/)
+
+            if matches
+              citation_count = matches[1].sub(",", "").to_i
+            end
+          end
+
+        citation_count = Helpers.number_to_human(citation_count, :format => '%n%u', :precision => 2, :units => { :thousand => 'K', :million => 'M', :billion => 'B' })
+
+      rescue Exception => e
+        # Handle any errors that may occur during fetching
+        citation_count = "N/A"
+
+        # Print the error message including the exception class and message
+        puts "Error fetching citation count for #{article_id}: #{e.class} - #{e.message}"
+      end
+
+
+      GoogleScholarCitationsTag::Citations[article_id] = citation_count
+      return "#{citation_count}"
     end
   end
 end
