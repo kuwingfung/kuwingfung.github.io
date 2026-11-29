@@ -22,11 +22,3 @@ Games like Terraria, Starbound, Minecraft, Risk of Rain, and Slay the Spire have
 Future games should feature built-in dynamic expansion systems, eliminating the need for players to learn complex development tools or programming languages. Instead, modding should be driven by natural language, allowing players to modify the game world in real time. Commands like "Generate a floating city in this terrain," "Give this NPC new behaviors and a unique backstory," or "Reverse gravity so water flows upward" should be instantly executable—without external plugins or technical barriers. LLMs and Agents can enable games to interpret player instructions and translate them into functional mods, making creation, modification, and expansion an intuitive process for everyone.
 
 True game expansion should be unrestricted, adapting and evolving based on player needs. When modding becomes as simple as having a conversation, players will no longer be passive participants but co-creators of their worlds. This shift will redefine gaming—not as a singular experience, but as an ever-expanding, continuously evolving ecosystem where the only limit is imagination.
-
-# AI as Life Decision Making Tools
-
-...
-
-## AI in Education
-
-...

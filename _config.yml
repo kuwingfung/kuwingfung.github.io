@@ -129,9 +129,9 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: Philosophy Blog # blog_name will be displayed in your blog page
-blog_description: Notes and reflections on philosophy.
-permalink: /blog/:year/:title/
+blog_name: Writing # blog_name will be displayed in your blog page
+blog_description: Technical findings and reflections, sometimes philosophical.
+permalink: /writing/:year/:title/
 lsi: false # produce an index for related posts
 
 # Pagination
@@ -284,9 +284,9 @@ jekyll-archives:
     tag: archive-tag
     category: archive-category
   permalinks:
-    year: "/blog/:year/"
-    tag: "/blog/tag/:name/"
-    category: "/blog/category/:name/"
+    year: "/writing/:year/"
+    tag: "/writing/tag/:name/"
+    category: "/writing/category/:name/"
 
 display_tags: [] # these tags will be displayed on the front page of your blog
 display_categories: [] # these categories will be displayed on the front page of your blog
@@ -336,6 +336,9 @@ filtered_bibtex_keywords:
     arxiv,
     award,
     award_name,
+    affiliation,
+    category,
+    summary,
     bibtex_show,
     blog,
     code,
@@ -389,7 +392,7 @@ imagemagick:
     - ".tiff"
     - ".gif"
   output_formats:
-    webp: "-resize 800x"
+    webp: "-quality 85"
 
 # Lazy loading images
 #   If you enable lazy loading, all images will add the loading="lazy" attribute.

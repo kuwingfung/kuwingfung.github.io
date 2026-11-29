@@ -1,7 +1,7 @@
 ---
 layout: default
-permalink: /blog/
-title: Philosophy Blog
+permalink: /writing/
+title: Writing
 nav: true
 nav_order: 3
 pagination:
@@ -16,17 +16,11 @@ pagination:
     after: 3
 ---
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link
-  rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
->
 
 <style>
   .philo {
-    --philo-serif: "EB Garamond", Georgia, "Times New Roman", serif;
-    --philo-display: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+    --philo-serif: "Roboto", sans-serif;
+    --philo-display: "Roboto", sans-serif;
     --philo-rule: var(--global-divider-color);
     --philo-ink: var(--global-text-color);
     --philo-muted: var(--global-text-color-light);
@@ -39,81 +33,16 @@ pagination:
   /* ---------- masthead ---------- */
   .philo-masthead {
     text-align: center;
-    padding: 1.5rem 0 2.25rem;
+    padding: 0.5rem 0 1rem;
     border-bottom: 1px solid var(--philo-rule);
     position: relative;
   }
-  .philo-eyebrow {
-    font-family: var(--philo-serif);
-    font-variant: small-caps;
-    letter-spacing: 0.25em;
-    font-size: 0.95rem;
-    color: var(--philo-muted);
-    margin-bottom: 0.4rem;
-  }
-  .philo-title {
-    font-family: var(--philo-display);
-    font-weight: 600;
-    font-size: clamp(2.6rem, 7vw, 4.4rem);
-    line-height: 1.02;
-    margin: 0;
-    letter-spacing: -0.01em;
-  }
-  .philo-title em {
-    font-style: italic;
-    font-weight: 500;
-    color: var(--philo-accent);
-  }
   .philo-desc {
     font-family: var(--philo-serif);
-    font-size: 1.15rem;
+    font-size: 0.99rem;
     color: var(--philo-muted);
-    margin: 0.6rem 0 0;
+    margin: 0;
   }
-  .philo-ornament {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.9rem;
-    margin: 1.6rem auto 1.2rem;
-    color: var(--philo-accent);
-    font-size: 0.9rem;
-  }
-  .philo-ornament::before,
-  .philo-ornament::after {
-    content: "";
-    height: 1px;
-    width: 4.5rem;
-    background: var(--philo-rule);
-  }
-  .philo-epigraph {
-    font-family: var(--philo-display);
-    font-style: italic;
-    font-size: clamp(1.25rem, 3vw, 1.55rem);
-    line-height: 1.4;
-    max-width: 34rem;
-    margin: 0 auto;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--philo-ink);
-    min-height: 4.4em;
-    transition: opacity 0.6s ease;
-  }
-  .philo-epigraph cite {
-    display: block;
-    font-family: var(--philo-serif);
-    font-style: normal;
-    font-variant: small-caps;
-    letter-spacing: 0.12em;
-    font-size: 0.95rem;
-    color: var(--philo-muted);
-    margin-top: 0.5rem;
-  }
-  .philo-epigraph.is-fading {
-    opacity: 0;
-  }
-
   /* ---------- theme filter ---------- */
   .philo-filter {
     display: flex;
@@ -148,29 +77,29 @@ pagination:
   .philo-lead {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 0 2rem;
-    padding: 2.6rem 0 2.4rem;
+    gap: 0 1.72rem;
+    padding: 2.6rem 0 2.06rem;
     border-bottom: 1px solid var(--philo-rule);
   }
   .philo-lead-num {
     font-family: var(--philo-display);
-    font-weight: 500;
-    font-size: clamp(4rem, 11vw, 7rem);
+    font-weight: 300;
+    font-size: clamp(3.44rem, 11vw, 6.02rem);
     line-height: 0.85;
     color: var(--philo-accent);
     opacity: 0.85;
   }
   .philo-label {
     font-family: var(--philo-serif);
-    font-variant: small-caps;
-    letter-spacing: 0.2em;
-    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.7rem;
     color: var(--philo-accent);
   }
   .philo-lead h2 {
     font-family: var(--philo-display);
-    font-weight: 600;
-    font-size: clamp(2rem, 4.6vw, 2.9rem);
+    font-weight: 400;
+    font-size: clamp(1.72rem, 4.6vw, 2.49rem);
     line-height: 1.08;
     margin: 0.3rem 0 0.9rem;
   }
@@ -195,9 +124,9 @@ pagination:
   }
   .philo-lead-excerpt {
     font-family: var(--philo-serif);
-    font-size: 1.2rem;
+    font-size: 1.03rem;
     line-height: 1.65;
-    margin: 1rem 0 1.1rem;
+    margin: 1rem 0 0.95rem;
   }
   .philo-lead-excerpt.has-dropcap::first-letter {
     font-family: var(--philo-display);
@@ -236,8 +165,8 @@ pagination:
   }
   .philo-index-head h3 {
     font-family: var(--philo-display);
-    font-weight: 600;
-    font-size: 1.7rem;
+    font-weight: 400;
+    font-size: 1.46rem;
     margin: 0;
   }
   .philo-list {
@@ -248,7 +177,7 @@ pagination:
   .philo-entry {
     display: grid;
     grid-template-columns: 4.2rem 1fr auto;
-    gap: 0 1.2rem;
+    gap: 0 1.03rem;
     align-items: baseline;
     padding: 1.35rem 0.4rem 1.35rem 0;
     border-top: 1px solid var(--philo-rule);
@@ -269,8 +198,8 @@ pagination:
   }
   .philo-entry-num {
     font-family: var(--philo-display);
-    font-size: 1.5rem;
-    font-weight: 500;
+    font-size: 1.29rem;
+    font-weight: 300;
     color: var(--philo-muted);
     transition: color 0.2s ease;
   }
@@ -279,8 +208,8 @@ pagination:
   }
   .philo-entry h3 {
     font-family: var(--philo-display);
-    font-weight: 600;
-    font-size: 1.6rem;
+    font-weight: 400;
+    font-size: 1.38rem;
     line-height: 1.15;
     margin: 0;
   }
@@ -292,8 +221,8 @@ pagination:
   }
   .philo-entry-date {
     font-family: var(--philo-serif);
-    font-variant: small-caps;
-    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
     color: var(--philo-muted);
     white-space: nowrap;
   }
@@ -304,7 +233,7 @@ pagination:
   .philo-empty {
     font-family: var(--philo-display);
     font-style: italic;
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     text-align: center;
     color: var(--philo-muted);
     padding: 3rem 0;
@@ -313,7 +242,7 @@ pagination:
     display: none;
   }
   .philo .pagination {
-    margin-top: 2.5rem;
+    margin-top: 2.15rem;
   }
 
   @media (max-width: 576px) {
@@ -321,7 +250,7 @@ pagination:
       grid-template-columns: 1fr;
     }
     .philo-lead-num {
-      font-size: 3.6rem;
+      font-size: 3.1rem;
       margin-bottom: 0.4rem;
     }
     .philo-entry {
@@ -365,16 +294,10 @@ pagination:
 
 <div class="philo">
   <header class="philo-masthead">
-    <div class="philo-eyebrow">essays &amp; reflections</div>
-    <h1 class="philo-title">Philosophy <em>Blog</em></h1>
+    <h1 class="sr-only">{{ site.blog_name }}</h1>
     {% if site.blog_description %}
       <p class="philo-desc">{{ site.blog_description }}</p>
     {% endif %}
-    <div class="philo-ornament" aria-hidden="true">&#10086;</div>
-    <blockquote class="philo-epigraph" id="philo-epigraph">
-      The unexamined life is not worth living.
-      <cite>Socrates</cite>
-    </blockquote>
   </header>
 
   {% if page_tags.size > 0 %}
@@ -418,7 +341,7 @@ pagination:
       <article class="philo-lead" data-tags="{{ tag_slugs | strip }}">
         <div class="philo-lead-num" data-roman="{{ essay_num }}">{{ essay_num }}</div>
         <div>
-          <div class="philo-label">latest essay</div>
+          <div class="philo-label">latest</div>
           <a class="philo-link" href="{{ post_href }}"{{ post_target }}>
             <h2>{{ post.title }}</h2>
           </a>
@@ -429,7 +352,7 @@ pagination:
               <span class="sep">&middot;</span>
               <span class="philo-tags">
                 {% for tag in post.tags %}
-                  <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}
+                  <a href="{{ tag | slugify | prepend: '/writing/tag/' | relative_url }}">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}
                 {% endfor %}
               </span>
             {% endif %}
@@ -438,7 +361,7 @@ pagination:
       </article>
       {% if postlist.size > 1 %}
         <div class="philo-index-head">
-          <h3>Earlier essays</h3>
+          <h3>Earlier pieces</h3>
           <span class="philo-meta">{{ total_posts | minus: 1 }} more</span>
         </div>
         <ol class="philo-list">
@@ -460,7 +383,7 @@ pagination:
               <span class="sep">&middot;</span>
               <span class="philo-tags">
                 {% for tag in post.tags %}
-                  <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}
+                  <a href="{{ tag | slugify | prepend: '/writing/tag/' | relative_url }}">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}
                 {% endfor %}
               </span>
             {% endif %}
@@ -474,7 +397,7 @@ pagination:
     {% endif %}
   {% endfor %}
 
-  <p class="philo-empty" id="philo-filter-empty" hidden>No essays on this theme yet.</p>
+  <p class="philo-empty" id="philo-filter-empty" hidden>Nothing on this topic yet.</p>
 
   {% if page.pagination.enabled %}
     {% include pagination.liquid %}
@@ -499,43 +422,6 @@ pagination:
       var n = parseInt(el.getAttribute("data-roman"), 10);
       if (n > 0 && n < 4000) el.textContent = toRoman(n) + ".";
     });
-
-    // Rotating epigraph
-    var quotes = [
-      ["The unexamined life is not worth living.", "Socrates"],
-      ["Whereof one cannot speak, thereof one must be silent.", "Ludwig Wittgenstein"],
-      ["Man is condemned to be free.", "Jean-Paul Sartre"],
-      ["The owl of Minerva spreads its wings only with the falling of the dusk.", "G. W. F. Hegel"],
-      ["I think, therefore I am.", "René Descartes"],
-      ["He who has a why to live can bear almost any how.", "Friedrich Nietzsche"],
-      ["The limits of my language mean the limits of my world.", "Ludwig Wittgenstein"],
-      ["We are what we repeatedly do.", "Will Durant, after Aristotle"],
-      ["One must imagine Sisyphus happy.", "Albert Camus"],
-      ["The heart has its reasons which reason knows nothing of.", "Blaise Pascal"],
-    ];
-    var box = document.getElementById("philo-epigraph");
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (box) {
-      var i = Math.floor(Math.random() * quotes.length);
-      var render = function () {
-        box.innerHTML = "";
-        box.appendChild(document.createTextNode(quotes[i][0]));
-        var c = document.createElement("cite");
-        c.textContent = quotes[i][1];
-        box.appendChild(c);
-      };
-      render();
-      if (!reduce) {
-        setInterval(function () {
-          box.classList.add("is-fading");
-          setTimeout(function () {
-            i = (i + 1) % quotes.length;
-            render();
-            box.classList.remove("is-fading");
-          }, 600);
-        }, 9000);
-      }
-    }
 
     // Theme filter
     var buttons = document.querySelectorAll(".philo-filter button");

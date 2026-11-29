@@ -45,7 +45,7 @@
               {%- unless child.title == 'divider' -%}
                 {
                   {%- assign title = child.title | escape -%}
-                  {%- if child.permalink contains "/blog/" -%}{%- assign url = "/blog/" -%} {%- else -%}{%- assign url = child.url -%}{%- endif -%}
+                  {%- if child.permalink contains "/writing/" -%}{%- assign url = "/writing/" -%} {%- else -%}{%- assign url = child.url -%}{%- endif -%}
                   id: "dropdown-{{ title | slugify }}",
                   title: "{{ title }}",
                   description: "{{ child.description | strip_html | strip_newlines | escape }}",
@@ -60,7 +60,7 @@
           {%- else -%}
             {
               {%- assign title = p.title | escape -%}
-              {%- if p.permalink contains "/blog/" -%}{%- assign url = "/blog/" -%} {%- else -%}{%- assign url = p.url -%}{%- endif -%}
+              {%- if p.permalink contains "/writing/" -%}{%- assign url = "/writing/" -%} {%- else -%}{%- assign url = p.url -%}{%- endif -%}
               id: "nav-{{ title | slugify }}",
               title: "{{ title }}",
               description: "{{ p.description | strip_html | strip_newlines | escape }}",
