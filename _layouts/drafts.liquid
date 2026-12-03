@@ -1,0 +1,15 @@
+---
+layout: page
+---
+{% assign drafts = site.posts | where: 'draft', true %}
+{% if drafts.size > 0 %}
+  <ul>
+    {% for draft in drafts %}
+      <li><a href="{{ draft.url | relative_url }}">{{ draft.title | escape }}</a></li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No drafts yet.</p>
+{% endif %}
+<p>Create a draft at <code>_posts/_drafts/your-post/index.md</code>. Keep images alongside it and use relative links.</p>
+<p>For a thumbnail on the Writing page, save an image as <code>img/thumbnail.jpg</code> in the post folder and set <code>thumbnail: img/thumbnail.jpg</code> in the front matter.</p>

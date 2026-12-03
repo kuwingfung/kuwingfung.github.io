@@ -94,12 +94,19 @@ export JEKYLL_ENV=production
 
 # Build site
 bundle exec jekyll build
+if [[ -e _site/writing/drafts ]]; then
+    echo "Aborting deployment because the build contains draft pages." >&2
+    exit 1
+fi
 
 # Purge unused css
 purgecss -c purgecss.config.js
 
-# Delete and move files
-find . -maxdepth 1 ! -name '_site' ! -name '.git' ! -name 'CNAME' ! -name '.gitignore' -exec rm -rf {} \;
+# Replace the source tree with the generated site, preserving local drafts.
+find . -mindepth 1 -maxdepth 1 ! -name '_site' ! -name '.git' ! -name 'CNAME' ! -name '.gitignore' ! -name '_posts' -exec rm -rf {} +
+if [[ -d _posts ]]; then
+    find _posts -mindepth 1 -maxdepth 1 ! -name '_drafts' -exec rm -rf -- {} +
+fi
 mv _site/* .
 rm -R _site/
 
@@ -107,7 +114,7 @@ rm -R _site/
 touch .nojekyll
 
 # Push to DEPLOY_BRANCH
-git add -fA
+git add -fA -- . ':(exclude)_posts/_drafts'
 git commit --allow-empty -m "$(git log -1 --pretty=%B) [ci skip]"
 [[ ${NO_PUSH} ]] || git push -f -q origin $DEPLOY_BRANCH
 

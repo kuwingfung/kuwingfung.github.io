@@ -2,7 +2,7 @@
 ---
 <div class="row">
   {% if site.enable_publication_thumbnails %}
-    <div class="col col-sm-2 abbr">
+    <div class="col col-sm-3 abbr">
       {%- if entry.abbr -%}
         {%- if site.data.venues[entry.abbr] -%}
           {% assign venue_style = null %}
@@ -25,7 +25,22 @@
           <abbr class="badge rounded w-100">{{ entry.abbr }}</abbr>
         {% endif %}
       {% endif %}
-      {% if entry.preview %}
+      {% if entry.preview_video %}
+        {% assign video_base = entry.preview_video | split: '.' | first | prepend: '/assets/video/publication_preview/' %}
+        <video
+          class="preview preview-video z-depth-1 rounded"
+          data-zoom-src="{{ video_base | append: '-hd.mp4' | relative_url }}"
+          tabindex="0"
+          role="button"
+          src="{{ entry.preview_video | prepend: '/assets/video/publication_preview/' | relative_url }}"
+          poster="{{ video_base | append: '.jpg' | relative_url }}"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="Animated preview of {{ entry.title | strip_html | escape }}; click to enlarge"
+        ></video>
+      {% elsif entry.preview %}
         {% if entry.preview contains '://' %}
           <img class="preview z-depth-1 rounded" src="{{ entry.preview }}">
         {% else %}
@@ -45,10 +60,78 @@
   {% endif %}
 
   <!-- Entry bib key -->
-  <div id="{{entry.key}}" class="selected-entry {% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
+  <div id="{{entry.key}}" class="selected-entry {% if site.enable_publication_thumbnails %}col-sm-9{% else %}col-sm-12{% endif %}">
     <!-- Title -->
     <div class="title">{{ entry.title }}</div>
-    <!-- Compact view for selected papers: no author list or long venue name. -->
+    <!-- Selected papers: title, capped author list, venue, one-line summary. -->
+    <!-- Author: first 4 and last 4 when there are more than 8; the middle expands on click -->
+    {%- assign n_auth = entry.author_array | size -%}
+    {%- assign tail_start = n_auth | minus: 4 -%}
+    {%- assign n_hidden = n_auth | minus: 8 -%}
+    <div class="author">
+      {%- for author in entry.author_array -%}
+        {%- assign i = forloop.index -%}
+        {%- assign author_is_self = false -%}
+        {%- assign author_last_name = author.last | remove: '¶' | remove: '&' | remove: '*' | remove: '†' | remove: '^' -%}
+        {%- if site.scholar.last_name contains author_last_name and site.scholar.first_name contains author.first -%}
+          {%- assign author_is_self = true -%}
+        {%- endif -%}
+        {%- assign coauthor_url = null -%}
+        {%- assign clean_last_name = author_last_name | downcase | remove_accents -%}
+        {%- if site.data.coauthors[clean_last_name] -%}
+          {%- for coauthor in site.data.coauthors[clean_last_name] -%}
+            {%- if coauthor.firstname contains author.first -%}
+              {%- assign coauthor_url = coauthor.url -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- capture sep -%}
+          {%- unless forloop.first -%},&nbsp;{%- endunless -%}
+          {%- if forloop.last and n_auth > 1 -%}and&nbsp;{%- endif -%}
+        {%- endcapture -%}
+        {%- capture name_html -%}
+          {%- if author_is_self -%}<em>{{ author.first }} {{ author.last }}</em>
+          {%- elsif coauthor_url -%}<a href="{{ coauthor_url }}">{{ author.first }} {{ author.last }}</a>
+          {%- else -%}{{ author.first }} {{ author.last }}
+          {%- endif -%}
+        {%- endcapture -%}
+        {%- if n_hidden > 0 and i > 4 and i <= tail_start -%}
+          {%- if i == 5 -%}
+            <span
+              class="author-more-btn"
+              role="button"
+              tabindex="0"
+              title="Show all {{ n_auth }} authors"
+              onclick="this.nextElementSibling.hidden=false;this.remove();"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"
+            >,&nbsp;…&nbsp;{{ n_hidden }}&nbsp;more&nbsp;authors</span><span class="author-more" hidden>
+          {%- endif -%}
+          {{ sep }}{{ name_html }}
+          {%- if i == tail_start -%}</span>{%- endif -%}
+        {%- else -%}
+          {{ sep }}{{ name_html }}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- Venue and year -->
+    {%- assign proceedings = 'inproceedings,incollection' | split: ',' -%}
+    {%- assign venue = '' -%}
+    {%- if entry.type == 'article' -%}
+      {%- assign venue = entry.journal -%}
+    {%- elsif proceedings contains entry.type -%}
+      {%- assign venue = entry.booktitle | prepend: 'In ' -%}
+    {%- endif -%}
+    {%- assign venue_l = venue | downcase -%}
+    {%- if venue_l == 'in arxiv' or venue_l == 'arxiv' -%}
+      {%- assign venue = 'arXiv preprint' -%}
+    {%- endif -%}
+    {%- if venue != '' or entry.year -%}
+      <div class="periodical">
+        <em>{{ venue }}</em>{% if venue != '' and entry.year %}, {% endif %}{{ entry.year }}
+      </div>
+    {%- endif -%}
     {% if entry.summary %}
       <div class="summary">{{ entry.summary }}</div>
     {% endif %}

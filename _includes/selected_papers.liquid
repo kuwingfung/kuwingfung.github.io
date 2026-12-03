@@ -6,9 +6,271 @@
   .selected-publications .title {
     margin-bottom: 0.15rem;
   }
+  .selected-publications .author {
+    color: var(--global-text-color-light);
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  .selected-publications .author em {
+    color: var(--global-text-color);
+  }
+  .selected-publications .author .author-more {
+    color: inherit;
+    font-weight: inherit;
+  }
+  .selected-publications .author-more-btn {
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .selected-publications .author-more-btn:hover,
+  .selected-publications .author-more-btn:focus-visible {
+    color: var(--global-theme-color);
+    outline: none;
+  }
+  .selected-publications .periodical {
+    color: var(--global-text-color-light);
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
   .selected-publications .summary {
     color: var(--global-text-color);
     line-height: 1.5;
+    margin-top: 0.3rem;
     margin-bottom: 0.1rem;
   }
 </style>
+
+<style>
+  .selected-publications .preview-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--global-divider-color);
+    object-fit: cover;
+    cursor: zoom-in;
+  }
+  .selected-publications .preview-video:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
+  .pv-zoom-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: var(--global-bg-color);
+    opacity: 0;
+    transition: opacity 300ms ease;
+    cursor: zoom-out;
+  }
+  .pv-zoom-overlay.is-open {
+    opacity: 0.95;
+  }
+  .pv-zoom-box {
+    position: fixed;
+    z-index: 1101;
+    transform-origin: 0 0;
+    transition: transform 300ms cubic-bezier(0.2, 0, 0.2, 1);
+    border-radius: 0.25rem;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    background: #000;
+    cursor: zoom-out;
+  }
+  .pv-zoom-box video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .pv-zoom-box .pv-hi {
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+  .pv-zoom-box .pv-hi.is-ready {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pv-zoom-overlay,
+    .pv-zoom-box,
+    .pv-zoom-box .pv-hi {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Animated paper previews.
+  // - Small clips download right away and play while on screen
+  //   (poster frame only under reduced motion).
+  // - Click / Enter / Space zooms: the already-loaded small clip plays at once,
+  //   and the HD clip fades in over it, in sync, as soon as it can play.
+  // - Hover / focus prefetches the HD clip so the swap is usually instant.
+  (function () {
+    var videos = document.querySelectorAll(".selected-publications video.preview-video");
+    if (!videos.length) return;
+    var mq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    var reduce = !!(mq && mq.matches);
+    var safePlay = function (v) {
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    };
+
+    if (!reduce) {
+      videos.forEach(function (v) {
+        v.preload = "auto";
+      });
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) safePlay(e.target);
+              else e.target.pause();
+            });
+          },
+          { rootMargin: "200px 0px", threshold: 0 }
+        );
+        videos.forEach(function (v) { io.observe(v); });
+      } else {
+        videos.forEach(safePlay);
+      }
+    }
+
+    // HD prefetch on intent
+    var fetched = {};
+    function prefetch(v) {
+      var url = v.getAttribute("data-zoom-src");
+      if (!url || fetched[url]) return;
+      fetched[url] = true;
+      var l = document.createElement("link");
+      l.rel = "prefetch";
+      l.as = "video";
+      l.href = url;
+      document.head.appendChild(l);
+    }
+
+    var open = null;
+    function close() {
+      if (!open) return;
+      var o = open;
+      open = null;
+      o.overlay.classList.remove("is-open");
+      o.box.style.transform = o.from;
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", close);
+      setTimeout(function () {
+        o.lo.pause();
+        o.hi.pause();
+        o.hi.removeAttribute("src");
+        o.hi.load();
+        o.overlay.remove();
+        o.box.remove();
+        o.thumb.style.visibility = "";
+        o.thumb.focus({ preventScroll: true });
+      }, reduce ? 0 : 300);
+    }
+    function onKey(e) {
+      if (e.key === "Escape") close();
+    }
+    var scrollStart = 0;
+    function onScroll() {
+      if (Math.abs(window.scrollY - scrollStart) > 40) close();
+    }
+    function makeVideo(cls, src, poster) {
+      var el = document.createElement("video");
+      el.className = cls;
+      el.muted = true;
+      el.loop = true;
+      el.playsInline = true;
+      el.setAttribute("playsinline", "");
+      el.setAttribute("aria-hidden", "true");
+      if (poster) el.poster = poster;
+      el.preload = "auto";
+      el.src = src;
+      return el;
+    }
+    function zoom(v) {
+      if (open) return close();
+      var r = v.getBoundingClientRect();
+      var ratio = v.videoWidth && v.videoHeight ? v.videoWidth / v.videoHeight : r.width / r.height;
+      var maxW = Math.min(window.innerWidth * 0.92, 1100);
+      var maxH = window.innerHeight * 0.86;
+      var w = maxW, h = w / ratio;
+      if (h > maxH) { h = maxH; w = h * ratio; }
+      var left = (window.innerWidth - w) / 2, top = (window.innerHeight - h) / 2;
+
+      var overlay = document.createElement("div");
+      overlay.className = "pv-zoom-overlay";
+      var box = document.createElement("div");
+      box.className = "pv-zoom-box";
+      box.setAttribute("role", "img");
+      box.setAttribute("aria-label", (v.getAttribute("aria-label") || "").replace("; click to enlarge", ""));
+      box.style.left = left + "px";
+      box.style.top = top + "px";
+      box.style.width = w + "px";
+      box.style.height = h + "px";
+      var from = "translate(" + (r.left - left) + "px," + (r.top - top) + "px) scale(" + r.width / w + ")";
+      box.style.transform = from;
+
+      // Low-res layer: same (cached) file as the thumbnail, plays immediately.
+      var lo = makeVideo("pv-lo", v.currentSrc || v.src, v.poster);
+      lo.addEventListener("loadedmetadata", function () {
+        if (v.currentTime) lo.currentTime = v.currentTime;
+        safePlay(lo);
+      }, { once: true });
+
+      // HD layer: fades in over the low-res one once it can play, in sync.
+      var hi = makeVideo("pv-hi", v.getAttribute("data-zoom-src") || lo.src, null);
+      // Swap only once the whole (small) HD file is buffered, so the sync seek
+      // never has to wait on the network.
+      var started = false;
+      var tryStart = function () {
+        if (started || !open || open.hi !== hi || !hi.duration) return;
+        var b = hi.buffered;
+        if (!b.length || b.end(b.length - 1) < hi.duration - 0.15) return;
+        started = true;
+        hi.currentTime = lo.duration ? lo.currentTime % hi.duration : 0;
+        safePlay(hi);
+      };
+      hi.addEventListener("progress", tryStart);
+      hi.addEventListener("canplaythrough", tryStart);
+      hi.addEventListener("loadeddata", tryStart);
+      hi.addEventListener("playing", function () {
+        hi.classList.add("is-ready");
+        setTimeout(function () { lo.pause(); }, 300);
+      }, { once: true });
+
+      box.appendChild(lo);
+      box.appendChild(hi);
+      document.body.appendChild(overlay);
+      document.body.appendChild(box);
+      v.style.visibility = "hidden";
+      overlay.addEventListener("click", close);
+      box.addEventListener("click", close);
+      open = { overlay: overlay, box: box, lo: lo, hi: hi, thumb: v, from: from };
+      scrollStart = window.scrollY;
+      window.addEventListener("keydown", onKey);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", close);
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          overlay.classList.add("is-open");
+          box.style.transform = "none";
+        });
+      });
+    }
+    videos.forEach(function (v) {
+      v.addEventListener("mouseenter", function () { prefetch(v); });
+      v.addEventListener("focus", function () { prefetch(v); });
+      v.addEventListener("touchstart", function () { prefetch(v); }, { passive: true });
+      v.addEventListener("click", function () { zoom(v); });
+      v.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          zoom(v);
+        }
+      });
+    });
+  })();
+</script>
