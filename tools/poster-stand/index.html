@@ -1,0 +1,880 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Poster Stand | Max W.F. Ku </title> <meta name="author" content="Max W.F. Ku"> <meta name="description" content="Put academic posters on 3D stands and export a short video walking past them."> <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website"> <link rel="stylesheet" href="/assets/css/bootstrap.min.css?a4b3f509e79c54a512b890d73235ef04"> <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="/assets/css/academicons.min.css?f0b7046b84e425c55f3463ac249818f5"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/icon.png?3826822d2e00e12056c49e01e68b7416"> <link rel="stylesheet" href="/assets/css/main.css?f10afe349966e6e6a07e3914b8ccf946"> <link rel="canonical" href="https://kuwingfung.github.io/tools/poster-stand/"> <script src="/assets/js/theme.js?9a0c749ec5240d9cda97bc72359a72c0"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>initTheme();</script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Max W.F. Ku </a> <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse text-right" id="navbarNav"> <ul class="navbar-nav ml-auto flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/writing/">Writing </a> </li> <li class="nav-item active"> <a class="nav-link" href="/tools/">Tools <span class="sr-only">(current)</span> </a> </li> <li class="nav-item"> <button id="search-toggle" title="Search" onclick="openSearchModal()"> <span class="nav-link">ctrl k <i class="ti ti-search"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" title="Change theme"> <i class="ti ti-sun-moon" id="light-toggle-system"></i> <i class="ti ti-moon-filled" id="light-toggle-dark"></i> <i class="ti ti-sun-filled" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="ps" id="ps"> <header class="ps-head"> <a class="ps-back" href="/tools/">← Tools</a> <h1 class="ps-title">Poster Stand</h1> <p class="ps-desc">Put one poster or a whole session on 3D stands. Drag to look around, click a poster to walk up to it, then export a short video or a still. Your own files stay in your browser and are never uploaded.</p> </header> <div class="ps-stage" id="ps-stage" data-format="16:9"> <canvas id="ps-canvas" aria-label="3D view of posters on stands. Drag to rotate, scroll or pinch to zoom, click a poster to walk up to it."></canvas> <div class="ps-drop" id="ps-drop" hidden>Drop PDFs or images to put them on stands</div> <div class="ps-rec" id="ps-rec" hidden> <span class="ps-dot"></span><span id="ps-rec-text">Recording</span> </div> <div class="ps-loading" id="ps-loading">Loading…</div> <button type="button" class="ps-reset" id="ps-reset" title="Reset view" aria-label="Reset view">↺</button> </div> <section class="ps-panel" aria-label="Posters"> <p class="ps-pick-note">Pick up to 6 posters from either group. The numbers set the tour order.</p> <h2 class="ps-label">My posters</h2> <div class="ps-posters" id="ps-mine" role="group" aria-label="My posters"></div> <h2 class="ps-label ps-label-gap">Your posters <span class="ps-hint">add one or more PDFs (first page), PNGs or JPGs; they stay in your browser</span> </h2> <div class="ps-posters" id="ps-yours" role="group" aria-label="Your posters"> <label class="ps-upload" id="ps-upload-tile" title="Add PDFs (first page), PNGs or JPGs"> <input type="file" id="ps-file" multiple accept="application/pdf,image/png,image/jpeg,image/webp"> <span class="ps-plus" aria-hidden="true">+</span> <span class="ps-upload-text">Add posters<small>PDF, PNG, JPG</small></span> </label> </div> </section> <section class="ps-panel" aria-label="Scene and export"> <h2 class="ps-label">Scene &amp; export</h2> <div class="ps-grid"> <label id="ps-layout-wrap" hidden>Layout <select id="ps-layout"> <option value="arc">Gallery arc</option> <option value="aisle">Poster aisle</option> <option value="row">Straight row</option> </select> </label> <label>Motion <select id="ps-motion"></select> </label> <label>Length <select id="ps-length"> <option value="auto" selected>Auto</option> <option value="5">5 s</option> <option value="8">8 s</option> <option value="12">12 s</option> <option value="20">20 s</option> <option value="30">30 s</option> </select> </label> <label>Format <select id="ps-format"> <option value="16:9">16:9 · 1920×1080</option> <option value="4:3">4:3 · 1440×1080</option> <option value="1:1">1:1 · 1080×1080</option> <option value="4:5">4:5 · 1080×1350</option> <option value="9:16">9:16 · 1080×1920</option> </select> </label> <label>Backdrop <select id="ps-backdrop"> <option value="white" selected>White</option> <option value="light">Light grey</option> <option value="warm">Warm grey</option> <option value="dark">Dark</option> </select> </label> </div> <div class="ps-actions"> <button type="button" class="ps-btn" id="ps-preview">Preview motion</button> <button type="button" class="ps-btn ps-primary" id="ps-export">Export video</button> <button type="button" class="ps-btn" id="ps-export-gif">Export GIF</button> <button type="button" class="ps-btn" id="ps-still">Save image</button> </div> <p class="ps-status" id="ps-status" role="status" aria-live="polite"></p> </section> </div> <style>.ps{margin-top:.25rem}.ps-head{margin-bottom:1rem}.ps-back{font-size:.9rem;color:var(--global-text-color-light)}.ps-title{font-size:1.6rem;margin:.35rem 0 .3rem}.ps-desc{color:var(--global-text-color-light);margin:0;line-height:1.5}.ps-stage{position:relative;width:100%;aspect-ratio:16 / 9;max-height:78vh;margin:0 auto;border-radius:.5rem;overflow:hidden;background:#fff;border:1px solid var(--global-divider-color);box-shadow:0 6px 24px rgba(0,0,0,.06);touch-action:none}.ps-stage[data-format="4:3"]{aspect-ratio:4 / 3;width:min(100%,calc(min(78vh,680px) * 4 / 3))}.ps-stage[data-format="1:1"]{aspect-ratio:1 / 1;width:min(100%,min(78vh,640px))}.ps-stage[data-format="4:5"]{aspect-ratio:4 / 5;width:min(100%,calc(min(78vh,680px) * 4 / 5))}.ps-stage[data-format="9:16"]{aspect-ratio:9 / 16;width:min(100%,calc(min(78vh,720px) * 9 / 16))}#ps-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;outline:0}#ps-canvas:active{cursor:grabbing}#ps-canvas.over-poster{cursor:pointer}.ps-drop,.ps-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1rem;pointer-events:none}.ps-drop{background:rgba(0,0,0,.45);color:#fff;border:2px dashed rgba(255,255,255,.8);border-radius:.5rem}.ps-loading{color:#666}.ps-loading[hidden],.ps-drop[hidden],.ps-rec[hidden]{display:none}.ps-rec{position:absolute;top:.75rem;left:.75rem;display:flex;align-items:center;gap:.45rem;padding:.3rem .65rem;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:.85rem;font-variant-numeric:tabular-nums}.ps-rec span{color:#fff}.ps-dot{width:.55rem;height:.55rem;border-radius:50%;background:#ff3b30;animation:ps-blink 1s infinite}@keyframes ps-blink{50%{opacity:.3}}.ps-reset{position:absolute;right:.6rem;bottom:.6rem;width:2.1rem;height:2.1rem;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:1.1rem;line-height:1;cursor:pointer}.ps-reset:hover{background:rgba(0,0,0,.65)}.ps-panel{margin-top:1.25rem}.ps-label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--global-text-color-light);margin:0 0 .55rem}.ps-hint{text-transform:none;letter-spacing:0;font-weight:400;margin-left:.4rem;opacity:.85}.ps-posters{display:flex;gap:.75rem;flex-wrap:wrap}.ps-pick-note{font-size:.88rem;color:var(--global-text-color-light);margin:0 0 .8rem}.ps-label-gap{margin-top:1.2rem}.ps.is-busy .ps-posters{pointer-events:none;opacity:.6}.ps-poster,.ps-upload{position:relative;width:128px;border-radius:.4rem;cursor:pointer;border:2px solid transparent;background:0;padding:0;text-align:left;color:var(--global-text-color)}.ps-poster img{display:block;width:100%;aspect-ratio:1 / 1.414;object-fit:contain;background:var(--global-divider-color);border-radius:.3rem;box-shadow:0 1px 6px rgba(0,0,0,.18)}.ps-poster .ps-name{display:block;font-size:.74rem;line-height:1.3;margin-top:.35rem;padding:0 .2rem .15rem;overflow-wrap:anywhere}.ps-poster small{color:var(--global-text-color-light)}.ps-poster[aria-checked="true"]{border-color:var(--global-theme-color)}.ps-badge{position:absolute;top:.35rem;right:.35rem;min-width:1.45rem;height:1.45rem;padding:0 .3rem;border-radius:999px;background:var(--global-theme-color);color:#fff;font-size:.78rem;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.3);transform:scale(0);transition:transform .18s ease}.ps-poster[aria-checked="true"] .ps-badge{transform:scale(1)}.ps-poster:focus-visible,.ps-upload:focus-within{outline:2px solid var(--global-theme-color);outline-offset:2px}.ps-upload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;aspect-ratio:1 / 1.414;height:auto;border:2px dashed var(--global-divider-color);text-align:center;color:var(--global-text-color-light);font-size:.82rem;overflow:hidden}.ps-upload:hover{border-color:var(--global-theme-color);color:var(--global-theme-color)}.ps-upload input{position:absolute;width:1px;height:1px;opacity:0}.ps-plus{font-size:1.6rem;line-height:1}.ps-upload-text small{display:block;font-size:.72rem;opacity:.8}.ps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem}.ps-grid label{display:flex;flex-direction:column;gap:.3rem;font-size:.85rem;color:var(--global-text-color-light);margin:0}.ps-grid label[hidden]{display:none}.ps-grid select{font:inherit;font-size:.92rem;color:var(--global-text-color);background:var(--global-bg-color);border:1px solid var(--global-divider-color);border-radius:.35rem;padding:.4rem .5rem}.ps-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}.ps-btn{font:inherit;font-size:.92rem;padding:.5rem 1rem;border-radius:.4rem;cursor:pointer;border:1px solid var(--global-divider-color);background:var(--global-bg-color);color:var(--global-text-color)}.ps-btn:hover{border-color:var(--global-theme-color);color:var(--global-theme-color)}
+.ps-btn.ps-primary{background:var(--global-theme-color);border-color:var(--global-theme-color);color:#fff}.ps-btn.ps-primary:hover{filter:brightness(1.08);color:#fff}.ps-btn:disabled{opacity:.5;cursor:not-allowed}.ps-status{min-height:1.4em;margin:.6rem 0 0;font-size:.88rem;color:var(--global-text-color-light)}@media(max-width:640px){.ps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-poster,.ps-upload{width:96px}.ps-hint{display:block;margin:.2rem 0 0}}</style> <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+</script> <script>window.PS_POSTERS=[{id:"phyprobe",title:"PhyProbe",venue:"NeurIPS 2026",image:"/assets/img/posters/phyprobe.jpg",thumb:"/assets/img/posters/phyprobe-thumb.jpg",link:"https://research.nvidia.com/labs/cosmos-lab/phyprobe/"},{id:"imagenworld",title:"ImagenWorld",venue:"ICLR 2026",image:"/assets/img/posters/imagenworld.jpg",thumb:"/assets/img/posters/imagenworld-thumb.jpg",link:"https://tiger-ai-lab.github.io/ImagenWorld"},{id:"editreward",title:"EditReward",venue:"ICLR 2026",image:"/assets/img/posters/editreward.jpg",thumb:"/assets/img/posters/editreward-thumb.jpg",link:"https://tiger-ai-lab.github.io/EditReward"},{id:"theoremexplainagent",title:"TheoremExplainAgent",venue:"ACL 2025",image:"/assets/img/posters/theoremexplainagent.jpg",thumb:"/assets/img/posters/theoremexplainagent-thumb.jpg",link:"https://tiger-ai-lab.github.io/TheoremExplainAgent"},{id:"genai-arena",title:"GenAI Arena",venue:"NeurIPS 2024",image:"/assets/img/posters/genai-arena.jpg",thumb:"/assets/img/posters/genai-arena-thumb.jpg",link:"https://huggingface.co/spaces/TIGER-Lab/GenAI-Arena/"},{id:"mmlu-pro",title:"MMLU-Pro",venue:"NeurIPS 2024",image:"/assets/img/posters/mmlu-pro.jpg",thumb:"/assets/img/posters/mmlu-pro-thumb.jpg",link:"https://github.com/TIGER-AI-Lab/MMLU-Pro"},{id:"videoscore",title:"VideoScore",venue:"EMNLP 2024",image:"/assets/img/posters/videoscore.jpg",thumb:"/assets/img/posters/videoscore-thumb.jpg",link:"https://tiger-ai-lab.github.io/VideoScore/"},{id:"viescore",title:"VIEScore",venue:"ACL 2024",image:"/assets/img/posters/viescore.jpg",thumb:"/assets/img/posters/viescore-thumb.jpg",link:"https://tiger-ai-lab.github.io/VIEScore/"},{id:"imagenhub",title:"ImagenHub",venue:"ICLR 2024",image:"/assets/img/posters/imagenhub.jpg",thumb:"/assets/img/posters/imagenhub-thumb.jpg",link:"https://tiger-ai-lab.github.io/ImagenHub/"}],window.PS_BASE="";</script> <script type="module">
+  import * as THREE from "three";
+  import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+  import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+  const $ = (id) => document.getElementById(id);
+  const root = $("ps"), stage = $("ps-stage"), canvas = $("ps-canvas"), statusEl = $("ps-status");
+  const setStatus = (msg) => { statusEl.textContent = msg || ""; };
+  const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const MAX_STANDS = 6;
+  const UP = new THREE.Vector3(0, 1, 0);
+
+  // ---------- renderer / scene ----------
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping; // keep the posters' colours faithful
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.VSMShadowMap;
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  const maxTex = Math.min(renderer.capabilities.maxTextureSize, 2560);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(30, 16 / 9, 0.05, 80);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.minDistance = 0.5;
+  controls.maxDistance = 9;
+  controls.maxPolarAngle = Math.PI * 0.495;
+  controls.screenSpacePanning = true;
+
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xb8b2a8, 0.55);
+  scene.add(hemi);
+  const key = new THREE.DirectionalLight(0xffffff, 0.75);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.bias = -0.0006;
+  key.shadow.radius = 14;
+  key.shadow.blurSamples = 20;
+  scene.add(key, key.target);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.35);
+  rim.position.set(3, 2.5, -3);
+  scene.add(rim);
+
+  // shadow-only floor, so it blends seamlessly into the backdrop colour
+  const floorMat = new THREE.ShadowMaterial({ opacity: 0.2 });
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(40, 64), floorMat);
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const BACKDROPS = {
+    white: { bg: 0xffffff, shadow: 0.13, hemi: 0.6, key: 0.8 },
+    light: { bg: 0xeceae6, shadow: 0.16, hemi: 0.6, key: 0.8 },
+    warm: { bg: 0xb9b2a7, shadow: 0.2, hemi: 0.6, key: 0.85 },
+    dark: { bg: 0x1d1f23, shadow: 0.4, hemi: 0.5, key: 0.8 },
+  };
+  function setBackdrop(name) {
+    const b = BACKDROPS[name] || BACKDROPS.white;
+    scene.background = new THREE.Color(b.bg);
+    floorMat.opacity = b.shadow;
+    hemi.intensity = b.hemi;
+    key.intensity = b.key;
+    stage.style.background = "#" + new THREE.Color(b.bg).getHexString();
+    $("ps-loading").style.color = name === "dark" ? "#aaa" : "#666";
+  }
+
+  // ---------- stands ----------
+  const metal = new THREE.MeshStandardMaterial({ color: 0xc8cbd0, metalness: 0.85, roughness: 0.32 });
+  const darkMetal = new THREE.MeshStandardMaterial({ color: 0x2b2d31, metalness: 0.5, roughness: 0.5 });
+  const felt = new THREE.MeshStandardMaterial({ color: 0x4a4d52, roughness: 0.95, metalness: 0 });
+  const pinMat = new THREE.MeshStandardMaterial({ color: 0xd23c32, roughness: 0.35, metalness: 0.1 });
+
+  function mesh(geo, mat, x, y, z) {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, y, z);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    return m;
+  }
+
+  // One stand, built around its own origin, poster facing +z.
+  function makeStand(aspect, tex) {
+    let pw, ph;
+    if (aspect < 1) { ph = 1.189; pw = ph * aspect; }
+    else { pw = Math.min(1.7, 1.0 * aspect); ph = pw / aspect; if (ph > 1.0) { ph = 1.0; pw = ph * aspect; } }
+    const m = 0.05, bw = pw + 2 * m, bh = ph + 2 * m, depth = 0.028;
+    const bottom = aspect < 1 ? 0.62 : 0.85;
+    const cy = bottom + bh / 2, top = bottom + bh;
+    const dims = { pw, ph, bw, bh, cy, top };
+
+    const g = new THREE.Group();
+    g.add(mesh(new THREE.BoxGeometry(bw, bh, depth), felt, 0, cy, 0));
+    const f = 0.022, fd = depth + 0.01;
+    g.add(mesh(new THREE.BoxGeometry(bw + 2 * f, f, fd), metal, 0, top + f / 2, 0));
+    g.add(mesh(new THREE.BoxGeometry(bw + 2 * f, f, fd), metal, 0, bottom - f / 2, 0));
+    g.add(mesh(new THREE.BoxGeometry(f, bh, fd), metal, -bw / 2 - f / 2, cy, 0));
+    g.add(mesh(new THREE.BoxGeometry(f, bh, fd), metal, bw / 2 + f / 2, cy, 0));
+    // the print: an emissive copy keeps it bright and legible under any light
+    const posterMat = new THREE.MeshStandardMaterial({
+      map: tex, emissiveMap: tex, color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.32,
+      roughness: 0.6, metalness: 0, envMapIntensity: 0.2,
+    });
+    const poster = mesh(new THREE.PlaneGeometry(pw, ph), posterMat, 0, cy, depth / 2 + 0.0015);
+    poster.castShadow = false;
+    g.add(poster);
+    const postR = 0.017, postX = bw / 2 + f + postR + 0.004, postH = top + 0.06;
+    for (const sx of [-1, 1]) {
+      const x = sx * postX;
+      g.add(mesh(new THREE.CylinderGeometry(postR, postR, postH, 24), metal, x, postH / 2, 0));
+      g.add(mesh(new THREE.SphereGeometry(postR * 1.15, 20, 12), darkMetal, x, postH, 0));
+      g.add(mesh(new THREE.BoxGeometry(0.05, 0.03, 0.62), darkMetal, x, 0.015, 0));
+      for (const sz of [-1, 1]) g.add(mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.012, 16), darkMetal, x, 0.006, sz * 0.29));
+      for (const yy of [bottom + 0.06, top - 0.06]) {
+        g.add(mesh(new THREE.BoxGeometry(postX - bw / 2 + 0.01, 0.03, 0.02), darkMetal, sx * (bw / 2 + (postX - bw / 2) / 2), yy, 0));
+      }
+    }
+    const pinGeo = new THREE.CylinderGeometry(0.011, 0.011, 0.012, 20);
+    pinGeo.rotateX(Math.PI / 2);
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+      g.add(mesh(pinGeo, pinMat, sx * (pw / 2 - 0.022), cy + sy * (ph / 2 - 0.022), depth / 2 + 0.008));
+    }
+    const back = mesh(new THREE.PlaneGeometry(bw, bh), felt, 0, cy, -depth / 2 - 0.0005);
+    back.rotation.y = Math.PI;
+    g.add(back);
+    return { group: g, poster, posterMat, dims, center: new THREE.Vector3(), normal: new THREE.Vector3(0, 0, 1), tangent: new THREE.Vector3(1, 0, 0) };
+  }
+
+  function disposeStand(st) {
+    st.group.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
+    st.posterMat.dispose(); // textures are cached and reused
+    scene.remove(st.group);
+  }
+
+  let stands = [];
+  const bounds = { center: new THREE.Vector3(), radius: 1, box: new THREE.Box3() };
+  const layoutSel = $("ps-layout");
+  const layoutMode = () => (stands.length === 1 ? "single" : layoutSel.value);
+
+  // Distance at which a stand's board fills the frame.
+  function fitDistance(w, h) {
+    const v = THREE.MathUtils.degToRad(camera.fov) / 2;
+    return Math.max((h / 2) / Math.tan(v), (w / 2) / (Math.tan(v) * camera.aspect));
+  }
+  const posterFit = (st) => fitDistance(st.dims.bw * 1.12, st.dims.bh * 1.12);
+
+  function setStandPose(st, x, z, ry) {
+    st.group.position.set(x, 0, z);
+    st.group.rotation.y = ry;
+    st.center.set(x, st.dims.cy, z);
+    st.normal.set(Math.sin(ry), 0, Math.cos(ry));
+    st.tangent.set(Math.cos(ry), 0, -Math.sin(ry));
+  }
+
+  // Arrange the stands. Depends on the camera aspect (the aisle is made wide
+  // enough to frame a poster from across it), so it re-runs on resize.
+  function layoutStands() {
+    const mode = layoutMode();
+    const footprint = (st) => st.dims.bw + 0.12; // board plus posts
+    if (mode === "single") {
+      setStandPose(stands[0], 0, 0, 0);
+    } else if (mode === "row" || mode === "arc") {
+      const gap = 0.8;
+      const widths = stands.map((st) => footprint(st) + gap);
+      const W = widths.reduce((a, b) => a + b, 0);
+      const R = Math.max(3.2, W / (Math.PI * 0.62)); // arc spans at most ~110 degrees
+      let cursor = -W / 2;
+      stands.forEach((st, i) => {
+        const mid = cursor + widths[i] / 2;
+        cursor += widths[i];
+        if (mode === "row") setStandPose(st, mid, 0, 0);
+        else {
+          const th = mid / R;
+          setStandPose(st, R * Math.sin(th), R - R * Math.cos(th), -th);
+        }
+      });
+    } else {
+      // aisle: alternate sides, staggered, facing across
+      const dMax = Math.max(...stands.map(posterFit));
+      const half = (dMax + 0.75) / 2;
+      const step = (Math.max(...stands.map(footprint)) + 0.7) / 2;
+      const z0 = ((stands.length - 1) * step) / 2;
+      stands.forEach((st, i) => {
+        const side = i % 2 === 0 ? -1 : 1;
+        // angled towards the entrance (herringbone) so the faces read from the aisle
+        const yaw = Math.PI / 2 - 0.55;
+        setStandPose(st, side * half, z0 - i * step, side < 0 ? yaw : -yaw);
+      });
+    }
+    bounds.box.makeEmpty();
+    stands.forEach((st) => { st.group.updateMatrixWorld(true); bounds.box.expandByObject(st.group); });
+    const sphere = bounds.box.getBoundingSphere(new THREE.Sphere());
+    bounds.center.copy(sphere.center);
+    bounds.radius = sphere.radius;
+    // light + shadow camera follow the scene's extent
+    key.target.position.copy(bounds.center).setY(0);
+    key.position.copy(bounds.center).add(new THREE.Vector3(-1.6, 6, 2.6));
+    const ext = bounds.radius + 1.5;
+    Object.assign(key.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 0.5, far: 20 });
+    key.shadow.camera.updateProjectionMatrix();
+    controls.maxDistance = Math.max(9, overviewDistance() * 1.8);
+  }
+
+  // ---------- camera poses ----------
+  // A pose is { pos, tgt, n }: n is the direction the camera backs away along.
+  const target = new THREE.Vector3();
+  function setPose(p) {
+    camera.position.copy(p.pos);
+    target.copy(p.tgt);
+    camera.lookAt(target);
+    controls.target.copy(target);
+  }
+  function currentPose() {
+    const pos = camera.position.clone(), tgt = controls.target.clone();
+    return { pos, tgt, n: pos.clone().sub(tgt).normalize() };
+  }
+  function orbitPose(center, az, el, dist) {
+    const pos = new THREE.Vector3(
+      center.x + dist * Math.sin(az) * Math.cos(el),
+      center.y + dist * Math.sin(el),
+      center.z + dist * Math.cos(az) * Math.cos(el)
+    );
+    return { pos, tgt: center.clone(), n: pos.clone().sub(center).normalize() };
+  }
+  function place(az, el, dist, ty) { setPose(orbitPose(new THREE.Vector3(0, ty, 0), az, el, dist)); }
+
+  // in front of a stand; k scales distance, lat slides sideways (in board widths)
+  function standPose(st, k, lat = 0) {
+    const side = st.tangent.clone().multiplyScalar(lat * st.dims.bw);
+    const pos = st.center.clone().addScaledVector(st.normal, posterFit(st) * k).add(side);
+    pos.y += 0.03;
+    const tgt = st.center.clone().addScaledVector(side, 0.4);
+    return { pos, tgt, n: st.normal.clone() };
+  }
+  function overviewDir() {
+    return layoutMode() === "aisle" ? new THREE.Vector3(0.1, 0.42, 1).normalize() : new THREE.Vector3(-0.14, 0.2, 1).normalize();
+  }
+  // Smallest distance along dir at which every corner of the stands' box is in frame.
+  function overviewDistance(dir = overviewDir(), tgt = bounds.center) {
+    const v = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), h = v * camera.aspect;
+    const fwd = dir.clone().negate();
+    const right = new THREE.Vector3().crossVectors(fwd, UP).normalize();
+    const up = new THREE.Vector3().crossVectors(right, fwd);
+    const { min, max } = bounds.box;
+    let d = 0;
+    for (const x of [min.x, max.x]) for (const y of [min.y, max.y]) for (const z of [min.z, max.z]) {
+      const p = new THREE.Vector3(x, y, z).sub(tgt);
+      const depth = p.dot(dir);
+      d = Math.max(d, Math.abs(p.dot(right)) / h + depth, Math.abs(p.dot(up)) / v + depth);
+    }
+    return d * 1.08;
+  }
+  function overviewPose(azOffset = 0) {
+    const dir = overviewDir().applyAxisAngle(UP, azOffset);
+    const tgt = bounds.center.clone();
+    tgt.y = Math.min(tgt.y, 1.2);
+    const pos = tgt.clone().addScaledVector(dir, overviewDistance(dir, tgt));
+    return { pos, tgt, n: dir };
+  }
+  const singleHome = () => {
+    const st = stands[0];
+    return orbitPose(new THREE.Vector3(0, st.dims.top * 0.52, 0), rad(-16), rad(5), fullFit(st) * 1.02);
+  };
+  const fullFit = (st) => fitDistance(st.dims.bw + 0.6, st.dims.top + 0.4);
+  const homePose = () => (stands.length === 1 ? singleHome() : overviewPose());
+
+  // Glide between two poses: back away from the first, arrive at the second
+  // from straight in front of it (cubic Bezier), easing in and out.
+  const bez = (a, b, c, d, s) => {
+    const u = 1 - s;
+    return a.clone().multiplyScalar(u * u * u)
+      .addScaledVector(b, 3 * u * u * s)
+      .addScaledVector(c, 3 * u * s * s)
+      .addScaledVector(d, s * s * s);
+  };
+  function travel(A, B) {
+    const k = Math.min(1.4, 0.35 * A.pos.distanceTo(B.pos));
+    const c1 = A.pos.clone().addScaledVector(A.n, k);
+    const c2 = B.pos.clone().addScaledVector(B.n, k);
+    return (s) => {
+      const e = ease(s);
+      return { pos: bez(A.pos, c1, c2, B.pos, e), tgt: A.tgt.clone().lerp(B.tgt, e) };
+    };
+  }
+  const lerpPose = (a, b, s) => ({ pos: a.pos.clone().lerp(b.pos, s), tgt: a.tgt.clone().lerp(b.tgt, s) });
+
+  // ---------- motions ----------
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const sine = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
+  const lerp = THREE.MathUtils.lerp, rad = THREE.MathUtils.degToRad;
+
+  const MOTION_OPTIONS = {
+    single: [["orbit", "Slow orbit"], ["reveal", "Side reveal"], ["dolly", "Push in"], ["spin", "Full turn"]],
+    multi: [["tour", "Walkthrough"], ["track", "Tracking shot"], ["overview", "Overview orbit"]],
+  };
+
+  // Each returns f(t), t in [0,1], that places the camera. Built at play time
+  // so it uses the current layout and aspect ratio.
+  function motionFn(name) {
+    if (stands.length === 1) {
+      const st = stands[0], d = st.dims;
+      const full = fullFit(st), poster = posterFit(st);
+      const at = (az, el, dist, ty) => setPose(orbitPose(new THREE.Vector3(0, ty, 0), rad(az), rad(el), dist));
+      const single = {
+        orbit: (t) => { const s = sine(t); at(lerp(-32, 32, s), lerp(3, 7, s), poster * 1.22, d.cy - 0.05); },
+        reveal: (t) => { const s = ease(Math.min(1, t * 1.25)); at(lerp(78, 0, s), lerp(10, 2, s), lerp(full * 1.05, poster * 1.08, s), lerp(d.top * 0.55, d.cy, s)); },
+        dolly: (t) => { const s = ease(t); at(lerp(-10, -3, s), lerp(6, 1, s), lerp(full * 1.05, poster * 0.5, s), lerp(d.cy - 0.1, d.cy + d.ph * 0.18, s)); },
+        spin: (t) => { const s = ease(t); at(lerp(0, 360, s), 6, full * 0.9, d.cy - 0.1); },
+      };
+      return single[name] || single.orbit;
+    }
+
+    if (name === "overview") {
+      return (t) => { const s = sine(t); const p = overviewPose(rad(lerp(-24, 24, s))); p.pos.y += lerp(0.5, 0, s); setPose(p); };
+    }
+
+    if (name === "track") {
+      if (layoutMode() === "aisle") {
+        // walk down the middle of the aisle, glancing at each side
+        const zs = stands.map((st) => st.center.z);
+        const zStart = Math.max(...zs) + 2.4, zEnd = Math.min(...zs) - 0.6;
+        return (t) => {
+          const s = sine(t), z = lerp(zStart, zEnd, s);
+          const look = Math.sin(s * Math.PI * (stands.length - 0.5)) * 0.9;
+          setPose({ pos: new THREE.Vector3(0, 1.5, z), tgt: new THREE.Vector3(look, 1.32, z - 3) });
+        };
+      }
+      const pts = stands.map((st) => standPose(st, 1.32).pos);
+      const tgs = stands.map((st) => st.center.clone());
+      const extend = (arr) => {
+        const a = arr[0].clone().multiplyScalar(1.8).addScaledVector(arr[1], -0.8);
+        const n = arr.length;
+        const b = arr[n - 1].clone().multiplyScalar(1.8).addScaledVector(arr[n - 2], -0.8);
+        return [a, ...arr, b];
+      };
+      const pc = new THREE.CatmullRomCurve3(extend(pts), false, "centripetal");
+      const tc = new THREE.CatmullRomCurve3(extend(tgs), false, "centripetal");
+      return (t) => { const u = sine(t); setPose({ pos: pc.getPointAt(u), tgt: tc.getPointAt(u) }); };
+    }
+
+    // tour: establishing shot -> each poster in turn (settle, drift) -> pull back
+    const ov = overviewPose();
+    const segs = [];
+    let prev = ov;
+    stands.forEach((st, i) => {
+      const a = standPose(st, 1.14, -0.04), b = standPose(st, 1.02, 0.04);
+      segs.push({ w: i === 0 ? 1.5 : 1.6, f: travel(prev, a) });
+      segs.push({ w: 2.4, f: (s) => lerpPose(a, b, sine(s)) });
+      prev = b;
+    });
+    segs.push({ w: 1.6, f: travel(prev, ov) });
+    const W = segs.reduce((a, s) => a + s.w, 0);
+    return (t) => {
+      let x = t * W;
+      for (let i = 0; i < segs.length; i++) {
+        const sg = segs[i];
+        if (x <= sg.w || i === segs.length - 1) { setPose(sg.f(Math.min(1, x / sg.w))); return; }
+        x -= sg.w;
+      }
+    };
+  }
+
+  // ---------- sizing ----------
+  const FORMATS = { "16:9": [1920, 1080], "4:3": [1440, 1080], "1:1": [1080, 1080], "4:5": [1080, 1350], "9:16": [1080, 1920] };
+  let fixedSize = null; // set while exporting
+  function resize() {
+    let w, h, pr;
+    if (fixedSize) { [w, h] = fixedSize; pr = 1; }
+    else {
+      const r = stage.getBoundingClientRect();
+      w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height));
+      pr = Math.min(window.devicePixelRatio || 1, 2);
+    }
+    renderer.setPixelRatio(pr);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    if (stands.length) layoutStands();
+  }
+  new ResizeObserver(() => { if (!fixedSize) resize(); }).observe(stage);
+
+  // ---------- loop ----------
+  let anim = null; // { fn, start, dur, tick, onDone }
+  let exporting = false; // the exporter renders each frame itself
+  function frame(now) {
+    if (exporting) {
+      // nothing
+    } else if (anim) {
+      const t = Math.min(1, (now - anim.start) / anim.dur);
+      anim.fn(t);
+      if (anim.tick) anim.tick(t);
+      renderer.render(scene, camera);
+      if (t >= 1) { const done = anim.onDone; anim = null; controls.enabled = true; done && done(); }
+    } else {
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(frame);
+  }
+  function play(fn, seconds, tick) {
+    return new Promise((resolve) => {
+      if (anim && anim.onDone) anim.onDone();
+      controls.enabled = false;
+      anim = { fn, start: performance.now(), dur: seconds * 1000, tick, onDone: resolve };
+    });
+  }
+  function flyTo(pose, seconds = 1.1) {
+    if (reduceMotion) { setPose(pose); return Promise.resolve(); }
+    const go = travel(currentPose(), pose);
+    return play((t) => setPose(go(t)), seconds);
+  }
+
+  // ---------- poster images ----------
+  function fitCanvas(src, sw, sh) {
+    const s = Math.min(1, maxTex / Math.max(sw, sh));
+    const c = document.createElement("canvas");
+    c.width = Math.round(sw * s); c.height = Math.round(sh * s);
+    const g = c.getContext("2d");
+    g.imageSmoothingQuality = "high";
+    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(src, 0, 0, c.width, c.height);
+    return c;
+  }
+  function loadImageURL(url) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error("Could not read that image."));
+      img.src = url;
+    });
+  }
+  function makeTexture(c) {
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = maxAniso;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    return { tex, w: c.width, h: c.height };
+  }
+
+  let pdfjsReady = null;
+  function loadPdfJs() {
+    if (!pdfjsReady) {
+      pdfjsReady = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+        s.onload = () => {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+          resolve(window.pdfjsLib);
+        };
+        s.onerror = () => { pdfjsReady = null; reject(new Error("Could not load the PDF reader.")); };
+        document.head.appendChild(s);
+      });
+    }
+    return pdfjsReady;
+  }
+  async function pdfToCanvas(file) {
+    const pdfjs = await loadPdfJs();
+    const doc = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+    const page = await doc.getPage(1);
+    const base = page.getViewport({ scale: 1 });
+    const vp = page.getViewport({ scale: maxTex / Math.max(base.width, base.height) });
+    const c = document.createElement("canvas");
+    c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+    const g = c.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    await page.render({ canvasContext: g, viewport: vp }).promise;
+    doc.destroy();
+    return c;
+  }
+
+  // ---------- library & selection ----------
+  const library = (window.PS_POSTERS || []).map((p) => ({
+    key: p.id, name: p.id, title: p.title, venue: p.venue || "",
+    url: window.PS_BASE + p.image, thumb: window.PS_BASE + (p.thumb || p.image),
+  }));
+  const texCache = new Map();
+  function loadTex(item) {
+    if (!texCache.has(item.key)) {
+      const p = (item.canvas ? Promise.resolve(item.canvas) : loadImageURL(item.url).then((img) => fitCanvas(img, img.naturalWidth, img.naturalHeight)))
+        .then(makeTexture);
+      p.catch(() => texCache.delete(item.key));
+      texCache.set(item.key, p);
+    }
+    return texCache.get(item.key);
+  }
+
+  let selected = [];
+  const mineList = $("ps-mine"), yoursList = $("ps-yours"), uploadTile = $("ps-upload-tile");
+  const tiles = new Map();
+
+  function addTile(item) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ps-poster";
+    b.setAttribute("role", "checkbox");
+    b.setAttribute("aria-checked", "false");
+    const img = document.createElement("img");
+    img.alt = ""; img.loading = "lazy"; img.src = item.thumb;
+    const badge = document.createElement("span");
+    badge.className = "ps-badge"; badge.setAttribute("aria-hidden", "true");
+    const name = document.createElement("span");
+    name.className = "ps-name";
+    name.append(item.title, document.createElement("br"));
+    const sm = document.createElement("small"); sm.textContent = item.venue; name.append(sm);
+    b.append(img, badge, name);
+    b.addEventListener("click", () => toggle(item));
+    b.addEventListener("mouseenter", () => loadTex(item)); // warm the cache
+    if (item.canvas) yoursList.insertBefore(b, uploadTile);
+    else mineList.appendChild(b);
+    tiles.set(item.key, b);
+  }
+  function renderTiles() {
+    tiles.forEach((el, k) => {
+      const i = selected.indexOf(k);
+      el.setAttribute("aria-checked", i >= 0 ? "true" : "false");
+      el.querySelector(".ps-badge").textContent = i >= 0 ? String(i + 1) : "";
+    });
+  }
+  function toggle(item) {
+    const i = selected.indexOf(item.key);
+    if (i >= 0) {
+      if (selected.length === 1) { setStatus("Keep at least one poster on a stand."); return; }
+      selected.splice(i, 1);
+    } else {
+      if (selected.length >= MAX_STANDS) { setStatus("Up to " + MAX_STANDS + " stands at once. Deselect one first."); return; }
+      selected.push(item.key);
+    }
+    setStatus("");
+    renderTiles();
+    rebuild(true);
+  }
+
+  let buildToken = 0;
+  async function rebuild(animate) {
+    const token = ++buildToken;
+    const items = selected.map((k) => library.find((it) => it.key === k));
+    const slow = setTimeout(() => setStatus("Loading posters…"), 250);
+    let texs;
+    try { texs = await Promise.all(items.map(loadTex)); }
+    catch (e) { clearTimeout(slow); setStatus("Could not load a poster."); return; }
+    clearTimeout(slow);
+    if (token !== buildToken) return;
+    if (/^Loading/.test(statusEl.textContent)) setStatus("");
+    const prevCount = stands.length;
+    stands.forEach(disposeStand);
+    stands = texs.map((t) => makeStand(t.w / t.h, t.tex));
+    stands.forEach((st) => scene.add(st.group));
+    layoutStands();
+    $("ps-layout-wrap").hidden = stands.length < 2;
+    if ((prevCount < 2) !== (stands.length < 2)) updateMotionOptions();
+    if (animate) flyTo(homePose(), 1.2);
+    else setPose(homePose());
+  }
+
+  function updateMotionOptions() {
+    const opts = MOTION_OPTIONS[stands.length > 1 ? "multi" : "single"];
+    const motionSel = $("ps-motion");
+    motionSel.innerHTML = "";
+    for (const [v, label] of opts) motionSel.add(new Option(label, v));
+  }
+
+  // uploads (several at once is fine)
+  let uploadCount = 0;
+  async function addFiles(files) {
+    files = [...files].filter(Boolean);
+    if (!files.length) return;
+    let added = 0, skipped = 0;
+    for (const file of files) {
+      const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+      if (!isPdf && !/^image\//.test(file.type)) { setStatus("Skipped " + file.name + ": please use PDF, PNG or JPG."); continue; }
+      setStatus("Reading " + file.name + "…");
+      try {
+        let c;
+        if (isPdf) c = await pdfToCanvas(file);
+        else {
+          const url = URL.createObjectURL(file);
+          try { const img = await loadImageURL(url); c = fitCanvas(img, img.naturalWidth, img.naturalHeight); }
+          finally { URL.revokeObjectURL(url); }
+        }
+        const t = document.createElement("canvas");
+        t.width = 240; t.height = Math.round((240 * c.height) / c.width);
+        const tg = t.getContext("2d");
+        tg.imageSmoothingQuality = "high";
+        tg.drawImage(c, 0, 0, t.width, t.height);
+        const item = {
+          key: "upload-" + ++uploadCount, canvas: c, thumb: t.toDataURL("image/jpeg", 0.8),
+          name: file.name.replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-").slice(0, 60) || "poster",
+          title: file.name.replace(/\.[^.]+$/, ""), venue: isPdf ? "Your PDF" : "Your image",
+        };
+        library.push(item);
+        addTile(item);
+        if (selected.length < MAX_STANDS) { selected.push(item.key); added++; } else skipped++;
+      } catch (e) {
+        console.error(e);
+        setStatus(e.message || "Could not read " + file.name + ".");
+      }
+    }
+    renderTiles();
+    if (added) await rebuild(true);
+    if (added || skipped) {
+      setStatus((added ? "Added " + added + " poster" + (added > 1 ? "s" : "") + "." : "") +
+        (skipped ? " " + skipped + " not placed: up to " + MAX_STANDS + " stands at once." : ""));
+    }
+  }
+  $("ps-file").addEventListener("change", (e) => { addFiles(e.target.files); e.target.value = ""; });
+  let dragDepth = 0;
+  const hasFiles = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
+  window.addEventListener("dragenter", (e) => { if (hasFiles(e)) { dragDepth++; $("ps-drop").hidden = false; } });
+  window.addEventListener("dragleave", () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) $("ps-drop").hidden = true; });
+  window.addEventListener("dragover", (e) => { if (hasFiles(e)) e.preventDefault(); });
+  window.addEventListener("drop", (e) => {
+    if (!e.dataTransfer?.files?.length) return;
+    e.preventDefault(); dragDepth = 0; $("ps-drop").hidden = true;
+    addFiles(e.dataTransfer.files);
+  });
+
+  // ---------- click a poster to walk up to it ----------
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  function posterAt(ev) {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(stands.map((st) => st.poster), false)[0];
+    return hit ? stands.find((st) => st.poster === hit.object) : null;
+  }
+  let downAt = null;
+  canvas.addEventListener("pointerdown", (e) => { downAt = [e.clientX, e.clientY]; });
+  canvas.addEventListener("pointerup", (e) => {
+    if (!downAt || exporting) return;
+    const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]);
+    downAt = null;
+    if (moved > 5) return;
+    const st = posterAt(e);
+    if (st) flyTo(standPose(st, 1.02), 1.3);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (e.buttons || exporting || anim) return;
+    canvas.classList.toggle("over-poster", !!posterAt(e));
+  });
+
+  // ---------- controls ----------
+  const motionSel = $("ps-motion"), lengthSel = $("ps-length"), formatSel = $("ps-format"), backdropSel = $("ps-backdrop");
+  const btns = [$("ps-preview"), $("ps-export"), $("ps-export-gif"), $("ps-still"), $("ps-reset")];
+  const busy = (on) => {
+    btns.forEach((b) => (b.disabled = on));
+    [motionSel, lengthSel, formatSel, backdropSel, layoutSel].forEach((s) => (s.disabled = on));
+    root.classList.toggle("is-busy", on);
+  };
+  function seconds() {
+    if (lengthSel.value !== "auto") return +lengthSel.value;
+    const n = stands.length;
+    if (n === 1) return 8;
+    if (motionSel.value === "tour") return Math.min(40, Math.round(3 + 4 * n));
+    if (motionSel.value === "track") return Math.min(30, Math.round(3 + 2.5 * n));
+    return 10;
+  }
+
+  backdropSel.value = "white";
+  setBackdrop("white");
+  backdropSel.addEventListener("change", () => setBackdrop(backdropSel.value));
+  layoutSel.addEventListener("change", () => { layoutStands(); flyTo(homePose(), 1.2); });
+  formatSel.addEventListener("change", () => {
+    stage.dataset.format = formatSel.value;
+    requestAnimationFrame(() => { resize(); setPose(homePose()); });
+  });
+  $("ps-reset").addEventListener("click", () => flyTo(homePose(), 0.9));
+
+  $("ps-preview").addEventListener("click", async () => {
+    busy(true);
+    await play(motionFn(motionSel.value), seconds());
+    busy(false);
+  });
+
+  function pickMime() {
+    const types = ["video/mp4;codecs=avc1.640028", "video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+    return types.find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+  }
+  function download(blob, name) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+
+  const FPS = 30, HOLD = 0.4; // seconds of stillness at each end
+  function frameT(i, total, fps = FPS) {
+    const hold = Math.round(HOLD * fps);
+    return Math.min(1, Math.max(0, (i - hold) / Math.max(1, total - 2 * hold - 1)));
+  }
+  const nextTick = () => new Promise((r) => setTimeout(r, 0));
+
+  // Preferred: encode frame by frame with WebCodecs, so the video is a smooth
+  // 30 fps however slow the GPU is (and usually faster than real time).
+  async function encodeWebCodecs(fn, secs, w, h, progress) {
+    if (!window.VideoEncoder || !window.VideoFrame) return null;
+    const bitrate = w * h > 2e6 ? 16e6 : 12e6;
+    let config = null;
+    for (const codec of ["avc1.640033", "avc1.640028", "avc1.4d0033", "avc1.42003e"]) {
+      const c = { codec, width: w, height: h, bitrate, framerate: FPS, latencyMode: "quality", avc: { format: "avc" } };
+      try { if ((await VideoEncoder.isConfigSupported(c)).supported) { config = c; break; } } catch (e) {}
+    }
+    if (!config) return null;
+    const { Muxer, ArrayBufferTarget } = await import("https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.mjs");
+    const muxer = new Muxer({ target: new ArrayBufferTarget(), video: { codec: "avc", width: w, height: h, frameRate: FPS }, fastStart: "in-memory" });
+    let failure = null;
+    const encoder = new VideoEncoder({ output: (chunk, meta) => muxer.addVideoChunk(chunk, meta), error: (e) => (failure = e) });
+    encoder.configure(config);
+    const total = Math.round((secs + 2 * HOLD) * FPS);
+    for (let i = 0; i < total; i++) {
+      if (failure) throw failure;
+      fn(frameT(i, total));
+      renderer.render(scene, camera);
+      const vf = new VideoFrame(canvas, { timestamp: Math.round((i * 1e6) / FPS), duration: Math.round(1e6 / FPS) });
+      encoder.encode(vf, { keyFrame: i % (FPS * 2) === 0 });
+      vf.close();
+      while (encoder.encodeQueueSize > 6) await new Promise((r) => setTimeout(r, 5));
+      if (i % 3 === 0) { progress(i / total); await nextTick(); }
+    }
+    await encoder.flush();
+    encoder.close();
+    if (failure) throw failure;
+    muxer.finalize();
+    return { blob: new Blob([muxer.target.buffer], { type: "video/mp4" }), ext: "mp4" };
+  }
+
+  // Fallback: record the canvas in real time.
+  async function recordRealtime(fn, secs, w, h, progress) {
+    const mime = pickMime();
+    if (!mime || !canvas.captureStream) return null;
+    const stream = canvas.captureStream(FPS);
+    const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: w * h > 2e6 ? 14e6 : 10e6 });
+    const chunks = [];
+    rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+    const stopped = new Promise((r) => (rec.onstop = r));
+    fn(0);
+    renderer.render(scene, camera);
+    rec.start(250);
+    await new Promise((r) => setTimeout(r, HOLD * 1000));
+    exporting = false;
+    await play(fn, secs, progress);
+    exporting = true;
+    await new Promise((r) => setTimeout(r, HOLD * 1000));
+    rec.stop();
+    await stopped;
+    stream.getTracks().forEach((t) => t.stop());
+    return { blob: new Blob(chunks, { type: mime.split(";")[0] }), ext: mime.startsWith("video/mp4") ? "mp4" : "webm" };
+  }
+
+  // GIF: smaller and lower frame rate (GIFs get big fast). Frames are rendered
+  // at twice the size and scaled down for smoother text, then each frame gets
+  // its own 256-colour palette.
+  const GIF_FPS = 15;
+  const GIF_SIZES = { "16:9": [720, 405], "4:3": [640, 480], "1:1": [540, 540], "4:5": [480, 600], "9:16": [405, 720] };
+  async function encodeGif(fn, secs, w, h, progress) {
+    const { GIFEncoder, quantize, applyPalette } = await import("https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js");
+    const gif = GIFEncoder();
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    g.imageSmoothingQuality = "high";
+    const total = Math.round((secs + 2 * HOLD) * GIF_FPS);
+    for (let i = 0; i < total; i++) {
+      fn(frameT(i, total, GIF_FPS));
+      renderer.render(scene, camera);
+      g.drawImage(canvas, 0, 0, w, h);
+      const data = g.getImageData(0, 0, w, h).data;
+      const palette = quantize(data, 256);
+      gif.writeFrame(applyPalette(data, palette), w, h, { palette, delay: Math.round(1000 / GIF_FPS), repeat: 0 });
+      progress(i / total);
+      await nextTick();
+    }
+    gif.finish();
+    return { blob: new Blob([gif.bytes()], { type: "image/gif" }), ext: "gif" };
+  }
+
+  const exportName = () => {
+    if (stands.length === 1) return library.find((it) => it.key === selected[0]).name;
+    return "session-" + stands.length + "-" + layoutSel.value;
+  };
+
+  async function runExport(kind) {
+    const motion = motionSel.value, secs = seconds();
+    const isGif = kind === "gif";
+    const [w, h] = isGif ? GIF_SIZES[formatSel.value] : FORMATS[formatSel.value];
+    busy(true);
+    if (anim) { const d = anim.onDone; anim = null; controls.enabled = true; d && d(); }
+    exporting = true;
+    fixedSize = isGif ? [w * 2, h * 2] : [w, h];
+    resize();
+    const fn = motionFn(motion);
+    $("ps-rec").hidden = false;
+    const progress = (t) => { $("ps-rec-text").textContent = "Exporting " + Math.round(t * 100) + "%"; };
+    progress(0);
+    setStatus("Making a " + secs + " s " + (isGif ? "GIF" : "video") + ". Keep this tab open.");
+    let out = null;
+    try {
+      if (isGif) out = await encodeGif(fn, secs, w, h, progress);
+      else {
+        try { out = await encodeWebCodecs(fn, secs, w, h, progress); }
+        catch (e) { console.warn("WebCodecs export failed, falling back to recording", e); out = null; }
+        if (!out) {
+          setStatus("Recording " + secs + " s in real time. Keep this tab open and visible.");
+          out = await recordRealtime(fn, secs, w, h, progress);
+        }
+      }
+    } catch (e) {
+      console.error(e);
+    }
+    $("ps-rec").hidden = true;
+    exporting = false;
+    fixedSize = null;
+    resize();
+    setPose(homePose());
+    busy(false);
+    if (!out) {
+      setStatus(isGif ? "Could not make the GIF. Check your connection and try again." : "This browser can't export video. Try a recent Chrome, Edge, Safari or Firefox.");
+      return;
+    }
+    download(out.blob, "poster-" + exportName() + "-" + motion + "-" + w + "x" + h + "." + out.ext);
+    const mb = (out.blob.size / 1e6).toFixed(1);
+    setStatus("Saved a " + w + "×" + h + " " + out.ext.toUpperCase() + " (" + mb + " MB)." +
+      (out.ext === "webm" ? " This browser only records WebM; Chrome, Edge and Safari make MP4." : "") +
+      (isGif && out.blob.size > 15e6 ? " That's a big GIF; a shorter length or the video export will be much smaller." : ""));
+  }
+  $("ps-export").addEventListener("click", () => runExport("video"));
+  $("ps-export-gif").addEventListener("click", () => runExport("gif"));
+
+  $("ps-still").addEventListener("click", () => {
+    const base = FORMATS[formatSel.value];
+    const k = Math.max(...base) * 2 <= renderer.capabilities.maxRenderbufferSize ? 2 : 1;
+    const pose = currentPose();
+    exporting = true;
+    fixedSize = base.map((v) => v * k);
+    resize();
+    setPose(pose);
+    renderer.render(scene, camera);
+    canvas.toBlob((blob) => {
+      const [w, h] = fixedSize;
+      fixedSize = null;
+      resize();
+      setPose(pose);
+      exporting = false;
+      download(blob, "poster-" + exportName() + "-" + w + "x" + h + ".png");
+      setStatus("Saved a " + w + "×" + h + " PNG.");
+    }, "image/png");
+  });
+
+  // ---------- start ----------
+  library.forEach(addTile);
+  updateMotionOptions();
+  resize();
+  requestAnimationFrame(frame);
+  const wanted = (new URLSearchParams(location.search).get("posters") || new URLSearchParams(location.search).get("poster") || "")
+    .split(",").filter((k) => library.some((it) => it.key === k)).slice(0, MAX_STANDS);
+  selected = wanted.length ? wanted : library.length ? [library[0].key] : [];
+  renderTiles();
+  if (selected.length) {
+    await rebuild(false);
+    if (!reduceMotion) {
+      // a gentle settle-in so it's obvious the scene is 3D
+      const home = homePose();
+      setPose(stands.length === 1 ? orbitPose(home.tgt, rad(-40), rad(5), home.pos.distanceTo(home.tgt)) : overviewPose(rad(-28)));
+      flyTo(home, 1.6);
+    }
+  } else setStatus("Add a poster to get started.");
+  $("ps-loading").hidden = true;
+</script> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Max W.F. Ku. ... Last updated: December 04, 2026. </div> </footer> <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script> <script src="/assets/js/bootstrap.bundle.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js" type="text/javascript"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script> <script src="/assets/js/no_defer.js?2781658a0a2b13ed609542042a859126"></script> <script defer src="/assets/js/common.js?b7816bd189846d29eded8745f9c4cf77"></script> <script defer src="/assets/js/copy_code.js?12775fdf7f95e901d7119054556e495f" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script> <script defer src="/assets/js/repo-stars.js?85c8525b1fcd3d1084b1d4ebcd1df475"></script> <script type="text/javascript">window.MathJax={tex:{tags:"ams"}};</script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.0/es5/tex-mml-chtml.min.js" integrity="sha256-rjmgmaB99riUNcdlrDtcAiwtLIojSxNyUFdl+Qh+rB4=" crossorigin="anonymous"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script type="text/javascript">function progressBarSetup(){"max"in document.createElement("progress")?(initializeProgressElement(),$(document).on("scroll",function(){progressBar.attr({value:getCurrentScrollPosition()})}),$(window).on("resize",initializeProgressElement)):(resizeProgressBar(),$(document).on("scroll",resizeProgressBar),$(window).on("resize",resizeProgressBar))}function getCurrentScrollPosition(){return $(window).scrollTop()}function initializeProgressElement(){let e=$("#navbar").outerHeight(!0);$("body").css({"padding-top":e}),$("progress-container").css({"padding-top":e}),progressBar.css({top:e}),progressBar.attr({max:getDistanceToScroll(),value:getCurrentScrollPosition()})}function getDistanceToScroll(){return $(document).height()-$(window).height()}function resizeProgressBar(){progressBar.css({width:getWidthPercentage()+"%"})}function getWidthPercentage(){return getCurrentScrollPosition()/getDistanceToScroll()*100}const progressBar=$("#progress");window.onload=function(){setTimeout(progressBarSetup,50)};</script> <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script> <script>addBackToTop();</script> <script type="module" src="/assets/js/search/ninja-keys.min.js?601a2d3465e2a52bec38b600518d5f70"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script>let theme=determineComputedTheme();const ninjaKeys=document.querySelector("ninja-keys");"dark"===theme?ninjaKeys.classList.add("dark"):ninjaKeys.classList.remove("dark");const openSearchModal=()=>{const e=$("#navbarNav");e.hasClass("show")&&e.collapse("hide"),ninjaKeys.open()};</script> <script>const ninja=document.querySelector("ninja-keys");ninja.data=[{id:"nav-about",title:"About",section:"Navigation",handler:()=>{window.location.href="/"}},{id:"nav-publications",title:"Publications",description:"publications in reversed chronological order.",section:"Navigation",handler:()=>{window.location.href="/publications/"}},{id:"nav-writing",title:"Writing",description:"",section:"Navigation",handler:()=>{window.location.href="/writing/"}},{id:"nav-tools",title:"Tools",description:"Small things I built and use.",section:"Navigation",handler:()=>{window.location.href="/tools/"}},{id:"post-hello-world",title:"Hello, world",description:"A placeholder post showing the folder layout.",section:"Posts",handler:()=>{window.location.href="/writing/2026/hello-world/"}},{id:"news-my-work-at-nvidia-phyprobe-is-accepted-to-neurips-2026",title:"My work at NVIDIA (PhyProbe) is Accepted to NeurIPS 2026.",description:"",section:"News"},{id:"news-joined-lt-a-href-quot-https-research-adobe-com-quot-gt-adobe-research-lt-a-gt-as-an-intern-for-summer-2026",title:"Joined &lt;a href=&quot;https://research.adobe.com/&quot;&gt;Adobe Research&lt;/a&gt; as an intern for Summer 2026.",description:"",section:"News"},{id:"news-imagenworld-and-editreward-accepted-to-iclr-2026",title:"ImagenWorld and EditReward Accepted to ICLR 2026.",description:"",section:"News"},{id:"news-achieved-a-total-of-1000-citations",title:"Achieved a total of 1000 citations.",description:"",section:"News"},{id:"news-joined-lt-a-href-quot-https-research-nvidia-com-labs-dir-quot-gt-nvidia-deep-imagination-research-lt-a-gt-as-an-intern-for-summer-2025",title:"Joined &lt;a href=&quot;https://research.nvidia.com/labs/dir/&quot;&gt;NVIDIA Deep Imagination Research&lt;/a&gt; as an intern for Summer 2025.",description:"",section:"News"},{id:"news-lt-a-href-quot-https-tiger-ai-lab-github-io-theoremexplainagent-quot-gt-theoremexplainagent-lt-a-gt-got-accepted-to-acl-2025-main-oral",title:"&lt;a href=&quot;https://tiger-ai-lab.github.io/TheoremExplainAgent/&quot;&gt;TheoremExplainAgent&lt;/a&gt; got accepted to ACL 2025 Main (Oral)!",description:"",section:"News"},{id:"news-lt-a-href-quot-https-github-com-tiger-ai-lab-anyv2v-quot-gt-anyv2v-lt-a-gt-got-accepted-to-tmlr-2024",title:"&lt;a href=&quot;https://github.com/TIGER-AI-Lab/AnyV2V&quot;&gt;AnyV2V&lt;/a&gt; got accepted to TMLR 2024!",description:"",section:"News"},{id:"news-lt-a-href-quot-https-huggingface-co-spaces-tiger-lab-genai-arena-quot-gt-genaiarena-lt-a-gt-got-accepted-to-neurips-2024-see-you-in-vancouver",title:"&lt;a href=&quot;https://huggingface.co/spaces/TIGER-Lab/GenAI-Arena&quot;&gt;GenAIArena&lt;/a&gt; got accepted to NeurIPS 2024! See you in Vancouver!",description:"",section:"News"},{id:"news-lt-a-href-quot-https-tiger-ai-lab-github-io-viescore-quot-gt-viescore-lt-a-gt-got-accepted-to-acl-2024-main-see-you-in-bangkok",title:"&lt;a href=&quot;https://tiger-ai-lab.github.io/VIEScore/&quot;&gt;VIEScore&lt;/a&gt; got accepted to ACL 2024 Main! See you in Bangkok!",description:"",section:"News"},{id:"news-lt-a-href-quot-https-tiger-ai-lab-github-io-imagenhub-quot-gt-imagenhub-lt-a-gt-got-accepted-to-iclr-2024-see-you-in-vienna",title:"&lt;a href=&quot;https://tiger-ai-lab.github.io/ImagenHub/&quot;&gt;ImagenHub&lt;/a&gt; got accepted to ICLR 2024! See you in Vienna!",description:"",section:"News"},{id:"projects-abu-robocon",title:"ABU Robocon",description:"Asia Undergraduate Robotics Contest. Each year we were given 500k HKD funding to build 2 robots to play in ABU Robocon HK (Biggest inter-university robotics event in Asia &amp; HK).",section:"Projects",handler:()=>{window.location.href="/projects/proj_aburobocon/"}},{id:"projects-anyv2v",title:"AnyV2V",description:"A video editing tool to perform Video Editing with only first frame edit. Published at TMLR 2024.",section:"Projects",handler:()=>{window.location.href="/projects/proj_anyv2v/"}},{id:"projects-dreamedit",title:"DreamEdit",description:"A pipeline for controllable Subject Replacement and Subject Addition in images. Published at TMLR 2023.",section:"Projects",handler:()=>{window.location.href="/projects/proj_dreamedit/"}},{id:"projects-1stperson-bomberman",title:"1stPerson Bomberman",description:"A 3D first person bomberman game in VR and mobile.",section:"Projects",handler:()=>{window.location.href="/projects/proj_eie3360/"}},{id:"projects-genai-arena",title:"GenAI-Arena",description:"An open platform to benchmark visual generative models. Published at NeurIPS 2024.",section:"Projects",handler:()=>{window.location.href="/projects/proj_genaiarena/"}},{id:"projects-imagenhub",title:"ImagenHub",description:"A one-stop library to standardize the inference and evaluation of all the conditional image generation models. Published at ICLR 2024.",section:"Projects",handler:()=>{window.location.href="/projects/proj_imagenhub/"}},{id:"projects-imagenmuseum",title:"ImagenMuseum",description:"A visualization page to showcase the generated images of image generation models.",section:"Projects",handler:()=>{window.location.href="/projects/proj_imagenmuseum/"}},{id:"projects-intelligent-painter",title:"Intelligent-Painter",description:"Paint a picture with a few expected objects, and generate the whole scene without text guidance. Published at ICIP 2023.",section:"Projects",handler:()=>{window.location.href="/projects/proj_ipainter/"}},{id:"projects-paper-warfare",title:"Paper Warfare",description:"A game inspired by collective primary school memories of Hong Kong teentagers playing paper-folded aircraft back in their childhood.",section:"Projects",handler:()=>{window.location.href="/projects/proj_sd3985/"}},{id:"projects-visualnovel-background-generator",title:"VisualNovel Background Generator",description:"A finetuned Stable Diffusion model to generate visual novel backgrounds.",section:"Projects",handler:()=>{window.location.href="/projects/proj_t2cgbg/"}},{id:"projects-renderer-toy",title:"Renderer Toy",description:"A Rasterization+Raytracing renderer toy built with only C++. Implemented TeamFortress2 video game shader.",section:"Projects",handler:()=>{window.location.href="/projects/proj_tf2shader/"}},{id:"projects-theoremexplainagent",title:"TheoremExplainAgent",description:"AI agent to explain theorems by generating 5 minutes long Manim Videos.",section:"Projects",handler:()=>{window.location.href="/projects/proj_theoremexplainagent/"}},{id:"projects-videogenhub",title:"VideoGenHub",description:"A one-stop library to standardize the inference for all the video generation models.",section:"Projects",handler:()=>{window.location.href="/projects/proj_videogenhub/"}},{id:"projects-viescore",title:"VIEScore",description:"A comprehensive evaluation metric for image generation and editing tasks. Published at ACL 2024.",section:"Projects",handler:()=>{window.location.href="/projects/proj_viescore/"}},{id:"projects-white-box-cartoonization-gan",title:"White-box Cartoonization GAN",description:"A pytorch implementation of Cartoon-based GAN.",section:"Projects",handler:()=>{window.location.href="/projects/proj_wbcartoonization/"}},{id:"socials-email",title:"Send email",section:"Socials",handler:()=>{window.open("mailto:%6D%33%6B%75@%75%77%61%74%65%72%6C%6F%6F.%63%61","_blank")}},{id:"socials-google-scholar",title:"Google Scholar",section:"Socials",handler:()=>{window.open("https://scholar.google.com/citations?user=oCFgVhUAAAAJ","_blank")}},{id:"socials-github",title:"GitHub",section:"Socials",handler:()=>{window.open("https://github.com/vinesmsuic","_blank")}},{id:"socials-linkedin",title:"LinkedIn",section:"Socials",handler:()=>{window.open("https://www.linkedin.com/in/max-ku-650571172","_blank")}},{id:"socials-threads",title:"Threads",description:"",section:"Socials",handler:()=>{window.open("https://www.threads.net/@kwfmax_","_blank")}},{id:"socials-x",title:"X",description:"Twitter",section:"Socials",handler:()=>{window.open("https://twitter.com/vinesmsuic","_blank")}},{id:"socials-youtube",title:"YouTube",section:"Socials",handler:()=>{window.open("https://youtube.com/@wing-fungku9953","_blank")}},{id:"socials-rss",title:"RSS Feed",section:"Socials",handler:()=>{window.open("/feed.xml","_blank")}},{id:"light-theme",title:"Change theme to light",description:"Change the theme of the site to Light",section:"Theme",handler:()=>{setThemeSetting("light")}},{id:"dark-theme",title:"Change theme to dark",description:"Change the theme of the site to Dark",section:"Theme",handler:()=>{setThemeSetting("dark")}},{id:"system-theme",title:"Use system default theme",description:"Change the theme of the site to System Default",section:"Theme",handler:()=>{setThemeSetting("system")}}];</script> <script src="/assets/js/shortcut-key.js"></script> </body> </html>
