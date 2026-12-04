@@ -1,0 +1,58 @@
+# Posters offered in /tools/poster-stand/.
+# image: full-res poster (JPG, ~3000px on the long side)
+# thumb: small picker thumbnail (~360px wide)
+# hidden: true keeps an entry here but leaves it out of the picker
+- id: phyprobe
+  title: PhyProbe
+  venue: NeurIPS 2026
+  image: /assets/img/posters/phyprobe.jpg
+  thumb: /assets/img/posters/phyprobe-thumb.jpg
+  link: https://research.nvidia.com/labs/cosmos-lab/phyprobe/
+- id: imagenworld
+  title: ImagenWorld
+  venue: ICLR 2026
+  image: /assets/img/posters/imagenworld.jpg
+  thumb: /assets/img/posters/imagenworld-thumb.jpg
+  link: https://tiger-ai-lab.github.io/ImagenWorld
+- id: editreward
+  title: EditReward
+  venue: ICLR 2026
+  image: /assets/img/posters/editreward.jpg
+  thumb: /assets/img/posters/editreward-thumb.jpg
+  link: https://tiger-ai-lab.github.io/EditReward
+- id: theoremexplainagent
+  title: TheoremExplainAgent
+  venue: ACL 2025
+  image: /assets/img/posters/theoremexplainagent.jpg
+  thumb: /assets/img/posters/theoremexplainagent-thumb.jpg
+  link: https://tiger-ai-lab.github.io/TheoremExplainAgent
+- id: genai-arena
+  title: GenAI Arena
+  venue: NeurIPS 2024
+  image: /assets/img/posters/genai-arena.jpg
+  thumb: /assets/img/posters/genai-arena-thumb.jpg
+  link: https://huggingface.co/spaces/TIGER-Lab/GenAI-Arena/
+- id: mmlu-pro
+  title: MMLU-Pro
+  venue: NeurIPS 2024
+  image: /assets/img/posters/mmlu-pro.jpg
+  thumb: /assets/img/posters/mmlu-pro-thumb.jpg
+  link: https://github.com/TIGER-AI-Lab/MMLU-Pro
+- id: videoscore
+  title: VideoScore
+  venue: EMNLP 2024
+  image: /assets/img/posters/videoscore.jpg
+  thumb: /assets/img/posters/videoscore-thumb.jpg
+  link: https://tiger-ai-lab.github.io/VideoScore/
+- id: viescore
+  title: VIEScore
+  venue: ACL 2024
+  image: /assets/img/posters/viescore.jpg
+  thumb: /assets/img/posters/viescore-thumb.jpg
+  link: https://tiger-ai-lab.github.io/VIEScore/
+- id: imagenhub
+  title: ImagenHub
+  venue: ICLR 2024
+  image: /assets/img/posters/imagenhub.jpg
+  thumb: /assets/img/posters/imagenhub-thumb.jpg
+  link: https://tiger-ai-lab.github.io/ImagenHub/
