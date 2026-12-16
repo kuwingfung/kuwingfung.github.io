@@ -1,7 +1,7 @@
 ---
 title: The Twilight of Heroism
 tags: [perspective]
-show: false
+show: true
 authors:
   - Max Ku
 subtitle: On Talent, Fame, and the Freedom to Change the World
