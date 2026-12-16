@@ -1510,3 +1510,161 @@ html[data-theme="dark"] .paper-badge {
     }
   }
 }
+
+// Depth figure for the essay's intervention-depth taxonomy. Markup:
+// figure.depth-ladder > .dl-head, .dl-axis, then one .dl-row[style="--d: n"]
+// per level (n = 0 for L1) holding .dl-level (.dl-badge, .dl-name, .dl-def)
+// and two .dl-cell[data-label], then figcaption. Deeper levels step right
+// and darken; on phones each level becomes a card.
+.depth-ladder {
+  margin: 2.2rem 0;
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 1.1rem;
+  row-gap: 8px;
+  .dl-head,
+  .dl-row {
+    display: contents;
+  }
+  .dl-head span {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+    padding-bottom: 0.2rem;
+    align-self: end;
+  }
+  .dl-axis {
+    grid-column: 1;
+    grid-row: 2 / span 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+    span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+      color: inherit;
+    }
+    i {
+      flex: 1;
+      width: 2px;
+      min-height: 2rem;
+      position: relative;
+      background: linear-gradient(color-mix(in srgb, var(--global-theme-color) 20%, var(--global-bg-color)), var(--global-theme-color));
+    }
+    i::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top: 7px solid var(--global-theme-color);
+      border-bottom: 0;
+    }
+  }
+  .dl-level {
+    grid-column: 2;
+    margin-left: calc(var(--d) * 0.85rem); // deeper levels step in
+    padding: 0.65rem 0.8rem;
+    border-radius: 0.45rem;
+    border-left: 4px solid var(--global-theme-color);
+    background: color-mix(in srgb, var(--global-theme-color) calc(7% + var(--d) * 9%), var(--global-bg-color));
+    line-height: 1.35;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+  .dl-level span {
+    color: inherit;
+  }
+  .dl-badge {
+    display: inline-block;
+    padding: 0.05rem 0.45rem;
+    margin-right: 0.35rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #fff !important;
+    background: color-mix(in srgb, var(--global-theme-color), #000 calc(var(--d) * 9%));
+    vertical-align: 0.1em;
+  }
+  .dl-name {
+    font-weight: 600;
+  }
+  .dl-def {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.86rem;
+    color: var(--global-text-color-light) !important;
+  }
+  .dl-cell {
+    font-size: 0.92rem;
+    line-height: 1.4;
+    padding: 0.65rem 0 0.65rem 0.9rem;
+    border-left: 2px solid var(--global-divider-color);
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    transition: color 0.25s ease, border-color 0.25s ease;
+  }
+  .dl-row:hover .dl-level {
+    background: color-mix(in srgb, var(--global-theme-color) calc(14% + var(--d) * 9%), var(--global-bg-color));
+    transform: translateX(2px);
+  }
+  .dl-row:hover .dl-cell {
+    color: var(--global-theme-color);
+    border-left-color: var(--global-theme-color);
+  }
+  &:lang(zh) .dl-axis span {
+    transform: none;
+    letter-spacing: 0.3em;
+  }
+  figcaption {
+    grid-column: 1 / -1;
+    margin-top: 0.9rem;
+    text-align: center;
+    font-style: italic;
+    color: var(--global-text-color);
+  }
+}
+@media (max-width: 700px) {
+  .depth-ladder {
+    display: block;
+    .dl-head,
+    .dl-axis {
+      display: none;
+    }
+    .dl-row {
+      display: block;
+      margin-bottom: 0.9rem;
+    }
+    .dl-level {
+      margin-left: 0;
+    }
+    .dl-cell {
+      display: block;
+      font-size: 0.88rem;
+      padding: 0.35rem 0 0.1rem 0.8rem;
+      margin: 0.4rem 0 0 0.3rem;
+    }
+    .dl-cell::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--global-text-color-light);
+    }
+  }
+}
+.depth-ladder .dl-name small {
+  margin-left: 0.35rem;
+  font-size: 0.75em;
+  font-weight: 400;
+  color: var(--global-text-color-light);
+}

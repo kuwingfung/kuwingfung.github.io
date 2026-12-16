@@ -4,7 +4,7 @@
     authors_text   "Max Ku", "Max Ku and Jane Doe", "Max Ku, Jane Doe, and Wenhu Chen"
                    (Chinese page: "Max Ku、Jane Doe 和 Wenhu Chen")
     authors_html   the same, with names linked where a url is given
-    authors_bib    "Ku, Max and Doe, Jane" for BibTeX
+    authors_bib    "Max Ku and Jane Doe" for BibTeX
     authors_first_last  first author's surname, for the BibTeX key
 
   Uses the current page, or another post when included with post=post.
@@ -15,7 +15,7 @@
       - name: Jane Doe
         url: https://janedoe.com     # optional link
       - name: 陳大文
-        bib: "陳, 大文"               # optional BibTeX form; default "Last, First"
+        bib: "陳, 大文"               # optional BibTeX form; default is the name as written
   With no `authors:`, a single `author:` string or the site owner is used.
 {% endcomment %}
 {% assign zh_join = false %}
@@ -45,18 +45,14 @@
   {% assign a_name = a_name | strip %}
   {% assign parts = a_name | split: ' ' %}
   {% assign a_last = parts | last %}
-  {% unless a_bib %}
-    {% if parts.size > 1 %}
-      {% assign a_first = '' %}
-      {% for p in parts %}{% unless forloop.last %}{% assign a_first = a_first | append: p | append: ' ' %}{% endunless %}{% endfor %}
-      {% assign a_bib = a_last | append: ', ' | append: a_first | strip %}
-    {% else %}
-      {% assign a_bib = a_name %}
-    {% endif %}
-  {% endunless %}
   {% if forloop.first %}
-    {% assign authors_first_last = a_bib | split: ',' | first | strip %}
+    {% if a_bib contains ',' %}
+      {% assign authors_first_last = a_bib | split: ',' | first | strip %}
+    {% else %}
+      {% assign authors_first_last = a_last %}
+    {% endif %}
   {% endif %}
+  {% unless a_bib %}{% assign a_bib = a_name %}{% endunless %}
 
   {% if a_url %}
     {% capture a_html %}<a href="{{ a_url | relative_url }}">{{ a_name }}</a>{% endcapture %}
