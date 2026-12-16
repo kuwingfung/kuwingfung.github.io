@@ -74,6 +74,7 @@ module Jekyll
         date_str, slug = match ? match.captures : [nil, folder]
         doc = Document.new(index, :site => site, :collection => site.posts)
         doc.read
+        strip_path_categories(doc, posts_dir, folder)
         doc.data["slug"] = slug if doc.data["slug"] == File.basename(index, ".*")
         doc.data["title"] = Utils.titleize_slug(slug) if doc.data["title"] == "Index"
         if date_str && !doc.data.key?("date")
@@ -96,6 +97,7 @@ module Jekyll
           url = "/writing/#{doc.data['date'].strftime('%Y')}/#{doc.data['slug'] || slug}/"
           doc = Document.new(index, :site => site, :collection => unlisted)
           doc.read
+          strip_path_categories(doc, posts_dir, folder)
           doc.data["date"] ||= Utils.parse_date(date_str, "Invalid date in post folder #{folder}") if date_str
           doc.data["layout"] ||= "post"
           doc.data["title"] = Utils.titleize_slug(slug) if doc.data["title"] == "Index"
@@ -108,6 +110,14 @@ module Jekyll
         translation = add_translation(site, doc, folder_path)
         add_assets(site, doc, folder_path, [index, translation].compact)
       end
+    end
+
+    # Jekyll turns the folders in a post's path into categories ("_posts",
+    # "_drafts", the post's own folder). Keep only categories from front matter.
+    def self.strip_path_categories(doc, posts_dir, folder)
+      path_dirs = posts_dir.delete_prefix(doc.site.source).split("/").reject(&:empty?)
+      junk = (path_dirs + path_dirs.map { |d| d.delete_prefix("_") } + [folder, "_posts", "posts", "_drafts", "drafts"]).uniq
+      doc.data["categories"] = Array(doc.data["categories"]).reject { |c| junk.include?(c.to_s) }
     end
 
     def self.unlisted_collection(site)
