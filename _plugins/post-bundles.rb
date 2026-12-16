@@ -10,12 +10,22 @@
 # next to it. Inside the post, reference them relatively: ![plot](img/plot.svg)
 #
 # Front matter `date`, `title` and `slug` still override the folder name.
+#
+# Chinese version: put zh.md next to index.md. It is published at
+# <post url>zh.html with the post's front matter (date, tags, ...), which
+# zh.md's own front matter overrides (title, subtitle, ...). It shares the
+# folder's files, is not listed separately on the Writing page, and the post
+# gets an English / 繁體 / 简体 switch (see _includes/post-lang.liquid).
+# Unlisted posts: `show: false` in index.md builds the post (and zh.html) at
+# its normal URL but keeps it off the Writing page, tag/year pages, the feed,
+# search and the sitemap, so only people with the link find it.
 # Plain dated files (_posts/2026-12-01-my-post.md) keep working as before.
 # Preview bundles from _posts/_drafts/my-post/index.md with jekyll serve --drafts.
 
 module Jekyll
   module PostBundles
     INDEX_NAMES = %w(index.md index.markdown index.html).freeze
+    TRANSLATION_NAMES = %w(zh.md zh.markdown).freeze
     FOLDER_MATCHER = %r!\A(\d{4}-\d{1,2}-\d{1,2})-(.+)\z!.freeze
 
     # A file inside a bundle, written next to its post's URL.
@@ -69,25 +79,74 @@ module Jekyll
         if date_str && !doc.data.key?("date")
           doc.data["date"] = Utils.parse_date(date_str, "Invalid date in post folder #{folder}")
         end
+        doc.data["layout"] ||= "post"
         if draft
           doc.data["draft"] = true
           doc.data["date"] ||= doc.source_file_mtime
-          doc.data["layout"] ||= "post"
           doc.data["permalink"] = "/writing/drafts/:title/"
           doc.data["sitemap"] = false
         end
         next unless site.publisher.publish?(doc)
 
-        site.posts.docs << doc
-        add_assets(site, doc, folder_path, index)
+        # `show: false`: an unlisted post. It is built at its usual URL but
+        # lives in its own collection, so nothing that lists site.posts (the
+        # Writing page, tag/year archives, feed, search, latest posts) sees it.
+        if !draft && doc.data["show"] == false
+          unlisted = unlisted_collection(site)
+          url = "/writing/#{doc.data['date'].strftime('%Y')}/#{doc.data['slug'] || slug}/"
+          doc = Document.new(index, :site => site, :collection => unlisted)
+          doc.read
+          doc.data["date"] ||= Utils.parse_date(date_str, "Invalid date in post folder #{folder}") if date_str
+          doc.data["layout"] ||= "post"
+          doc.data["title"] = Utils.titleize_slug(slug) if doc.data["title"] == "Index"
+          doc.data["permalink"] ||= url
+          doc.data["sitemap"] = false
+          unlisted.docs << doc
+        else
+          site.posts.docs << doc
+        end
+        translation = add_translation(site, doc, folder_path)
+        add_assets(site, doc, folder_path, [index, translation].compact)
       end
     end
 
-    def self.add_assets(site, doc, folder_path, index)
+    def self.unlisted_collection(site)
+      site.config["collections"] ||= {}
+      site.config["collections"]["unlisted"] ||= { "output" => true }
+      site.collections["unlisted"] ||= Collection.new(site, "unlisted")
+    end
+
+    # The Chinese page of a post: a Page with the post's layout and front
+    # matter, written next to the post so relative links to its files work.
+    def self.add_translation(site, doc, folder_path)
+      path = TRANSLATION_NAMES.map { |n| File.join(folder_path, n) }.find { |p| File.file?(p) }
+      return unless path
+
+      rel_dir = folder_path.delete_prefix(site.source + "/")
+      page = Page.new(site, site.source, rel_dir, File.basename(path))
+      own = page.data.dup
+      inherited = doc.data.reject { |k, _| %w(permalink excerpt title subtitle description slug).include?(k) }
+      page.data.replace(inherited.merge(own))
+      page.data["layout"] ||= "post"
+      page.data["title"] ||= doc.data["title"]
+      page.data["subtitle"] = doc.data["subtitle"] unless own.key?("subtitle")
+      script = own["zh_script"] || doc.data["zh_script"]
+      page.data["lang"] = own["lang"] || (script == "hans" ? "zh-Hans" : "zh-Hant")
+      url_dir = doc.url.end_with?("/") ? doc.url : File.dirname(doc.url) + "/"
+      page.data["permalink"] = url_dir + "zh.html"
+      page.data["translation_en"] = doc.url
+      page.data["title_en"] = doc.data["title"]
+      page.data["sitemap"] = false if doc.data["sitemap"] == false
+      doc.data["translation_zh"] = page.data["permalink"]
+      site.pages << page
+      path
+    end
+
+    def self.add_assets(site, doc, folder_path, skip)
       url_dir = doc.url.end_with?("/") ? doc.url : File.dirname(doc.url)
       Dir.glob("**/*", base: folder_path).sort.each do |rel|
         full = File.join(folder_path, rel)
-        next if File.directory?(full) || full == index
+        next if File.directory?(full) || skip.include?(full)
         next if File.basename(rel).start_with?(".", "_", "#") || rel.end_with?("~")
 
         sub = File.dirname(rel)

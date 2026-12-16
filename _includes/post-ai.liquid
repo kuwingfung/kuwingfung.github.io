@@ -1,0 +1,128 @@
+{% comment %}
+  "Ask AI about this essay" row under a Writing post's title: Open in Claude,
+  Open in ChatGPT, Copy prompt. The prompt asks the assistant to read the post
+  at its public link and explain it, quoting the essay, and to say so if it
+  cannot open the link instead of answering from memory.
+  The links carry the prompt (?q=), and clicking also copies it, so readers
+  can paste it if the assistant opens empty. On the Chinese page the prompt is
+  in Chinese (and follows the 繁/简 switch). Turn off with `ai_links: false`.
+{% endcomment %}
+{% assign is_zh = false %}
+{% if page.translation_en %}{% assign is_zh = true %}{% endif %}
+{% assign essay_url = page.url | absolute_url %}
+{% include post-authors.liquid %}
+{% assign author_name = authors_text %}
+<div class="post-ai" role="group" aria-label="{% if is_zh %}用 AI 閱讀這篇文章{% else %}Ask an AI about this essay{% endif %}">
+  <span class="pa-label">{% if is_zh %}用 AI 閱讀{% else %}Ask AI{% endif %}</span>
+  <a class="pa-btn" data-ai="claude" href="https://claude.ai/new" target="_blank" rel="noopener">{% if is_zh %}在 Claude 開啟{% else %}Open in Claude{% endif %}</a>
+  <a class="pa-btn" data-ai="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">{% if is_zh %}在 ChatGPT 開啟{% else %}Open in ChatGPT{% endif %}</a>
+  <button type="button" class="pa-btn" data-ai="copy">{% if is_zh %}複製提示{% else %}Copy prompt{% endif %}</button>
+  <span class="pa-status" aria-live="polite"></span>
+  <span class="pa-prompt" hidden>
+    {%- if is_zh -%}
+      請閱讀 {{ author_name }} 的文章〈{{ page.title }}〉：{{ essay_url }}
+      並深入講解這篇文章：它的核心論點、論證如何逐節展開，以及其中的關鍵概念，並在合適的地方引用原文。如果你無法打開這個連結，請直接說明，不要憑記憶作答。
+    {%- else -%}
+      Please read the essay “{{ page.title }}” by {{ author_name }}: {{ essay_url }}
+      Explain it in depth: its central argument, how the argument develops section by section, and its key ideas, quoting the essay's own words where helpful. If you cannot open the link, say so plainly instead of answering from memory.
+    {%- endif -%}
+  </span>
+  <span class="pa-msg-copied" hidden>{% if is_zh %}已複製提示，如未自動填入請貼上。{% else %}Prompt copied. Paste it if it doesn't appear.{% endif %}</span>
+  <span class="pa-msg-only" hidden>{% if is_zh %}已複製提示。{% else %}Prompt copied.{% endif %}</span>
+</div>
+<style>
+  .post-ai {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.2rem 0 0.9rem;
+    font-size: 0.82rem;
+  }
+  .post-ai .pa-label {
+    color: var(--global-text-color-light);
+    margin-right: 0.15rem;
+  }
+  .post-ai .pa-btn {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 999px;
+    background: none;
+    color: var(--global-text-color);
+    font-family: inherit;
+    font-weight: inherit;
+    font-size: 0.82rem;
+    line-height: 1;
+    padding: 0.42rem 0.8rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .post-ai .pa-btn:hover,
+  .post-ai .pa-btn:focus-visible {
+    border-color: var(--global-theme-color);
+    color: var(--global-theme-color);
+    text-decoration: none;
+    outline: none;
+  }
+  .post-ai .pa-status {
+    color: var(--global-text-color-light);
+    font-size: 0.78rem;
+  }
+</style>
+<script>
+  (function () {
+    var box = document.currentScript && document.currentScript.parentNode.querySelector(".post-ai");
+    box = box || document.querySelector(".post-ai");
+    if (!box) return;
+    var BASE = {
+      claude: "https://claude.ai/new?q=",
+      // hints=search turns on web search, which ChatGPT needs to open the link.
+      chatgpt: "https://chatgpt.com/?hints=search&q="
+    };
+    var status = box.querySelector(".pa-status");
+    var timer = null;
+    function prompt() {
+      return box.querySelector(".pa-prompt").textContent.replace(/[ \t]*\n[ \t]*/g, "\n").trim();
+    }
+    function say(sel) {
+      status.textContent = box.querySelector(sel).textContent;
+      clearTimeout(timer);
+      timer = setTimeout(function () { status.textContent = ""; }, 6000);
+    }
+    function copy(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }, legacy);
+      }
+      return Promise.resolve(legacy());
+      function legacy() {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        ta.remove();
+        return ok;
+      }
+    }
+    box.addEventListener("click", function (e) {
+      var el = e.target.closest("[data-ai]");
+      if (!el) return;
+      var kind = el.getAttribute("data-ai");
+      var text = prompt();
+      if (kind === "copy") {
+        copy(text).then(function (ok) { if (ok) say(".pa-msg-only"); });
+        return;
+      }
+      // Fill the prompt into the link just before it opens, and keep a copy
+      // on the clipboard in case the assistant opens without it.
+      el.href = BASE[kind] + encodeURIComponent(text);
+      copy(text).then(function (ok) { if (ok) say(".pa-msg-copied"); });
+    });
+  })();
+</script>

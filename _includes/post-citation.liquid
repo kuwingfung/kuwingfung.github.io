@@ -1,0 +1,183 @@
+{% comment %}
+  "Cite this writing" box at the bottom of a Writing post: a plain citation and a
+  BibTeX entry, each with a copy button.
+    Max Ku. "The Twilight of Heroism." December 15, 2026. https://...
+  Authors come from `authors:` (see post-authors.liquid); the key uses the
+  first author's surname. Turn it off with `citation: false` in front matter; override the BibTeX key
+  with `cite_key: ku2026heroism`. On a Chinese page (zh.md) with its own
+  Chinese title, the citation uses that title, the Chinese date style and the
+  Chinese page's link, with the same key as the English post.
+{% endcomment %}
+{% assign is_zh = false %}
+{% if page.translation_en %}{% assign is_zh = true %}{% endif %}
+{% assign zh_title = false %}
+{% if is_zh and page.title != page.title_en %}{% assign zh_title = true %}{% endif %}
+
+{% include post-authors.liquid %}
+{% assign author_name = authors_text %}
+{% assign author_bib = authors_bib %}
+
+{% comment %} Key: lastname + year + first meaningful word of the English title. {% endcomment %}
+{% if page.cite_key %}
+  {% assign cite_key = page.cite_key %}
+{% else %}
+  {% assign key_title = page.title_en | default: page.title | downcase | replace: '-', ' ' | split: ' ' %}
+  {% assign key_word = '' %}
+  {% for w in key_title %}
+    {% assign w_clean = w | slugify | replace: '-', '' %}
+    {% unless w_clean == '' or w_clean == 'the' or w_clean == 'a' or w_clean == 'an' or w_clean == 'on' or w_clean == 'of' %}
+      {% assign key_word = w_clean %}
+      {% break %}
+    {% endunless %}
+  {% endfor %}
+  {% assign cite_key = authors_first_last | downcase | slugify | replace: '-', '' %}
+  {% capture cite_key %}{{ cite_key }}{{ page.date | date: '%Y' }}{{ key_word }}{% endcapture %}
+{% endif %}
+
+{% assign cite_url = page.url | absolute_url %}
+{% comment %} Full title: "Title: Subtitle" (Chinese: 標題：副標題). {% endcomment %}
+{% assign full_title = page.title %}
+{% if page.subtitle %}
+  {% if zh_title %}
+    {% assign full_title = full_title | append: '：' | append: page.subtitle %}
+  {% else %}
+    {% assign full_title = full_title | append: ': ' | append: page.subtitle %}
+  {% endif %}
+{% endif %}
+{% assign bib_title = full_title | replace: '\', '\textbackslash{}' | replace: '&', '\&' | replace: '%', '\%' | replace: '#', '\#' | replace: '_', '\_' %}
+{% assign bib_url = cite_url %}
+{% assign month = page.date | date: '%b' | downcase %}
+{% assign lb = '{' %}
+{% assign rb = '}' %}
+
+<section class="post-citation" aria-labelledby="post-citation-title">
+  <h2 id="post-citation-title">{% if is_zh %}引用本文{% else %}Cite this writing{% endif %}</h2>
+  <div class="pc-block">
+    <div class="pc-head">
+      <span>{% if is_zh %}引用格式{% else %}Citation{% endif %}</span>
+      <button type="button" class="pc-copy" data-copy="pc-text">{% if is_zh %}複製{% else %}Copy{% endif %}</button>
+    </div>
+    <p class="pc-text" id="pc-text">
+      {%- if zh_title -%}
+        {{ author_name }}。〈{{ full_title }}〉。{{ page.date | date: '%Y' }}年{{ page.date | date: '%-m' }}月{{ page.date | date: '%-d' }}日。{{ cite_url }}
+      {%- else -%}
+        {{ author_name }}. “{{ full_title }}.” {{ page.date | date: '%B %-d, %Y' }}. {{ cite_url }}
+      {%- endif -%}
+    </p>
+  </div>
+  <div class="pc-block">
+    <div class="pc-head">
+      <span>BibTeX</span>
+      <button type="button" class="pc-copy" data-copy="pc-bib">{% if is_zh %}複製{% else %}Copy{% endif %}</button>
+    </div>
+    <pre class="pc-bib" id="pc-bib"><code>@misc{ {{- cite_key }},
+  author = { {{- author_bib -}} },
+  title  = {{ lb }}{{ lb }}{{ bib_title }}{{ rb }}{{ rb }},
+  year   = { {{- page.date | date: '%Y' -}} },
+  month  = {{ month }},
+  day    = { {{- page.date | date: '%-d' -}} },{% if is_zh %}
+  language = {Chinese},{% endif %}
+  url    = { {{- bib_url -}} }
+}</code></pre>
+  </div>
+</section>
+
+<style>
+  .post-citation {
+    margin: 3rem 0 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--global-divider-color);
+  }
+  .post-citation h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0 0 0.9rem;
+  }
+  .post-citation .pc-block {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.4rem;
+    margin-bottom: 0.8rem;
+    overflow: hidden;
+  }
+  .post-citation .pc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.35rem 0.5rem 0.35rem 0.8rem;
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+    border-bottom: 1px solid var(--global-divider-color);
+    background: var(--global-code-bg-color, transparent);
+  }
+  .post-citation .pc-copy {
+    border: 1px solid var(--global-divider-color);
+    background: var(--global-bg-color);
+    color: var(--global-text-color);
+    font-size: 0.78rem;
+    line-height: 1;
+    padding: 0.32rem 0.65rem;
+    border-radius: 0.3rem;
+    cursor: pointer;
+  }
+  .post-citation .pc-copy:hover,
+  .post-citation .pc-copy:focus-visible {
+    border-color: var(--global-theme-color);
+    color: var(--global-theme-color);
+    outline: none;
+  }
+  .post-citation .pc-text {
+    margin: 0;
+    padding: 0.7rem 0.8rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .post-citation .pc-bib {
+    margin: 0;
+    padding: 0.7rem 0.8rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    background: none;
+    border: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>
+<script>
+  (function () {
+    var box = document.querySelector(".post-citation");
+    var ZH = {{ is_zh | jsonify }};
+    if (!box) return;
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest(".pc-copy");
+      if (!btn) return;
+      var el = document.getElementById(btn.getAttribute("data-copy"));
+      var text = el.textContent.replace(/\s+\n/g, "\n").trim();
+      if (el.classList.contains("pc-text")) text = text.replace(/\s+/g, " ");
+      var label = btn.textContent;
+      var done = function (ok) {
+        btn.textContent = ok ? (ZH ? "已複製" : "Copied") : (ZH ? "請按 Ctrl+C" : "Press Ctrl+C");
+        setTimeout(function () { btn.textContent = label; }, 1600);
+      };
+      var legacy = function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) {}
+        ta.remove();
+        btn.focus({ preventScroll: true });
+        return ok;
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacy()); });
+      } else {
+        done(legacy());
+      }
+    });
+  })();
+</script>

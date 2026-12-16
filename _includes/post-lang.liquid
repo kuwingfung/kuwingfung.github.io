@@ -1,0 +1,340 @@
+{% comment %}
+  Language switch for posts: English / 繁體 / 简体.
+
+  Two files (preferred). In a post folder, index.md is English and zh.md is
+  Chinese (see _plugins/post-bundles.rb). English <-> Chinese moves between the
+  two pages; 繁 <-> 简 converts the Chinese page in the browser (OpenCC), so the
+  Chinese is written once. zh.md is Traditional unless it sets zh_script: hans.
+
+  One file (older posts). English and Chinese paragraphs interleaved in one
+  post: each block is sorted by its text (mostly Chinese -> Chinese), blocks
+  with no text always show, and a "中文 / English" line is split at the " / ".
+  Override a block with {: lang="en"}, {: lang="zh"} or {: lang="all"} on the
+  line after it. Optional title_zh / subtitle_zh give the Chinese title.
+
+  Links can force a language: ?lang=en, ?lang=tc (繁), ?lang=sc (简).
+  lang_switch: false in front matter hides the switch.
+{% endcomment %}
+{% if page.lang_switch != false %}
+  {% if page.translation_en %}
+    {% assign plang_mode = 'zh-page' %}
+    {% assign plang_script = page.zh_script | default: 'hant' %}
+  {% elsif page.translation_zh %}
+    {% assign plang_mode = 'en-page' %}
+    {% assign plang_script = 'hant' %}
+  {% else %}
+    {% assign plang_mode = 'mixed' %}
+    {% assign plang_script = page.zh_script | default: 'hant' %}
+  {% endif %}
+  <style>
+    .post-lang {
+      display: none;
+      margin: 0.2rem 0 0.9rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 999px;
+      padding: 2px;
+      width: max-content;
+    }
+    .post-lang.is-ready {
+      display: inline-flex;
+    }
+    .post-lang button {
+      border: 0;
+      background: none;
+      color: var(--global-text-color-light);
+      font-size: 0.85rem;
+      line-height: 1;
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .post-lang button:hover {
+      color: var(--global-text-color);
+    }
+    .post-lang button[aria-pressed="true"] {
+      background: var(--global-theme-color);
+      color: var(--global-bg-color);
+    }
+    .post-lang button:focus-visible {
+      outline: 2px solid var(--global-theme-color);
+      outline-offset: 1px;
+    }
+    #markdown-content [data-plang-hidden] {
+      display: none !important;
+    }
+  </style>
+  <div class="post-lang{% if plang_mode != 'mixed' %} is-ready{% endif %}" role="group" aria-label="Language">
+    <button type="button" data-lang="en" lang="en" aria-pressed="{% if plang_mode == 'en-page' %}true{% else %}false{% endif %}">English</button>
+    <button type="button" data-lang="zh-Hant" lang="zh-Hant" aria-pressed="false">繁體</button>
+    <button type="button" data-lang="zh-Hans" lang="zh-Hans" aria-pressed="false">简体</button>
+  </div>
+  <script>
+    // Runs once the post body below the header has been parsed.
+    document.addEventListener("DOMContentLoaded", function () {
+      var MODE = {{ plang_mode | jsonify }};
+      var bar = document.querySelector(".post-lang");
+      var body = document.getElementById("markdown-content");
+      if (!bar || !body) return;
+
+      var EN_URL = {{ page.translation_en | relative_url | jsonify }};
+      var ZH_URL = {{ page.translation_zh | relative_url | jsonify }};
+      var SOURCE = {{ plang_script | jsonify }} === "hans" ? "zh-Hans" : "zh-Hant";
+      var OPENCC = SOURCE === "zh-Hant"
+        ? "https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/t2cn.js"
+        : "https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/cn2t.js";
+      var STORE = "post-lang";
+      var HAN = /[㐀-鿿豈-﫿]/;
+      var HAN_G = /[㐀-鿿豈-﫿]/g;
+      var LATIN_G = /[A-Za-z]/g;
+      var titleEl = document.querySelector(".post-title");
+      var subEl = document.querySelector(".post-subtitle");
+
+      // ---- shared helpers ----
+      function urlLang() {
+        var v = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+        var map = { en: "en", "zh-hant": "zh-Hant", hant: "zh-Hant", tc: "zh-Hant", "zh-hans": "zh-Hans", hans: "zh-Hans", sc: "zh-Hans" };
+        return map[v] || null;
+      }
+      function savedLang() {
+        try {
+          var s = localStorage.getItem(STORE);
+          if (s === "en" || s === "zh-Hant" || s === "zh-Hans") return s;
+        } catch (e) {}
+        return null;
+      }
+      function save(lang) {
+        try { localStorage.setItem(STORE, lang); } catch (e) {}
+      }
+      function browserZh() {
+        var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+        if (nav.indexOf("zh") !== 0) return null;
+        return /hans|cn|sg|my/.test(nav) ? "zh-Hans" : "zh-Hant";
+      }
+      function press(lang) {
+        Array.prototype.forEach.call(bar.querySelectorAll("button"), function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
+        });
+      }
+      function withLang(url, lang) {
+        if (!url) return url;
+        var code = lang === "en" ? "en" : lang === "zh-Hans" ? "sc" : "tc";
+        return url + (url.indexOf("?") < 0 ? "?" : "&") + "lang=" + code;
+      }
+
+      var convert = null;
+      var loading = null;
+      function loadConverter() {
+        if (convert) return Promise.resolve(convert);
+        if (loading) return loading;
+        loading = new Promise(function (resolve, reject) {
+          var s = document.createElement("script");
+          s.src = OPENCC;
+          s.async = true;
+          s.onload = function () {
+            try {
+              convert = SOURCE === "zh-Hant"
+                ? window.OpenCC.Converter({ from: "hk", to: "cn" })
+                : window.OpenCC.Converter({ from: "cn", to: "hk" });
+              resolve(convert);
+            } catch (e) { reject(e); }
+          };
+          s.onerror = function () { reject(new Error("Could not load the converter")); };
+          document.head.appendChild(s);
+        });
+        loading.catch(function () { loading = null; });
+        return loading;
+      }
+      function warm() {
+        loadConverter().catch(function () {});
+      }
+
+      // Text nodes holding Chinese under the given roots, with their original text.
+      function chineseText(roots) {
+        var out = [];
+        roots.forEach(function (root) {
+          if (!root) return;
+          var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+          var n;
+          while ((n = walker.nextNode())) {
+            if (n.parentNode.closest("code, pre, script, style, .katex, mjx-container")) continue;
+            if (HAN.test(n.nodeValue)) out.push({ node: n, src: n.nodeValue });
+          }
+        });
+        return out;
+      }
+      function setScript(nodes, lang) {
+        nodes.forEach(function (t) {
+          t.node.nodeValue = lang === SOURCE ? t.src : convert(t.src);
+        });
+      }
+      function convertTo(lang, nodes, then) {
+        if (lang === SOURCE) { setScript(nodes, lang); then(); return Promise.resolve(); }
+        bar.setAttribute("aria-busy", "true");
+        return loadConverter()
+          .then(function () { setScript(nodes, lang); then(); })
+          .catch(function () {})
+          .then(function () { bar.removeAttribute("aria-busy"); });
+      }
+
+      // ---- English page with a Chinese translation (zh.md) ----
+      if (MODE === "en-page") {
+        var want = urlLang() || savedLang();
+        if (want && want !== "en") {
+          location.replace(withLang(ZH_URL, want));
+          return;
+        }
+        bar.addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-lang]");
+          if (!btn) return;
+          var lang = btn.getAttribute("data-lang");
+          if (lang === "en") return;
+          save(lang);
+          location.href = withLang(ZH_URL, lang);
+        });
+        return;
+      }
+
+      // ---- Chinese page (zh.md) ----
+      if (MODE === "zh-page") {
+        var nodes = chineseText([titleEl, subEl, body, document.querySelector(".post-citation"), document.querySelector(".post-ai")]);
+        var current = SOURCE;
+        var show = function (lang) {
+          return convertTo(lang, nodes, function () {
+            current = lang;
+            document.querySelector(".post").setAttribute("lang", lang);
+            press(lang);
+          });
+        };
+        bar.addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-lang]");
+          if (!btn) return;
+          var lang = btn.getAttribute("data-lang");
+          save(lang);
+          if (lang === "en") { location.href = withLang(EN_URL, "en"); return; }
+          if (lang !== current) show(lang);
+          // Keep the address in step, so a reload or a copied link keeps the script.
+          try {
+            var u = new URL(location.href);
+            u.searchParams.set("lang", lang === "zh-Hans" ? "sc" : "tc");
+            history.replaceState(history.state, "", u);
+          } catch (err) {}
+        });
+        bar.addEventListener("pointerenter", warm, { once: true });
+        var start = urlLang() || savedLang() || browserZh() || SOURCE;
+        show(start === "en" ? SOURCE : start);
+        return;
+      }
+
+      // ---- one file with both languages interleaved ----
+      function langOf(text) {
+        var han = (text.match(HAN_G) || []).length;
+        var latin = (text.match(LATIN_G) || []).length;
+        if (!han && !latin) return "all";
+        return han * 3 >= latin ? "zh" : "en";
+      }
+
+      // "中文 / English" in one block (headings, table rows): split it into a
+      // Chinese copy and an English copy, keeping inline formatting.
+      var SEP = " / ";
+      function splitPair(el) {
+        if (el.getAttribute("lang") || el.querySelector("img, video, iframe, pre, table")) return null;
+        var text = el.textContent;
+        var at = text.indexOf(SEP);
+        if (at < 0 || text.indexOf(SEP, at + 1) >= 0) return null;
+        if (langOf(text.slice(0, at)) !== "zh" || langOf(text.slice(at + SEP.length)) !== "en") return null;
+        var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+        var n, node = null, offset = 0, seenLen = 0;
+        while ((n = walker.nextNode())) {
+          var len = n.nodeValue.length;
+          if (at >= seenLen && at + SEP.length <= seenLen + len) { node = n; offset = at - seenLen; break; }
+          seenLen += len;
+        }
+        if (!node) return null;
+        var path = [];
+        for (var p = node; p !== el; p = p.parentNode) path.unshift(Array.prototype.indexOf.call(p.parentNode.childNodes, p));
+        function cut(keepZh) {
+          var copy = el.cloneNode(true);
+          var t = copy;
+          path.forEach(function (i) { t = t.childNodes[i]; });
+          var r = document.createRange();
+          if (keepZh) { r.setStart(t, offset); r.setEnd(copy, copy.childNodes.length); }
+          else { r.setStart(copy, 0); r.setEnd(t, offset + SEP.length); }
+          r.deleteContents();
+          copy.removeAttribute("id");
+          return copy;
+        }
+        var zh = cut(true), en = cut(false);
+        el.parentNode.insertBefore(zh, el);
+        el.parentNode.insertBefore(en, el);
+        el.parentNode.removeChild(el);
+        return [zh, en];
+      }
+
+      var blocks = [];
+      var seen = { en: 0, zh: 0 };
+      Array.prototype.slice.call(body.children).forEach(function (el) {
+        var pair = splitPair(el);
+        if (pair) {
+          blocks.push({ el: pair[0], lang: "zh" }, { el: pair[1], lang: "en" });
+          seen.zh++;
+          seen.en++;
+          return;
+        }
+        var lang = (el.getAttribute("lang") || "").toLowerCase();
+        if (lang.indexOf("zh") === 0) lang = "zh";
+        else if (lang.indexOf("en") === 0) lang = "en";
+        else if (lang !== "all") lang = langOf(el.textContent || "");
+        if (lang !== "all") seen[lang]++;
+        blocks.push({ el: el, lang: lang });
+      });
+      if (!seen.en || !seen.zh) return;
+
+      var titles = {
+        en: { title: titleEl && titleEl.textContent, sub: subEl && subEl.textContent },
+        zh: { title: {{ page.title_zh | jsonify }}, sub: {{ page.subtitle_zh | jsonify }} }
+      };
+      var zhNodes = null;
+      var mixedCurrent = null;
+      function apply(lang) {
+        var zh = lang !== "en";
+        var finish = function () {
+          blocks.forEach(function (b) {
+            var hide = b.lang !== "all" && (b.lang === "zh") !== zh;
+            if (hide) b.el.setAttribute("data-plang-hidden", "");
+            else b.el.removeAttribute("data-plang-hidden");
+            if (b.lang === "zh") b.el.setAttribute("lang", zh ? lang : SOURCE);
+          });
+          var t = zh ? titles.zh : titles.en;
+          var conv = function (s) { return s && zh && lang !== SOURCE ? convert(s) : s; };
+          if (titleEl) {
+            titleEl.textContent = conv(t.title) || titles.en.title;
+            titleEl.setAttribute("lang", zh && t.title ? lang : "en");
+          }
+          if (subEl) {
+            subEl.textContent = conv(t.sub) || titles.en.sub;
+            subEl.setAttribute("lang", zh && t.sub ? lang : "en");
+          }
+          mixedCurrent = lang;
+          press(lang);
+        };
+        if (!zh) { finish(); return Promise.resolve(); }
+        if (!zhNodes) zhNodes = chineseText(blocks.filter(function (b) { return b.lang === "zh"; }).map(function (b) { return b.el; }));
+        return convertTo(lang, zhNodes, finish).then(function () {
+          if (mixedCurrent === null) { setScript(zhNodes, SOURCE); lang = SOURCE; finish(); }
+        });
+      }
+      bar.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-lang]");
+        if (!btn) return;
+        var lang = btn.getAttribute("data-lang");
+        if (lang === mixedCurrent) return;
+        save(lang);
+        apply(lang);
+      });
+      bar.addEventListener("pointerenter", function () { if (SOURCE === "zh-Hant") warm(); }, { once: true });
+      apply(urlLang() || savedLang() || browserZh() || "en");
+      bar.classList.add("is-ready");
+    });
+  </script>
+{% endif %}

@@ -14,12 +14,51 @@ layout: default
 
 {% assign url_beginning = page.url | slice: 0, 9 %}
 
-<div class="post">
+<div class="post"{% if page.lang %} lang="{{ page.lang }}"{% endif %}>
+  {% if page.banner %}
+    {% comment %}
+      Banner above the title. Front matter: banner (path relative to the post
+      folder, or a full URL), banner_alt, banner_caption (Markdown allowed),
+      banner_position (CSS object-position for the crop, default "center 40%"),
+      banner_height (e.g. 360px). zh.md inherits these from index.md.
+    {% endcomment %}
+    {% assign banner_url = page.banner | strip %}
+    {% assign banner_first = banner_url | slice: 0 %}
+    {% unless banner_first == '/' or banner_url contains '://' %}
+      {% assign banner_base = page.translation_en | default: page.url %}
+      {% assign banner_last = banner_base | slice: -1 %}
+      {% if banner_last != '/' %}{% assign banner_base = banner_base | split: '/' | pop | join: '/' | append: '/' %}{% endif %}
+      {% assign banner_url = banner_url | prepend: banner_base %}
+    {% endunless %}
+    {% unless banner_url contains '://' %}{% assign banner_url = banner_url | relative_url %}{% endunless %}
+    <figure class="post-banner">
+      <img
+        src="{{ banner_url | escape }}"
+        alt="{{ page.banner_alt | default: page.thumbnail_alt | default: '' | escape }}"
+        style="object-position: {{ page.banner_position | default: 'center 40%' }};{% if page.banner_height %} height: {{ page.banner_height }};{% endif %}"
+        fetchpriority="high"
+      >
+      {% if page.banner_caption %}
+        <figcaption>{{ page.banner_caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
+      {% endif %}
+    </figure>
+  {% endif %}
   <header class="post-header">
     <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.subtitle %}
+      <p class="post-subtitle">{{ page.subtitle }}</p>
+    {% endif %}
+    {% if url_beginning == '/writing/' %}
+      {% include post-authors.liquid %}
+      <p class="post-byline">{% if page.translation_en %}作者：{% else %}By {% endif %}{{ authors_html }}</p>
+    {% endif %}
+    {% include post-lang.liquid %}
+    {% if page.ai_links != false and url_beginning == '/writing/' %}
+      {% include post-ai.liquid %}
+    {% endif %}
     <p class="post-meta">
       Created in {{ page.date | date: '%B %d, %Y' }}
-      {% if page.author %}by {{ page.author }}{% endif %}
+      {% if page.author and url_beginning != '/writing/' %}by {{ page.author }}{% endif %}
       {% if page.last_updated %}, last updated in {{ page.last_updated | date: '%B %d, %Y' }}{% endif %}
       {% if page.meta %}• {{ page.meta }}{% endif %}
     </p>
@@ -73,8 +112,8 @@ layout: default
     </div>
   </article>
 
-  {% if page.citation %}
-    {% include citation.liquid %}
+  {% if page.citation != false and url_beginning == '/writing/' %}
+    {% include post-citation.liquid %}
   {% endif %}
 
   {% if page.related_publications %}

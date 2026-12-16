@@ -530,6 +530,55 @@ footer.sticky-bottom {
   }
 }
 
+.post-subtitle {
+  font-size: 1.45rem;
+  font-weight: 300;
+  line-height: 1.35;
+  color: var(--global-text-color);
+  margin: 0.6rem 0 1rem;
+}
+
+.post-banner {
+  margin: 0 0 1.75rem;
+  img {
+    display: block;
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--global-text-color-light);
+    text-align: right;
+    a {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+}
+@media (max-width: 576px) {
+  .post-banner img {
+    height: 220px !important;
+  }
+}
+
+.post-byline {
+  font-size: 0.95rem;
+  margin: 0 0 0.75rem;
+  color: var(--global-text-color);
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--global-divider-color);
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    color: var(--global-theme-color);
+  }
+}
+
 .post-title {
   mjx-container[jax="CHTML"][display="true"] {
     display: unset;
@@ -1252,5 +1301,212 @@ html[data-theme="dark"] .paper-badge {
   &.pb-code {
     --pb-label-bg: #3a4048;
     --pb-border: #8b8b8b;
+  }
+}
+
+// Tables written in Markdown inside posts.
+.post-content #markdown-content table {
+  width: 100%;
+  margin: 0.5rem 0 1.5rem;
+  border-collapse: collapse;
+  font-size: 0.95em;
+  line-height: 1.45;
+
+  th,
+  td {
+    padding: 0.55rem 0.9rem 0.55rem 0;
+    vertical-align: top;
+    text-align: left;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+  th {
+    font-weight: 600;
+    color: var(--global-text-color);
+    border-bottom: 2px solid var(--global-text-color-light);
+  }
+  tr:last-child td {
+    border-bottom: 0;
+  }
+  td:first-child {
+    font-weight: 600;
+  }
+  th:last-child,
+  td:last-child {
+    padding-right: 0;
+  }
+  @media (max-width: 576px) {
+    font-size: 0.85em;
+    th,
+    td {
+      padding-right: 0.6rem;
+    }
+  }
+}
+
+
+// Pyramid figure for layered concepts in posts (the essay's "Architecture of
+// Agency"). Markup: figure.layer-pyramid > .lp-head, .lp-axis, then one
+// .lp-row[style="--i: n"] per layer (n = 0 for the top row) holding .lp-band
+// (.lp-num + .lp-name) and .lp-q, then figcaption. Add .lp-open to a row to
+// mark it as the opened-up layer. Five rows.
+.layer-pyramid {
+  --lp-taper: 30%; // how far the top row is pulled in from each side
+  --lp-rows: 5;
+  margin: 2.2rem 0;
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 1.4rem;
+  row-gap: 5px;
+  align-items: center;
+  .lp-head,
+  .lp-row {
+    display: contents;
+  }
+  .lp-head span {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+    padding-bottom: 0.3rem;
+  }
+  .lp-head span:nth-child(2) {
+    text-align: center;
+  }
+  .lp-axis {
+    grid-column: 1;
+    grid-row: 2 / span 5;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+    span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+      color: inherit;
+    }
+    i {
+      flex: 1;
+      width: 2px;
+      min-height: 2rem;
+      position: relative;
+      background: linear-gradient(var(--global-theme-color), color-mix(in srgb, var(--global-theme-color) 20%, var(--global-bg-color)));
+    }
+    i::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-bottom: 7px solid var(--global-theme-color);
+      border-top: 0;
+    }
+  }
+  .lp-band {
+    grid-column: 2;
+    --lp-top: calc(var(--lp-taper) * (1 - var(--i) / var(--lp-rows)));
+    --lp-bot: calc(var(--lp-taper) * (1 - (var(--i) + 1) / var(--lp-rows)));
+    clip-path: polygon(var(--lp-top) 0, calc(100% - var(--lp-top)) 0, calc(100% - var(--lp-bot)) 100%, var(--lp-bot) 100%);
+    background: color-mix(in srgb, var(--global-theme-color), #000 calc(30% - var(--i) * 9%)); // darker = more concentrated
+    color: #fff;
+    min-height: 3.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    text-align: center;
+    line-height: 1.15;
+    font-weight: 500;
+    transition: filter 0.25s ease;
+  }
+  // The opened-up layer: pale fill with an accent outline, so it reads as
+  // "open" against the solid, concentrated layers above.
+  .lp-open .lp-band {
+    background: color-mix(in srgb, var(--global-theme-color) 14%, var(--global-bg-color));
+    color: var(--global-text-color);
+    box-shadow: inset 0 0 0 2px var(--global-theme-color);
+  }
+  // The theme colours every span/div; make band text follow the band.
+  .lp-band span,
+  .lp-band small {
+    color: inherit;
+  }
+  .lp-num {
+    font-size: 0.75em;
+    font-weight: 400;
+    opacity: 0.8;
+  }
+  .lp-name small {
+    display: block;
+    font-size: 0.68em;
+    font-weight: 400;
+    opacity: 0.85;
+  }
+  .lp-q {
+    grid-column: 3;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--global-divider-color);
+    transition: color 0.25s ease, border-color 0.25s ease;
+  }
+  .lp-tag {
+    display: block;
+    width: fit-content;
+    margin-top: 0.3rem;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    color: var(--global-theme-color);
+    border: 1px solid var(--global-theme-color);
+  }
+  .lp-row:hover .lp-band {
+    filter: brightness(1.08) saturate(1.1);
+  }
+  .lp-row:hover .lp-q {
+    color: var(--global-theme-color);
+    border-left-color: var(--global-theme-color);
+  }
+  // Chinese reads top-to-bottom in vertical text, so no rotation.
+  &:lang(zh) .lp-axis span {
+    transform: none;
+    letter-spacing: 0.3em;
+  }
+  figcaption {
+    grid-column: 1 / -1;
+    margin-top: 1rem;
+    text-align: center;
+    font-style: italic;
+    color: var(--global-text-color);
+  }
+}
+@media (max-width: 576px) {
+  .layer-pyramid {
+    --lp-taper: 14%;
+    grid-template-columns: 1.1rem minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: 0.7rem;
+    .lp-band {
+      font-size: 0.82rem;
+      min-height: 3rem;
+    }
+    .lp-num {
+      display: none;
+    }
+    .lp-q {
+      font-size: 0.82rem;
+      padding-left: 0.6rem;
+    }
+    .lp-axis {
+      font-size: 0.6rem;
+    }
+    .lp-tag {
+      font-size: 0.66rem;
+    }
   }
 }

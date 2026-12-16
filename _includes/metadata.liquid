@@ -52,23 +52,49 @@
 {% endif %}
 
 {% if site.serve_og_meta %}
+  {% comment %}
+    Preview image: page.og_image, else a Writing post's thumbnail (resolved
+    against the post folder; zh.html uses the English post's folder), else
+    site.og_image. Description: page.description, else the post subtitle.
+  {% endcomment %}
+  {% assign og_img = page.og_image %}
+  {% if og_img == nil or og_img == '' %}
+    {% if page.thumbnail and page.thumbnail != '' %}
+      {% assign og_img = page.thumbnail | strip %}
+      {% assign og_first = og_img | slice: 0 %}
+      {% unless og_first == '/' or og_img contains '://' %}
+        {% assign og_base = page.translation_en | default: page.url %}
+        {% assign og_last = og_base | slice: -1 %}
+        {% if og_last != '/' %}{% assign og_base = og_base | split: '/' | pop | join: '/' | append: '/' %}{% endif %}
+        {% assign og_img = og_img | prepend: og_base %}
+      {% endunless %}
+      {% unless og_img contains '://' %}{% assign og_img = og_img | absolute_url %}{% endunless %}
+    {% else %}
+      {% assign og_img = site.og_image %}
+    {% endif %}
+  {% endif %}
+  {% assign og_desc = page.description | default: page.subtitle | default: site.description | strip_html | strip_newlines | strip %}
+  {% assign og_alt = page.og_image_alt | default: page.thumbnail_alt %}
+
   <!-- OpenGraph -->
   <meta property="og:site_name" content="{{ title }}">
   <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
-  <meta property="og:title" content="{% if page.title %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
+  <meta property="og:title" content="{% if is_blog_post and page.title %}{{ page.title | escape }}{% elsif page.title %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
   <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
-  <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-  {% if page.og_image or site.og_image %}
-    <meta property="og:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
+  <meta property="og:description" content="{{ og_desc | escape }}">
+  {% if og_img and og_img != '' %}
+    <meta property="og:image" content="{{ og_img }}">
+    {% if og_alt %}<meta property="og:image:alt" content="{{ og_alt | escape }}">{% endif %}
   {% endif %}
-  <meta property="og:locale" content="{{ site.lang }}">
+  <meta property="og:locale" content="{% if page.lang contains 'zh' %}zh_{% if page.lang contains 'Hans' %}CN{% else %}TW{% endif %}{% else %}{{ site.lang }}{% endif %}">
 
-  <!-- Twitter card -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ title }}{% endif %}">
-  <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-  {% if page.og_image or site.og_image %}
-    <meta name="twitter:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
+  <!-- X / Twitter card -->
+  <meta name="twitter:card" content="{% if og_img and og_img != '' and is_blog_post %}summary_large_image{% else %}summary{% endif %}">
+  <meta name="twitter:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ title }}{% endif %}">
+  <meta name="twitter:description" content="{{ og_desc | escape }}">
+  {% if og_img and og_img != '' %}
+    <meta name="twitter:image" content="{{ og_img }}">
+    {% if og_alt %}<meta name="twitter:image:alt" content="{{ og_alt | escape }}">{% endif %}
   {% endif %}
   {% if site.x_username %}
     <meta name="twitter:site" content="@{{ site.x_username }}">

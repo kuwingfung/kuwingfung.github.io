@@ -1,0 +1,85 @@
+{% comment %}
+  Works out a post's authors from front matter and sets these variables for
+  the including template (Jekyll includes share the caller's scope):
+    authors_text   "Max Ku", "Max Ku and Jane Doe", "Max Ku, Jane Doe, and Wenhu Chen"
+                   (Chinese page: "Max Ku、Jane Doe 和 Wenhu Chen")
+    authors_html   the same, with names linked where a url is given
+    authors_bib    "Ku, Max and Doe, Jane" for BibTeX
+    authors_first_last  first author's surname, for the BibTeX key
+
+  Uses the current page, or another post when included with post=post.
+
+  Front matter (in index.md; zh.md inherits it):
+    authors:
+      - Max Ku                       # plain name
+      - name: Jane Doe
+        url: https://janedoe.com     # optional link
+      - name: 陳大文
+        bib: "陳, 大文"               # optional BibTeX form; default "Last, First"
+  With no `authors:`, a single `author:` string or the site owner is used.
+{% endcomment %}
+{% assign zh_join = false %}
+{% assign ap = include.post | default: page %}
+{% if ap.translation_en or ap.lang contains 'zh' %}{% assign zh_join = true %}{% endif %}
+
+{% if ap.authors %}
+  {% assign author_list = ap.authors %}
+{% elsif ap.author %}
+  {% assign author_list = ap.author | split: '|||' %}
+{% else %}
+  {% assign owner = site.first_name | append: ' ' | append: site.last_name %}
+  {% assign author_list = owner | split: '|||' %}
+{% endif %}
+
+{% assign authors_text = '' %}
+{% assign authors_html = '' %}
+{% assign authors_bib = '' %}
+{% assign authors_first_last = '' %}
+{% assign n = author_list.size %}
+{% for a in author_list %}
+  {% if a.name %}
+    {% assign a_name = a.name %}{% assign a_url = a.url %}{% assign a_bib = a.bib %}
+  {% else %}
+    {% assign a_name = a %}{% assign a_url = nil %}{% assign a_bib = nil %}
+  {% endif %}
+  {% assign a_name = a_name | strip %}
+  {% assign parts = a_name | split: ' ' %}
+  {% assign a_last = parts | last %}
+  {% unless a_bib %}
+    {% if parts.size > 1 %}
+      {% assign a_first = '' %}
+      {% for p in parts %}{% unless forloop.last %}{% assign a_first = a_first | append: p | append: ' ' %}{% endunless %}{% endfor %}
+      {% assign a_bib = a_last | append: ', ' | append: a_first | strip %}
+    {% else %}
+      {% assign a_bib = a_name %}
+    {% endif %}
+  {% endunless %}
+  {% if forloop.first %}
+    {% assign authors_first_last = a_bib | split: ',' | first | strip %}
+  {% endif %}
+
+  {% if a_url %}
+    {% capture a_html %}<a href="{{ a_url | relative_url }}">{{ a_name }}</a>{% endcapture %}
+  {% else %}
+    {% assign a_html = a_name %}
+  {% endif %}
+
+  {% comment %} Separator before this name {% endcomment %}
+  {% assign sep = '' %}
+  {% unless forloop.first %}
+    {% if zh_join %}
+      {% if forloop.last %}{% assign sep = ' 和 ' %}{% else %}{% assign sep = '、' %}{% endif %}
+    {% elsif forloop.last %}
+      {% if n == 2 %}{% assign sep = ' and ' %}{% else %}{% assign sep = ', and ' %}{% endif %}
+    {% else %}
+      {% assign sep = ', ' %}
+    {% endif %}
+  {% endunless %}
+  {% assign authors_text = authors_text | append: sep | append: a_name %}
+  {% assign authors_html = authors_html | append: sep | append: a_html %}
+  {% if forloop.first %}
+    {% assign authors_bib = a_bib %}
+  {% else %}
+    {% assign authors_bib = authors_bib | append: ' and ' | append: a_bib %}
+  {% endif %}
+{% endfor %}

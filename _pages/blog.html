@@ -97,11 +97,7 @@ pagination:
 
   /* ---------- lead essay ---------- */
   .philo-lead {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0 1.72rem;
     padding: 2.6rem 0 2.06rem;
-    border-bottom: 1px solid var(--philo-rule);
   }
   .philo-post-summary {
     display: flex;
@@ -117,15 +113,8 @@ pagination:
     flex: none;
     width: clamp(3.5rem, 24%, 8rem);
     aspect-ratio: 4 / 3;
-    object-fit: contain;
-  }
-  .philo-lead-num {
-    font-family: var(--philo-display);
-    font-weight: 300;
-    font-size: clamp(3.44rem, 11vw, 6.02rem);
-    line-height: 0.85;
-    color: var(--philo-accent);
-    opacity: 0.85;
+    object-fit: cover;
+    object-position: center 40%;
   }
   .philo-label {
     font-family: var(--philo-serif);
@@ -155,24 +144,121 @@ pagination:
     transition: background-size 0.35s ease, color 0.2s ease;
     display: inline;
   }
-  .philo a.philo-link:hover h2,
-  .philo a.philo-link:hover h3 {
+  .philo-lead:hover a.philo-link h2,
+  .philo-entry:hover a.philo-link h3,
+  .philo a.philo-link:focus-visible h2,
+  .philo a.philo-link:focus-visible h3 {
     background-size: 100% 1px;
     color: var(--philo-accent);
+  }
+  /* The whole card opens the post: the title link's ::after covers the card.
+     Tag links sit above it so they stay clickable on their own. */
+  .philo-lead {
+    position: relative;
+  }
+  /* Card hover: a soft tinted panel fades in, the card lifts slightly and
+     the thumbnail zooms a touch. Padding + negative margin keep the text
+     where it was while giving the panel some room around it. */
+  .philo-lead,
+  .philo-entry {
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    border-radius: 12px;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .philo-lead:hover,
+  .philo-entry:hover,
+  .philo-lead:focus-within,
+  .philo-entry:focus-within {
+    background-color: color-mix(in srgb, var(--philo-accent) 5%, transparent);
+    box-shadow: 0 6px 22px -12px color-mix(in srgb, var(--global-text-color) 35%, transparent);
+    transform: translateY(-2px);
+  }
+  .philo-thumbnail {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .philo-lead:hover .philo-thumbnail,
+  .philo-entry:hover .philo-thumbnail {
+    transform: scale(1.04);
+  }
+  .philo a.philo-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .philo .philo-badge,
+  .philo .philo-byline a {
+    position: relative;
+    z-index: 2;
+  }
+  .philo-byline {
+    color: var(--global-text-color);
+  }
+  .philo .philo-byline a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--philo-rule);
+    text-underline-offset: 0.2em;
+  }
+  .philo .philo-byline a:hover {
+    color: var(--philo-accent);
+  }
+  /* Tags as small shields.io-style badges. */
+  .philo-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.6rem;
+    margin-bottom: 0.35rem;
+  }
+  .philo-badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .philo .philo-badge {
+    display: inline-flex;
+    border-radius: 4px;
+    overflow: hidden;
+    font-family: var(--philo-display);
+    font-size: 0.7rem;
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+    transition: filter 0.2s ease, transform 0.2s ease;
+  }
+  .philo .philo-badge span {
+    padding: 0.28rem 0.45rem;
+    color: #fff;
+  }
+  .philo .philo-badge .pb-val {
+    background: var(--philo-accent);
+    font-weight: 500;
+  }
+  .philo .philo-badge:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+  }
+  .philo .philo-subtitle {
+    font-family: var(--philo-display);
+    font-style: normal;
+    font-weight: 300;
+    font-size: 1.1rem;
+    line-height: 1.35;
+    color: var(--global-text-color);
+    margin: 0.45rem 0 0;
+  }
+  .philo-lead .philo-subtitle {
+    font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+    margin-top: 0.7rem;
   }
   .philo-lead-excerpt {
     font-family: var(--philo-serif);
     font-size: 1.03rem;
     line-height: 1.65;
+    color: var(--philo-muted);
     margin: 1rem 0 0.95rem;
-  }
-  .philo-lead-excerpt.has-dropcap::first-letter {
-    font-family: var(--philo-display);
-    float: left;
-    font-size: 3.6em;
-    line-height: 0.82;
-    padding: 0.06em 0.1em 0 0;
-    color: var(--philo-accent);
   }
   .philo-meta {
     font-family: var(--philo-serif);
@@ -182,16 +268,6 @@ pagination:
   .philo-meta .sep {
     margin: 0 0.45rem;
     opacity: 0.6;
-  }
-  .philo-tags {
-    display: inline;
-  }
-  .philo-tags a {
-    color: var(--philo-muted);
-    font-style: italic;
-  }
-  .philo-tags a:hover {
-    color: var(--philo-accent);
   }
 
   /* ---------- index of essays ---------- */
@@ -214,38 +290,37 @@ pagination:
   }
   .philo-entry {
     display: grid;
-    grid-template-columns: 4.2rem 1fr auto;
+    grid-template-columns: 1fr auto;
     gap: 0 1.03rem;
     align-items: baseline;
-    padding: 1.35rem 0.4rem 1.35rem 0;
-    border-top: 1px solid var(--philo-rule);
+    padding: 1.35rem 1rem;
     position: relative;
   }
   .philo-entry:has(.philo-thumbnail) {
     align-items: start;
   }
-  .philo-entry::before {
+  /* Dividers drawn inside the card's side padding, so they stay straight
+     and line up with the page while the hover panel has rounded corners. */
+  .philo-entry::before,
+  .philo-lead::before {
     content: "";
     position: absolute;
-    left: 0;
-    top: -1px;
+    left: 1rem;
+    right: 1rem;
     height: 1px;
-    width: 0;
-    background: var(--philo-accent);
-    transition: width 0.45s ease;
+    background: var(--philo-rule);
+    transition: opacity 0.3s ease;
   }
-  .philo-entry:hover::before {
-    width: 100%;
+  .philo-entry::before {
+    top: 0;
   }
-  .philo-entry-num {
-    font-family: var(--philo-display);
-    font-size: 1.29rem;
-    font-weight: 300;
-    color: var(--philo-muted);
-    transition: color 0.2s ease;
+  .philo-lead::before {
+    bottom: 0;
   }
-  .philo-entry:hover .philo-entry-num {
-    color: var(--philo-accent);
+  .philo-entry:hover::before,
+  .philo-lead:hover::before,
+  .philo-entry:hover + .philo-entry::before {
+    opacity: 0;
   }
   .philo-entry h3 {
     font-family: var(--philo-display);
@@ -258,6 +333,7 @@ pagination:
     font-family: var(--philo-serif);
     font-size: 1.08rem;
     line-height: 1.55;
+    color: var(--philo-muted);
     margin: 0.35rem 0 0.4rem;
   }
   .philo-entry-date {
@@ -287,30 +363,26 @@ pagination:
   }
 
   @media (max-width: 576px) {
-    .philo-lead {
+    .philo-entry {
       grid-template-columns: 1fr;
     }
-    .philo-lead-num {
-      font-size: 3.1rem;
-      margin-bottom: 0.4rem;
-    }
-    .philo-entry {
-      grid-template-columns: 2.8rem 1fr;
-    }
     .philo-entry-date {
-      grid-column: 2;
+      grid-column: 1;
       grid-row: 1;
       font-size: 0.9rem;
       margin-bottom: 0.2rem;
-    }
-    .philo-entry-num {
-      grid-row: 1 / span 2;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .philo * {
       transition: none !important;
+    }
+    .philo-lead:hover,
+    .philo-entry:hover,
+    .philo-lead:hover .philo-thumbnail,
+    .philo-entry:hover .philo-thumbnail {
+      transform: none;
     }
   }
 </style>
@@ -366,7 +438,6 @@ pagination:
     {% else %}
       {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
     {% endif %}
-    {% assign essay_num = total_posts | minus: page_offset | minus: forloop.index0 %}
     {% capture tag_slugs %}{% for tag in post.tags %}{{ tag | slugify }} {% endfor %}{% endcapture %}
     {% if post.redirect == blank %}
       {% assign post_href = post.url | relative_url %}
@@ -399,31 +470,35 @@ pagination:
         {%- unless thumbnail_prefix == '//' -%}
           {%- assign thumbnail_url = thumbnail_url | relative_url -%}
         {%- endunless -%}
-        <img class="philo-thumbnail rounded z-depth-1" src="{{ thumbnail_url | escape }}" alt="{{ post.thumbnail_alt | escape }}" loading="lazy">
+        <img class="philo-thumbnail rounded z-depth-1" src="{{ thumbnail_url | escape }}" alt="{{ post.thumbnail_alt | escape }}"{% if post.thumbnail_position %} style="object-position: {{ post.thumbnail_position | escape }}"{% endif %} loading="lazy">
+      {%- endif -%}
+    {%- endcapture -%}
+
+    {% include post-authors.liquid post=post %}
+    {%- capture post_byline -%}<span class="philo-byline">By {{ authors_html }}</span><span class="sep">&middot;</span>{%- endcapture -%}
+    {%- capture post_badges -%}
+      {%- if post.tags.size > 0 -%}
+        <span class="philo-badges">
+          {%- for tag in post.tags -%}
+            <a class="philo-badge" href="{{ tag | slugify | prepend: '/writing/tag/' | relative_url }}"><span class="pb-val">{{ tag }}</span></a>
+          {%- endfor -%}
+        </span>
       {%- endif -%}
     {%- endcapture -%}
 
     {% if forloop.first and paginator.page == 1 %}
       <article class="philo-lead" data-tags="{{ tag_slugs | strip }}">
-        <div class="philo-lead-num" data-roman="{{ essay_num }}">{{ essay_num }}</div>
         <div class="philo-post-summary">
           {{ post_thumbnail }}
           <div>
-            <div class="philo-label">latest</div>
+            <div class="philo-card-top"><span class="philo-label">latest</span>{{ post_badges }}</div>
             <a class="philo-link" href="{{ post_href }}"{{ post_target }}>
               <h2>{{ post.title }}</h2>
             </a>
-            <p class="philo-lead-excerpt{% if excerpt.size > 140 %} has-dropcap{% endif %}">{{ excerpt }}</p>
+            {% if post.subtitle %}<p class="philo-subtitle">{{ post.subtitle }}</p>{% endif %}
+            <p class="philo-lead-excerpt">{{ excerpt }}</p>
             <div class="philo-meta">
-              {{ post.date | date: '%B %-d, %Y' }}<span class="sep">&middot;</span>{{ read_time }} min read
-              {% if post.tags.size > 0 %}
-                <span class="sep">&middot;</span>
-                <span class="philo-tags">
-                  {% for tag in post.tags %}
-                    <a href="{{ tag | slugify | prepend: '/writing/tag/' | relative_url }}">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}
-                  {% endfor %}
-                </span>
-              {% endif %}
+              {{ post_byline }}{{ post.date | date: '%B %-d, %Y' }}<span class="sep">&middot;</span>{{ read_time }} min read
             </div>
           </div>
         </div>
@@ -440,24 +515,17 @@ pagination:
         <ol class="philo-list">
       {% endif %}
       <li class="philo-entry" data-tags="{{ tag_slugs | strip }}">
-        <span class="philo-entry-num" data-roman="{{ essay_num }}">{{ essay_num }}</span>
         <div class="philo-post-summary">
           {{ post_thumbnail }}
           <div>
+            {% if post.tags.size > 0 %}<div class="philo-card-top">{{ post_badges }}</div>{% endif %}
             <a class="philo-link" href="{{ post_href }}"{{ post_target }}>
               <h3>{{ post.title }}</h3>
             </a>
+            {% if post.subtitle %}<p class="philo-subtitle">{{ post.subtitle }}</p>{% endif %}
             <p>{{ excerpt }}</p>
             <div class="philo-meta">
-              {{ read_time }} min read
-              {% if post.tags.size > 0 %}
-                <span class="sep">&middot;</span>
-                <span class="philo-tags">
-                  {% for tag in post.tags %}
-                    <a href="{{ tag | slugify | prepend: '/writing/tag/' | relative_url }}">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}
-                  {% endfor %}
-                </span>
-              {% endif %}
+              {{ post_byline }}{{ read_time }} min read
             </div>
           </div>
         </div>
@@ -478,23 +546,6 @@ pagination:
 
 <script>
   (function () {
-    // Roman numerals for essay numbers
-    function toRoman(n) {
-      var map = [
-        [1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"],
-        [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"],
-      ];
-      var out = "";
-      map.forEach(function (p) {
-        while (n >= p[0]) { out += p[1]; n -= p[0]; }
-      });
-      return out;
-    }
-    document.querySelectorAll(".philo [data-roman]").forEach(function (el) {
-      var n = parseInt(el.getAttribute("data-roman"), 10);
-      if (n > 0 && n < 4000) el.textContent = toRoman(n) + ".";
-    });
-
     // Theme filter
     var buttons = document.querySelectorAll(".philo-filter button");
     var items = document.querySelectorAll(".philo-lead, .philo-entry");
