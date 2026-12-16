@@ -1668,3 +1668,68 @@ html[data-theme="dark"] .paper-badge {
   font-weight: 400;
   color: var(--global-text-color-light);
 }
+
+// Quoted X post drawn as a site-styled card (full text width, no X script).
+// Markup: a.x-card > .x-card-head (img.x-card-avatar, .x-card-who, svg.x-card-logo),
+// .x-card-text, .x-card-foot.
+.post-content a.x-card,
+a.x-card {
+  display: block;
+  margin: 1.2rem 0 1.8rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.8rem;
+  color: var(--global-text-color);
+  text-decoration: none;
+  transition: border-color 0.25s ease, background 0.25s ease;
+  span,
+  strong {
+    color: inherit;
+  }
+  &:hover {
+    border-color: var(--global-theme-color);
+    background: color-mix(in srgb, var(--global-theme-color) 4%, var(--global-bg-color));
+    text-decoration: none;
+  }
+  .x-card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .x-card-avatar {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0;
+  }
+  .x-card-who {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    span {
+      font-size: 0.85rem;
+      color: var(--global-text-color-light);
+    }
+  }
+  .x-card-logo {
+    margin-left: auto;
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: var(--global-text-color);
+  }
+  .x-card-text {
+    display: block;
+    margin: 0.8rem 0 0.7rem;
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+  .x-card-foot {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--global-text-color-light) !important;
+  }
+  &:hover .x-card-foot {
+    color: var(--global-theme-color) !important;
+  }
+}

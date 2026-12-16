@@ -108,6 +108,8 @@ I have noticed that the way I discover papers is changing too. These days, I oft
 >
 > A classic paper changes how you think, even if you have forgotten the authors and the methods.
 
+<a class="x-card" href="https://x.com/vinesmsuic/status/2111720619880702344" target="_blank" rel="noopener"><span class="x-card-head"><img class="x-card-avatar" src="/assets/img/profile.jpg" alt=""><span class="x-card-who"><strong>Max Ku</strong><span>@vinesmsuic</span></span><svg class="x-card-logo" viewBox="0 0 24 24" aria-label="X"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span><span class="x-card-text">An average paper wants you to believe.<br><br>A great paper wants you to understand.<br><br>A classic paper changes how you think, even if you have forgotten the authors and the methods.</span><span class="x-card-foot">Oct 18, 2026 · View on X</span></a>
+
 AI may simply accelerate that separation: work that truly shifts how people think may no longer have to ride on the author's fame to take root.
 
 If AI goes one step further and lowers the cost of coordination, that shift becomes even clearer. Imagine four researchers who have never met, each independently thinking about a similar hard problem for years, with complementary skills and willingness to commit. With explicit consent, personal AI agents could spot that fit, help them structure a plan, and verify mutual commitment, allowing a real team to form without a single famous name attached.
