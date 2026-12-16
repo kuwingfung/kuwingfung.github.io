@@ -112,6 +112,13 @@ layout: default
     </div>
   </article>
 
+  {% if url_beginning == '/writing/' and page.sidenotes != false %}
+    {% include post-sidenotes.liquid %}
+  {% endif %}
+  {% if url_beginning == '/writing/' and page.toc != false %}
+    {% include post-toc.liquid %}
+  {% endif %}
+
   {% if page.citation != false and url_beginning == '/writing/' %}
     {% include post-citation.liquid %}
   {% endif %}

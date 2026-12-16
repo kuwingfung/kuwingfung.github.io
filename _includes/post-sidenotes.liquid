@@ -1,0 +1,155 @@
+{% comment %}
+  Sidenotes for Writing posts, in the style of Tufte / thinkingmachines.ai.
+
+  Write ordinary Markdown footnotes:
+      Some claim that needs a note.[^speed]
+      [^speed]: The note text. Links and *formatting* work.
+  (the label can be a number or a word; notes are numbered in order of use)
+
+  On wide screens (>= 1320px) each note is shown in the right margin next to
+  its line, numbered to match a small superscript in the text. On narrower
+  screens tapping the number opens the note below the line, and the notes
+  are also listed at the bottom of the post.
+  Without JavaScript the usual numbered list at the bottom of the post stays.
+{% endcomment %}
+<style>
+  .post-content .sn-ref {
+    font: inherit;
+    font-size: 0.72em;
+    line-height: 0;
+    vertical-align: super;
+    padding: 0 0.1em;
+    margin: 0 0 0 0.05em;
+    border: 0;
+    background: none;
+    color: var(--global-theme-color);
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .post-content .sidenote {
+    display: none;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--global-text-color-light);
+  }
+  .post-content .sidenote p,
+  .post-content .sidenote span {
+    color: inherit;
+  }
+  .post-content .sn-num {
+    color: var(--global-theme-color);
+    font-weight: 600;
+    margin-right: 0.35em;
+  }
+  /* Narrow screens: the note opens below the line when its number is tapped. */
+  .post-content .sidenote.sn-open {
+    display: block;
+    margin: 0.6rem 0 0.8rem;
+    padding: 0.55rem 0.8rem;
+    border-left: 2px solid var(--global-theme-color);
+    background: color-mix(in srgb, var(--global-theme-color) 5%, transparent);
+    border-radius: 0 6px 6px 0;
+  }
+  /* Below the margin width the notes also stay listed at the bottom. */
+  @media (min-width: 1320px) {
+    .post-content .sidenote-list-hidden {
+      display: none;
+    }
+  }
+  /* Wide screens: notes sit in the right margin, level with their line. */
+  @media (min-width: 1320px) {
+    .post-content {
+      /* Fits the right margin (content is centred and 930px wide). */
+      --sn-width: min(220px, calc((100vw - 930px) / 2 - 2.8rem));
+      --sn-gap: 1.8rem;
+    }
+    .post-content .sidenote,
+    .post-content .sidenote.sn-open {
+      display: block;
+      float: right;
+      clear: right;
+      width: var(--sn-width);
+      margin: 0.25rem calc(-1 * var(--sn-width) - var(--sn-gap)) 0.8rem 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .post-content .sn-ref {
+      cursor: default;
+    }
+    .post-content .sidenote.sn-hot,
+    .post-content .sidenote.sn-hot span {
+      color: var(--global-text-color);
+    }
+  }
+  @media print {
+    .post-content .sidenote {
+      display: block;
+      float: none;
+      width: auto;
+      margin: 0.4rem 0;
+    }
+  }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var root = document.querySelector(".post-content #markdown-content") || document.querySelector(".post-content");
+    if (!root) return;
+    var list = root.querySelector(".footnotes");
+    var refs = root.querySelectorAll("sup[role='doc-noteref'], sup[id^='fnref']");
+    if (!list || !refs.length) return;
+    var wide = window.matchMedia("(min-width: 1320px)");
+    var n = 0;
+
+    refs.forEach(function (sup) {
+      var link = sup.querySelector("a[href^='#']");
+      if (!link) return;
+      var item = document.getElementById(decodeURIComponent(link.getAttribute("href").slice(1)));
+      if (!item) return;
+      n += 1;
+      var id = "sn-" + n;
+
+      // Note body: the footnote's paragraphs, minus the "back" arrow.
+      var body = document.createElement("span");
+      var parts = item.querySelectorAll(":scope > p");
+      (parts.length ? Array.prototype.slice.call(parts) : [item]).forEach(function (p, i) {
+        if (i) body.appendChild(document.createElement("br"));
+        var clone = p.cloneNode(true);
+        clone.querySelectorAll(".reversefootnote, a[role='doc-backlink']").forEach(function (a) { a.remove(); });
+        while (clone.firstChild) body.appendChild(clone.firstChild);
+      });
+
+      var note = document.createElement("span");
+      note.className = "sidenote";
+      note.id = id;
+      note.setAttribute("role", "note");
+      note.innerHTML = '<span class="sn-num">' + n + "</span>";
+      note.appendChild(body);
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sn-ref";
+      btn.textContent = n;
+      btn.setAttribute("aria-controls", id);
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-label", "Note " + n);
+      btn.addEventListener("click", function () {
+        if (wide.matches) return;
+        var open = note.classList.toggle("sn-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      // Hovering a number or its note highlights the note.
+      [btn, note].forEach(function (el) {
+        el.addEventListener("mouseenter", function () { note.classList.add("sn-hot"); });
+        el.addEventListener("mouseleave", function () { note.classList.remove("sn-hot"); });
+      });
+
+      sup.replaceWith(btn);
+      btn.insertAdjacentElement("afterend", note);
+    });
+
+    if (n) list.classList.add("sidenote-list-hidden");
+  });
+</script>

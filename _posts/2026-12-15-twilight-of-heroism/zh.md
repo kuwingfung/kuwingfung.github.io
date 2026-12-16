@@ -25,7 +25,7 @@ AI 正在改變這個前提。當愈來愈多能力可以按需調用，決定�
 
 在展場走上一圈，AI 時代正在成形的社會結構幾乎一目了然：掌握算力與基礎模型的科技巨頭、將人類判斷封裝成訓練資料的數據公司、利用預測優勢獲利的金融機構、生成內容並爭奪注意力的娛樂公司，以及依賴外部資源支持的非商業研究機構。有人擁有智能，有人餵養它，有人利用它獲利，其餘的人消費它創造的世界。
 
-早在二十世紀初，Max Weber 在[《以學術為志業》（Science as a Vocation）](https://en.wikipedia.org/wiki/Science_as_a_Vocation)中已經注意到，現代科學愈來愈依賴昂貴的設備與大型組織，研究者與生產資料之間的關係也隨之改變。AI 正在放大這種學術工業化的趨勢。大型組織可以將人類的創造力與 AI 的執行能力結合，快速驗證大量假說。個體即使提出了一個好問題，也未必有足夠的資源完成驗證、擴展和傳播。當組織的能力增長快於個人的能力增長，個體相對於組織的議價能力便可能下降。
+早在二十世紀初，Max Weber 在[《以學術為志業》（Science as a Vocation）](https://en.wikipedia.org/wiki/Science_as_a_Vocation)[^weber]中已經注意到，現代科學愈來愈依賴昂貴的設備與大型組織，研究者與生產資料之間的關係也隨之改變。AI 正在放大這種學術工業化的趨勢。大型組織可以將人類的創造力與 AI 的執行能力結合，快速驗證大量假說。個體即使提出了一個好問題，也未必有足夠的資源完成驗證、擴展和傳播。當組織的能力增長快於個人的能力增長，個體相對於組織的議價能力便可能下降。
 
 但這並不意味着巨頭必然會碾碎一切個體。AI 也在降低小型團隊的執行成本，讓幾個人便有機會完成以往需要整個實驗室才能完成的事情。大型組織的規模優勢伴隨內部協調成本、既定方向和繁複的審批流程。少數互相信任、品味互補的研究者，仍然有機會在大型組織不願探索的盲區裡率先行動。
 
@@ -33,7 +33,7 @@ AI 正在改變這個前提。當愈來愈多能力可以按需調用，決定�
 
 ## 二、守門人的悖論
 
-在滑鐵盧大學的一門[認知科學研討課（Seminar in Cognitive Science）](https://cs.uwaterloo.ca/~jhoey/teaching/cogsci600/index.html)上，我們曾討論 [Skin in the Game（風險共擔）](https://en.wikipedia.org/wiki/Skin_in_the_Game_(book))，以及 AI 會否令社會的 Gatekeeping 變得更加嚴重。
+在滑鐵盧大學的一門[認知科學研討課（Seminar in Cognitive Science）](https://cs.uwaterloo.ca/~jhoey/teaching/cogsci600/index.html)[^hoey]上，我們曾討論 [Skin in the Game（風險共擔）](https://en.wikipedia.org/wiki/Skin_in_the_Game_(book))[^taleb]，以及 AI 會否令社會的 Gatekeeping 變得更加嚴重。
 
 我認識一些在大型科技公司擔任 Senior 或 Manager 的朋友，最近他們也跟我聊到招聘越來越困難。同一個研究領域的候選人，幾乎人人都有相近的論文數量，做的方法與套路也大同小異。單靠履歷或短短一小時的面試，已經很難判斷一個人是否真正合適；不熟悉技術細節的 HR 更是無從入手。當 AI 進一步拉近了表面產出的水準，履歷、代碼與論文這些傳統訊號在區分候選人時的資訊價值便會隨之下降。
 
@@ -108,7 +108,7 @@ AI 時代或許只是把這種分離放大了：真正推動領域的工作，�
 
 AI 可以同時令這五個層次朝不同方向發展。第一層的能力普及，未必意味着其他四層同樣開放。一個人可以生成一個完整的虛擬世界，卻無法改變自己所處機構的規則。他可以是一個極其有效率的 agent，卻沒有修改 reward function 的權限。
 
-在自己的 [World Editing](https://vinesmsuic.github.io/IGMWorld/) 研究中，我愈來愈意識到，在一個世界裏採取行動、理解它的規則，以及改寫規則本身，是完全不同層次的能力。人類社會亦然。
+在自己的 [World Editing](https://vinesmsuic.github.io/IGMWorld/)[^igm] 研究中，我愈來愈意識到，在一個世界裏採取行動、理解它的規則，以及改寫規則本身，是完全不同層次的能力。人類社會亦然。
 
 當世界的底層規則被改寫，原本有效的策略便可能失去價值。然而，人們仍然按照自己成長時所熟悉的規則累積能力、作出選擇。AI 時代令人不安的地方，在於世界規則的變化速度，可能已經超越個體成長與制度調整的速度。一個人需要數年掌握某項技能，大學也要求他花費數年取得學位，但市場對這項技能的需求，卻可能在這段時間內發生根本性的改變。
 
@@ -132,7 +132,7 @@ AI 可以同時令這五個層次朝不同方向發展。第一層的能力普�
 
 即使到了那個時代，我也不相信人類會停止競爭。我以前跟我媽解釋，為什麼大家總是這麼執着比人工、比人脈、比頭銜。我跟她說，其實我們跟猩猩沒甚麼兩樣，只是在比誰拾到了一顆更漂亮的石頭。石頭或許真的能拿來砸堅果，但大家拼命搶的，往往是整群猩猩都承認它很漂亮這件事。
 
-人類具有自行創造價值尺度的能力，電子遊戲就是最直觀的例子。人類會為了排行榜上的數字、一件稀有裝備或快了零點幾秒的通關紀錄投入大量時間。有人自行設定 Speedrun 的限制；《Elden Ring》的玩家 [Let Me Solo Her](https://en.wikipedia.org/wiki/Let_Me_Solo_Her) 反覆協助其他玩家擊敗 Malenia，將一個自行選擇的挑戰變成社群傳奇；也有人在《Monster Hunter》裏[花上百小時只為收集一模一樣的武器](https://www.gamesradar.com/why-one-monster-hunter-rise-player-is-spending-hundreds-of-hours-making-the-same-switch-axe/)。
+人類具有自行創造價值尺度的能力，電子遊戲就是最直觀的例子。人類會為了排行榜上的數字、一件稀有裝備或快了零點幾秒的通關紀錄投入大量時間。有人自行設定 Speedrun 的限制；《Elden Ring》的玩家 [Let Me Solo Her](https://en.wikipedia.org/wiki/Let_Me_Solo_Her)[^solo] 反覆協助其他玩家擊敗 Malenia，將一個自行選擇的挑戰變成社群傳奇；也有人在《Monster Hunter》裏[花上百小時只為收集一模一樣的武器](https://www.gamesradar.com/why-one-monster-hunter-rise-player-is-spending-hundreds-of-hours-making-the-same-switch-axe/)[^axe]。
 
 西洋棋則提供了一個有趣的反例。棋類引擎早已超越人類頂尖棋手，但人類之間的西洋棋競爭仍然具有意義，傳奇棋手 Magnus Carlsen 依然受到廣泛關注。我們可以重新劃定競爭的邊界，將人類之間的對決保留為一場獨立的遊戲。即使 AI 消除了許多人類必須面對的困難，人類也可能主動創造新的困難。所以我懷疑，假如未來不再需要工作，人類依然會發明各種新的競爭形式，甚至投入極度令人上癮的遊戲。
 
@@ -140,7 +140,7 @@ AI 可以同時令這五個層次朝不同方向發展。第一層的能力普�
 
 真正值得思考的是：如果沒有觀眾，甚至沒有其他人知道我們取得的成就，我們還會願意追求卓越嗎？我想到那些自行增加遊戲難度的玩家。如果沒有實際報酬，人類仍然可以選擇一個難題，接受一套限制，並享受克服限制的過程。人類不必首先獲得外界認可，才有追求某件事情的理由。
 
-但這並沒有解決英雄主義更深一層的問題。假如每個人都可以進入一個無限生成的私人世界，在裏面經歷冒險、突破重重困難、受到虛擬角色的仰慕，那麼我們或許都能體驗成為英雄的感覺，而不需要其他真實的人當配角。Robert Nozick 的[體驗機（Experience Machine）](https://en.wikipedia.org/wiki/Experience_machine)，或者像遊戲《Limbus Company》裏那種打開就能吞下他人記憶與感受的[「經驗罐頭」](https://limbuscompany.wiki.gg/wiki/Dante%27s_Notes#Canned_Experience)，提醒我們：吞下一份「完成某件事的感受」，與真正完成那件事，未必具有相同的價值。
+但這並沒有解決英雄主義更深一層的問題。假如每個人都可以進入一個無限生成的私人世界，在裏面經歷冒險、突破重重困難、受到虛擬角色的仰慕，那麼我們或許都能體驗成為英雄的感覺，而不需要其他真實的人當配角。Robert Nozick 的[體驗機（Experience Machine）](https://en.wikipedia.org/wiki/Experience_machine)[^nozick]，或者像遊戲《Limbus Company》裏那種打開就能吞下他人記憶與感受的[「經驗罐頭」](https://limbuscompany.wiki.gg/wiki/Dante%27s_Notes#Canned_Experience)[^limbus]，提醒我們：吞下一份「完成某件事的感受」，與真正完成那件事，未必具有相同的價值。
 
 我不認為英雄必須有觀眾。一個匿名改變他人命運的人仍然可能具有英雄性；一個多年後才被發現的科學成果也具有真實的價值。即使在虛擬世界中，只要其他參與者具有獨立意志，而行動會真實影響他們的處境，虛擬世界也可以成為一個有意義的共同世界。因此，需要區分的是沒有觀眾的英雄主義，以及沒有真實後果的英雄體驗。
 
@@ -178,3 +178,12 @@ Twilight 既可以指黃昏，也可以指黎明前的微光。今天所感受�
 | 9 月 21 日 | 學術競爭、既得利益及入場資格 | 守門人的悖論 |
 | 10–11 月 | 論文貶值、人脈、注意力與 World Editing | 多個核心章節 |
 | 12 月 | 英雄主義、後工作社會及個體自由 | 全文思想整合 |
+
+[^weber]: Max Weber，[《以學術為志業》（Science as a Vocation）](https://en.wikipedia.org/wiki/Science_as_a_Vocation)，1917 年於慕尼黑發表的演講，1919 年出版。
+[^hoey]: Jesse Hoey 在滑鐵盧大學開設的[認知科學研究生研討課](https://cs.uwaterloo.ca/~jhoey/teaching/cogsci600/index.html)。
+[^taleb]: Nassim Nicholas Taleb，[《Skin in the Game: Hidden Asymmetries in Daily Life》](https://en.wikipedia.org/wiki/Skin_in_the_Game_(book))（2018）。
+[^igm]: 出自 Ku 等，[《World Editing: Intervening on Executable Worlds at Increasing Depth》](https://vinesmsuic.github.io/IGMWorld/)（2026；[arXiv:2610.02331](https://arxiv.org/abs/2610.02331)）。論文按「介入深度」（intervention depth）為修改現有世界的操作分類，即一次修改需要同時保持多少個互相關聯的部分一致：**L1 屬性**：修改現有事物的屬性（例如提高武器傷害）；**L2 實體**：加入遵循現有規則的新內容（例如新物品或怪物）；**L3 動態**：修改行為與互動的規則（例如加入空中衝刺）；**L4 系統**：同時修改多個相互耦合的部分（例如加入技能樹或重做經濟系統）。深度衡量的是耦合程度，而不是程式碼多寡：一個很小的系統級修改仍然可能很難。在 Minecraft 與 Terraria 的 110 個任務上，所有受測 agent 都在屬性修改上表現最好，深度愈高表現愈差。
+[^solo]: [Let Me Solo Her](https://en.wikipedia.org/wiki/Let_Me_Solo_Her)：《Elden Ring》玩家，2022 年因協助陌生玩家擊敗遊戲中最難的頭目之一 Malenia 而成名。
+[^axe]: GamesRadar+ 報道：[一位《Monster Hunter Rise》玩家花上數百小時打造同一把斬擊斧](https://www.gamesradar.com/why-one-monster-hunter-rise-player-is-spending-hundreds-of-hours-making-the-same-switch-axe/)。
+[^nozick]: Robert Nozick 在《Anarchy, State, and Utopia》（1974）中提出的[體驗機](https://en.wikipedia.org/wiki/Experience_machine)思想實驗。
+[^limbus]: 在《Limbus Company》（Project Moon，2023）中，「經驗罐頭」是一種只要吃下內容物，就能獲得自己從未有過的經驗的罐頭。在遊戲裏的 N 社，量產的經驗罐頭是日常娛樂：有人用它代替正餐，孩子在遊樂場吃罐頭而不是玩耍，觀眾坐在戲院裏各自吃着罐頭，而不是看電影。Dante 的筆記把這種依賴比作成癮。見 Limbus Company Wiki〈Dante's Notes〉中的 [Canned Experience](https://limbuscompany.wiki.gg/wiki/Dante%27s_Notes#Canned_Experience) 條目。

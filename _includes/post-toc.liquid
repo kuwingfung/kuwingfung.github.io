@@ -1,0 +1,158 @@
+{% comment %}
+  Table of contents in the left margin of a Writing post, built from its
+  ## and ### headings. Shown on wide screens (>= 1320px) when the post has at
+  least two headings; the current section is highlighted while reading.
+  Turn it off with `toc: false` in front matter.
+{% endcomment %}
+{% assign toc_is_zh = false %}
+{% if page.translation_en or page.lang contains 'zh' %}{% assign toc_is_zh = true %}{% endif %}
+<nav class="post-toc" aria-label="{% if toc_is_zh %}目錄{% else %}Contents{% endif %}" hidden>
+  <div class="post-toc-title">{% if toc_is_zh %}目錄{% else %}Contents{% endif %}</div>
+  <ol></ol>
+</nav>
+<style>
+  .post-toc {
+    display: none;
+  }
+  @media (min-width: 1320px) {
+    .post-toc.is-ready {
+      /* Fits the left margin (content is centred and 930px wide): up to
+         210px wide, narrower on smaller windows. */
+      --toc-w: min(210px, calc((100vw - 930px) / 2 - 2.6rem));
+      display: block;
+      position: fixed;
+      top: 7rem;
+      left: calc(50% - 465px - 1.8rem - var(--toc-w));
+      width: var(--toc-w);
+      max-height: calc(100vh - 9rem);
+      overflow-y: auto;
+      font-size: 0.82rem;
+      line-height: 1.35;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+    .post-toc.is-ready.is-shown {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+  }
+  .post-toc-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+    margin-bottom: 0.6rem;
+  }
+  .post-toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--global-divider-color);
+  }
+  .post-toc li {
+    margin: 0;
+  }
+  .post-toc a {
+    display: block;
+    padding: 0.28rem 0 0.28rem 0.8rem;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    color: var(--global-text-color-light);
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .post-toc li.toc-sub a {
+    padding-left: 1.6rem;
+    font-size: 0.95em;
+  }
+  .post-toc a:hover {
+    color: var(--global-text-color);
+  }
+  .post-toc a.is-active {
+    color: var(--global-theme-color);
+    border-left-color: var(--global-theme-color);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .post-toc.is-ready {
+      transition: none;
+    }
+  }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var nav = document.querySelector(".post-toc");
+    var body = document.querySelector(".post-content #markdown-content") || document.querySelector(".post-content");
+    if (!nav || !body) return;
+    var heads = Array.prototype.slice.call(body.querySelectorAll("h2, h3")).filter(function (h) {
+      return !h.closest(".post-citation, .footnotes, figure");
+    });
+    if (heads.length < 2) return;
+
+    var list = nav.querySelector("ol");
+    var links = heads.map(function (h, i) {
+      if (!h.id) h.id = "section-" + (i + 1);
+      var li = document.createElement("li");
+      if (h.tagName === "H3") li.className = "toc-sub";
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      // Text only (skips anchor icons and the like); kept in sync for 繁/简.
+      a.textContent = h.textContent.trim();
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        h.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, "", location.search + "#" + h.id);
+      });
+      li.appendChild(a);
+      list.appendChild(li);
+      return a;
+    });
+    nav.hidden = false;
+    nav.classList.add("is-ready");
+
+    // Shown from the top; hidden again near the "Cite this writing" box.
+    var tail = document.querySelector(".post-citation");
+    function update() {
+      var y = window.innerHeight * 0.3;
+      var started = body.getBoundingClientRect().top < y;
+      var ended = tail ? tail.getBoundingClientRect().top < window.innerHeight * 0.5 : false;
+      nav.classList.toggle("is-shown", !ended);
+      var current = 0;
+      heads.forEach(function (h, i) {
+        if (h.getBoundingClientRect().top < y) current = i;
+      });
+      links.forEach(function (a, i) {
+        a.classList.toggle("is-active", i === current && started);
+      });
+    }
+    // Chinese pages convert text after load and on 繁/简 switches: keep the
+    // entries (and the title) in step with the headings.
+    var titleEl = nav.querySelector(".post-toc-title");
+    function sync() {
+      links.forEach(function (a, i) {
+        var t = heads[i].textContent.trim();
+        if (a.textContent !== t) a.textContent = t;
+      });
+      if (titleEl && /^目[錄录]$/.test(titleEl.textContent)) {
+        var sc = new URLSearchParams(location.search).get("lang") === "sc";
+        titleEl.textContent = sc ? "目录" : "目錄";
+      }
+    }
+    var pending = null;
+    new MutationObserver(function () {
+      clearTimeout(pending);
+      pending = setTimeout(sync, 60);
+    }).observe(body, { subtree: true, characterData: true, childList: true });
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { update(); ticking = false; });
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+    sync();
+  });
+</script>
