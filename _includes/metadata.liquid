@@ -73,13 +73,31 @@
       {% assign og_img = site.og_image %}
     {% endif %}
   {% endif %}
-  {% assign og_desc = page.description | default: page.subtitle | default: site.description | strip_html | strip_newlines | strip %}
+  {% comment %} Posts without a description: the start of the text (the subtitle is already in the title). {% endcomment %}
+  {% assign og_desc = page.description %}
+  {% if og_desc == nil or og_desc == '' %}
+    {% if is_blog_post and page.content %}
+      {% assign og_desc = page.content | markdownify | strip_html | strip_newlines | strip | truncate: 160 %}
+    {% else %}
+      {% assign og_desc = page.subtitle | default: site.description %}
+    {% endif %}
+  {% endif %}
+  {% assign og_desc = og_desc | strip_html | strip_newlines | strip %}
   {% assign og_alt = page.og_image_alt | default: page.thumbnail_alt %}
+  {% comment %} Post previews show "Title: Subtitle" (Chinese title: 標題：副標題). {% endcomment %}
+  {% assign og_title = page.title %}
+  {% if is_blog_post and page.subtitle %}
+    {% if page.title_en and page.title != page.title_en %}
+      {% assign og_title = og_title | append: '：' | append: page.subtitle %}
+    {% else %}
+      {% assign og_title = og_title | append: ': ' | append: page.subtitle %}
+    {% endif %}
+  {% endif %}
 
   <!-- OpenGraph -->
   <meta property="og:site_name" content="{{ title }}">
   <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
-  <meta property="og:title" content="{% if is_blog_post and page.title %}{{ page.title | escape }}{% elsif page.title %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
+  <meta property="og:title" content="{% if is_blog_post and page.title %}{{ og_title | escape }}{% elsif page.title %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
   <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
   <meta property="og:description" content="{{ og_desc | escape }}">
   {% if og_img and og_img != '' %}
@@ -90,7 +108,7 @@
 
   <!-- X / Twitter card -->
   <meta name="twitter:card" content="{% if og_img and og_img != '' and is_blog_post %}summary_large_image{% else %}summary{% endif %}">
-  <meta name="twitter:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ title }}{% endif %}">
+  <meta name="twitter:title" content="{% if is_blog_post and page.title %}{{ og_title | escape }}{% elsif page.title %}{{ page.title | escape }}{% else %}{{ title }}{% endif %}">
   <meta name="twitter:description" content="{{ og_desc | escape }}">
   {% if og_img and og_img != '' %}
     <meta name="twitter:image" content="{{ og_img }}">
