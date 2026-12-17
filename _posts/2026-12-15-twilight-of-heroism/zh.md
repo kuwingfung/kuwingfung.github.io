@@ -1,8 +1,13 @@
 ---
 # Chinese version of index.md. Front matter here overrides the English post's
-# (date, tags... are shared). Uncomment to give the Chinese page its own title.
-# title: 
-# subtitle: 
+# (date, tags... are shared).
+title: 英雄主義的黃昏
+subtitle: 論才華、名望，以及改變世界的自由
+description: >-
+  然而，如果 AI 能消解技術壁壘，它是否也能消解名氣、人脈與資訊不對稱所形成的壁壘？今天佔據注意力的人，
+  是否只是站在一個短暫的歷史甜蜜點上？如果有一天，人類甚至不再需要為生存而工作，我們現在所熟悉的競爭規則又會剩下多少意義？
+thumbnail_alt: 堂吉訶德被風車的扇葉掛起，桑丘·潘沙在旁觀看
+banner_caption: 古斯塔夫·多雷（Gustave Doré）為《堂吉訶德》所作的插圖（1863），上部第八章。公有領域作品，圖片來自[維基共享資源](https://commons.wikimedia.org/wiki/File:Don_Quijote_Illustration_by_Gustave_Dore_VII.jpg)。
 ---
 
 AI 正在讓愈來愈多人擁有改變世界的能力，卻未必讓愈來愈多人擁有改變世界的權力。
@@ -25,9 +30,9 @@ AI 正在改變這個前提。當愈來愈多能力可以按需調用，決定�
 
 這些問題指向同一個更根本的命題：當整個文明變得前所未有地強大，個體的力量與自由是否也會隨之增長？
 
-## 一、才華的黃昏（The Twilight of Talent）
+## 一、才華的黃昏
 
-我一直覺得，科學研究具有某種英雄主義色彩，而攻讀 PhD 可以是一場建立在這種理想之上的賭注。
+我一直覺得，科學研究具有某種英雄主義色彩，而攻讀博士學位可以是一場建立在這種理想之上的賭注。
 
 一個人願意花上數年探索一個可能無人關心的問題，承擔時間、收入與職業前途上的風險，因為他相信自己的思想可以穿透身份與資源的壁壘，甚至改變一個學科理解世界的方式。
 
@@ -37,17 +42,17 @@ AI 正在改變這個前提。當愈來愈多能力可以按需調用，決定�
 
 在展場走上一圈，AI 時代正在成形的社會結構幾乎一目了然：掌握算力與基礎模型的科技巨頭、將人類判斷封裝成訓練資料的數據公司、利用預測優勢獲利的金融機構、生成內容並爭奪注意力的娛樂公司，以及依賴外部資源支持的非商業研究機構。有人擁有智能，有人餵養它，有人利用它獲利，其餘的人消費它創造的世界。
 
-早在二十世紀初，Max Weber 在[《以學術為志業》（Science as a Vocation）](https://en.wikipedia.org/wiki/Science_as_a_Vocation)[^weber]中已經注意到，現代科學愈來愈依賴昂貴的設備與大型組織，研究者與生產資料之間的關係也隨之改變。AI 正在放大這種學術工業化的趨勢。個體即使提出了一個好問題，也未必有足夠的資源完成驗證、擴展和傳播。當組織的能力增長快於個人的能力增長，個體相對於組織的議價能力便可能下降。
+早在二十世紀初，德國社會學家馬克斯·韋伯在[《以學術為志業》](https://en.wikipedia.org/wiki/Science_as_a_Vocation)[^weber]中已經注意到，現代科學愈來愈依賴昂貴的設備與大型組織，研究者與生產資料之間的關係也隨之改變。AI 正在放大這種學術工業化的趨勢。個體即使提出了一個好問題，也未必有足夠的資源完成驗證、擴展和傳播。當組織的能力增長快於個人的能力增長，個體相對於組織的議價能力便可能下降。
 
 資源分配以外，還有一個問題：即使愈來愈多人具備相近的能力，他們仍然需要證明自己值得獲得機會。
 
-最近，一些在大型科技公司擔任 Senior 或 Manager 的朋友跟我聊到招聘愈來愈困難。同一個研究領域的候選人，幾乎人人都有相近的論文數量，做的方法與套路也大同小異。單靠履歷或短短一小時的面試，已經很難判斷一個人是否真正合適。對不熟悉技術細節的 HR 而言，更是無從入手。
+最近，一些在大型科技公司擔任資深研究員或管理職位的朋友跟我聊到招聘愈來愈困難。同一個研究領域的候選人，幾乎人人都有相近的論文數量，做的方法與套路也大同小異。單靠履歷或短短一小時的面試，已經很難判斷一個人是否真正合適。對不熟悉技術細節的人事部門而言，更是無從入手。
 
-這些交流讓我想起在滑鐵盧大學的一門[認知科學研討課](https://cs.uwaterloo.ca/~jhoey/teaching/cogsci600/index.html)[^hoey]上，我們曾討論 [Skin in the Game（風險共擔）](https://en.wikipedia.org/wiki/Skin_in_the_Game_(book))[^taleb]，以及 AI 會否令社會的 Gatekeeping 變得更加嚴重。當候選人表面上的差異愈來愈小，招聘者會依據甚麼作出決定？如果他們判斷錯誤，代價又由誰承擔？
+這些交流讓我想起在滑鐵盧大學的一門[認知科學研討課](https://cs.uwaterloo.ca/~jhoey/teaching/cogsci600/index.html)[^hoey]上，我們曾討論塔雷伯的著作 [《非對稱風險》](https://en.wikipedia.org/wiki/Skin_in_the_Game_(book))[^taleb]，以及 AI 會否令社會的「守門」現象（掌握機會的人決定誰可以進場）變得更加嚴重。當候選人表面上的差異愈來愈小，招聘者會依據甚麼作出決定？如果他們判斷錯誤，代價又由誰承擔？
 
 面對這種評估上的困難，招聘團隊通常會走向兩種策略。第一種，是退回較難在短期內偽造的歷史訊號，例如名校背景、導師推薦、過往的機構身份和私人關係。第二種，是建立更直接的能力驗證方式，例如可重現的實驗、實際的工作試驗，或者能反映候選人如何拆解未知問題的互動。
 
-我把這種現象暫稱為「訊號遷移」（Signal Migration）：當某種能力訊號失去原有的區分能力，競爭便會轉移到其他具有區分能力的維度。訊號遷移可以令社會更加開放，也可以令社會更加封閉，關鍵在於新的訊號能否由一個原本不在圈子裏的人取得。
+我把這種現象暫稱為「訊號遷移」：當某種能力訊號失去原有的區分能力，競爭便會轉移到其他具有區分能力的維度。訊號遷移可以令社會更加開放，也可以令社會更加封閉，關鍵在於新的訊號能否由一個原本不在圈子裏的人取得。
 
 即使我們有能力更準確地評估人才，也不一定有足夠的誘因這樣做。一位招聘主管聘請了背景普通但表現不佳的候選人，往往需要為這個決定承擔責任；可是，如果他拒絕了一位默默無聞、日後本來可以做出重大貢獻的人，這個錯誤幾乎不會被發現。對機構而言，錯過人才是一個無法觀測的反事實；對被拒絕的人而言，卻可能是整個人生軌跡的改變。
 
@@ -59,9 +64,9 @@ AI 正在改變這個前提。當愈來愈多能力可以按需調用，決定�
 
 英雄的養成需要時間，而世界未必會等待英雄的成長。
 
-## 二、名望的黃昏（The Twilight of Fame）
+## 二、名望的黃昏
 
-最近與不同研究者交流，幾乎每個人都給過同一套建議：應該更頻繁地在 X 上分享自己的想法，即使只是尚未完成的原型，也應該持續讓人看見你在做甚麼。說白了，現在在 X 上不停 yapping，簡直像多打一份他媽的副業（X yapping feels like a fucking second job）。擁有研究品味，與每天向時間線證明自己有品味，已經變成了兩份截然不同的工作。
+最近與不同研究者交流，幾乎每個人都給過同一套建議：應該更頻繁地在 X（前稱 Twitter）上分享自己的想法，即使只是尚未完成的原型，也應該持續讓人看見你在做甚麼。說白了，現在在 X 上不停發文刷存在感，簡直像多打一份他媽的副業。擁有研究品味，與每天向時間線證明自己有品味，已經變成了兩份截然不同的工作。
 
 當 AI 大幅增加創作、研究和資訊的供應，人類可以分配的注意力卻沒有同步增長。在這樣的世界中，一個有名氣的人可以迅速利用 AI 取得原本不具備的執行能力；一個擁有技術能力的人，卻未必可以同樣迅速地利用 AI 取得大量真實的人類注意力。這是一種不對稱的資本轉換。英雄似乎要先成為名人，才有機會成為英雄。
 
@@ -69,27 +74,27 @@ AI 正在改變這個前提。當愈來愈多能力可以按需調用，決定�
 
 | 時代 | 主要的稀缺性 |
 | --- | --- |
-| 能力時代（Age of Competence） | 專業能力與生產能力 |
-| 名望時代（Age of Fame） | 注意力、信任與社會可見性 |
-| 發現與協調時代（Age of Discovery and Coordination） | 可靠的評估、配對及集體行動 |
+| 能力時代 | 專業能力與生產能力 |
+| 名望時代 | 注意力、信任與社會可見性 |
+| 發現與協調時代 | 可靠的評估、配對及集體行動 |
 
 這三者可以同時存在，也可以在不同領域以不同速度發展。目前的 AI 產業有一部分正處於前兩者的交界：生產能力開始普及，但人類理解和協調彼此的成本尚未相應下降。
 
 名氣至少具有三個不同的功能。首先，它是一種有損資訊壓縮。人類沒有時間閱讀每一篇論文、了解每一個研究者，只好利用學歷、引用數、追蹤者人數和聲譽等代理訊號推斷陌生人的能力。一個默默無聞的人可能有極具價值的思想，但其他人未必有時間發現他。
 
-其次，名氣能夠促進集體協調。假設 AI 可以可靠地判斷一位香港的無名開發者比三藩市一位知名創辦人更有能力，投資者依然可能支持後者，因為他們知道其他投資者、工程師、客戶和媒體也認識她。名氣可以形成某種[共同知識（Common Knowledge）](https://plato.stanford.edu/entries/common-knowledge/)[^commonknowledge]，使人們更容易圍繞一個共同認識的人展開合作。
+其次，名氣能夠促進集體協調。假設 AI 可以可靠地判斷一位香港的無名開發者比三藩市一位知名創辦人更有能力，投資者依然可能支持後者，因為他們知道其他投資者、工程師、客戶和媒體也認識她。名氣可以形成某種[共同知識](https://plato.stanford.edu/entries/common-knowledge/)[^commonknowledge]，使人們更容易圍繞一個共同認識的人展開合作。
 
 第三，名氣具有象徵性的價值。人類會因為喜歡某個人的身份、故事和人格而關注他，也會享受與其他人共同仰慕某個人的經驗。
 
 因此，AI 只取代資訊篩選，尚不足以消滅名氣。但名氣作為通用貨幣的地位，可能同時受到三股力量的侵蝕。
 
-第一，訊號通膨最終也可能反噬注意力本身。當每個人都能用 AI 寫出極具洞察力的長文串、剪出精緻的 Demo，甚至自動化經營人設，X 上的流量與粉絲數便可能像履歷上的論文數量一樣，逐漸失去原有的區分能力。靠高頻 yapping 換來的可見度愈容易被複製，它作為能力代理的信任度就可能愈低。
+第一，訊號通膨最終也可能反噬注意力本身。當每個人都能用 AI 寫出極具洞察力的長文串、剪出精緻的示範影片，甚至自動化經營人設，X 上的流量與粉絲數便可能像履歷上的論文數量一樣，逐漸失去原有的區分能力。靠高頻發文換來的可見度愈容易被複製，它作為能力代理的信任度就可能愈低。
 
-第二，大粉賴以為生的規模優勢，可能正在變成精準度上的劣勢。一個面向十萬人的 KOL，必須生產迎合最大公約數的內容；一個充分理解你背景、卡點與目標的個人 AI，卻只需要為你一個人服務，從龐雜的論文、開源代碼庫與小眾討論裏撈出真正相關的東西。
+第二，大粉賴以為生的規模優勢，可能正在變成精準度上的劣勢。一個面向十萬名追隨者的網絡意見領袖，必須生產迎合最大公約數的內容；一個充分理解你背景、卡點與目標的個人 AI，卻只需要為你一個人服務，從龐雜的論文、開源代碼庫與小眾討論裏撈出真正相關的東西。
 
 第三，影響力與知名度正在開始脫鉤。過去，一個人的工作要發揮作用，往往得先突破人類注意力的瓶頸，讓人記住你的名字。
 
-我留意到，自己接觸論文的方式也正在改變。現在，我更多是先有一個想研究的問題，再讓 AI 搜尋和閱讀相關論文。我可能已經從某個研究者的工作中得到啟發，卻從未記住他的名字。在 agent 介入的生態裏，一個無名研究者的代碼、評測基準或想法，可能直接被大量 AI 系統驗證、檢索並接入實際工作流，在無數人的研究與產品裏發揮影響，而使用者根本不必追蹤作者的 X 帳號。說到底，最深層的影響力本來就是如此運作的：
+我留意到，自己接觸論文的方式也正在改變。現在，我更多是先有一個想研究的問題，再讓 AI 搜尋和閱讀相關論文。我可能已經從某個研究者的工作中得到啟發，卻從未記住他的名字。在 AI 代理（能自行搜尋、閱讀並執行任務的 AI 程式）介入的生態裏，一個無名研究者的代碼、評測基準或想法，可能直接被大量 AI 系統驗證、檢索並接入實際工作流，在無數人的研究與產品裏發揮影響，而使用者根本不必追蹤作者的 X 帳號。說到底，最深層的影響力本來就是如此運作的：
 
 > 普通的論文想讓你相信。
 >
@@ -101,7 +106,7 @@ AI 正在改變這個前提。當愈來愈多能力可以按需調用，決定�
 
 AI 時代或許只是把這種分離放大了。真正推動領域的工作，愈來愈不需要附着在創作者的名氣上，也能滲進世界並留下痕跡。
 
-如果 AI 再進一步降低集體協調的成本，這種趨勢會更明顯。想像四個互不認識的研究者，長期獨立思考相似的問題，能力互補也願意投入時間，卻從未遇見彼此。個人 AI agent 或許可以在取得各方同意後辨識這種互補關係，協助他們建立合作計劃、確認彼此的意願，讓一個團隊在沒有任何名人的情況下成立。
+如果 AI 再進一步降低集體協調的成本，這種趨勢會更明顯。想像四個互不認識的研究者，長期獨立思考相似的問題，能力互補也願意投入時間，卻從未遇見彼此。個人 AI 代理或許可以在取得各方同意後辨識這種互補關係，協助他們建立合作計劃、確認彼此的意願，讓一個團隊在沒有任何名人的情況下成立。
 
 這個想法也可以延伸到人才招聘。假如未來存在自願參與、經明確授權的人才網絡，AI 可以長期了解一個人提出過哪些問題、如何處理反例、怎樣連結不同領域的知識，以及他有哪些尚未轉化為公開成果的能力。研究團隊遇上難題時，便可能直接找到長期思考這個問題的人，即使他從未發表過相關論文，也沒有經營社交媒體。
 
@@ -111,7 +116,7 @@ AI 時代或許只是把這種分離放大了。真正推動領域的工作，�
 
 這就是我所說的名望的黃昏。名人依然可以存在，但名氣作為獲取資訊、合作和資源的通用貨幣，可能逐漸變得不再那麼重要。假如 AI 最終能同時改善發現與協調，人類也許不再需要先被全世界看見，才能被合適的人發現。
 
-## 三、工作的黃昏（The Twilight of Work）
+## 三、工作的黃昏
 
 我有時會想，假如在接下來的幾年，幾乎所有人都失去工作，甚至不再需要工作，這會不會最終是一件好事？最初的幾年可能出現經濟危機、社會失衡和制度衝突，但假如文明有一天不再需要大部分人類勞動，我們是否有機會建立一種更加自由的生活方式？
 
@@ -131,15 +136,15 @@ AI 時代或許只是把這種分離放大了。真正推動領域的工作，�
 
 即使到了不必工作的時代，我也不相信人類會停止競爭。我以前跟我媽解釋，為甚麼大家總是這麼執着比人工、比人脈、比頭銜。我跟她說，其實我們跟猩猩沒甚麼兩樣，只是在比誰拾到了一顆更漂亮的石頭。石頭或許真的能拿來砸堅果，但大家拼命搶的，往往是整群猩猩都承認它很漂亮這件事。
 
-人類具有自行創造價值尺度的能力，電子遊戲就是最直觀的例子。人類會為了排行榜上的數字、一件稀有裝備或快了零點幾秒的通關紀錄投入大量時間。有人自行設定 Speedrun 的限制；《Elden Ring》的玩家 [Let Me Solo Her](https://en.wikipedia.org/wiki/Let_Me_Solo_Her)[^solo] 反覆協助其他玩家擊敗 Malenia，成為社群傳奇；也有人在《Monster Hunter》裏花上百小時，[挑戰製作一千把一模一樣的武器](https://www.gamesradar.com/why-one-monster-hunter-rise-player-is-spending-hundreds-of-hours-making-the-same-switch-axe/)[^axe]。
+人類具有自行創造價值尺度的能力，電子遊戲就是最直觀的例子。人類會為了排行榜上的數字、一件稀有裝備或快了零點幾秒的通關紀錄投入大量時間。有人為「速通」（以最短時間通關）自行設下各種限制；《艾爾登法環》（Elden Ring）的玩家 [Let Me Solo Her](https://en.wikipedia.org/wiki/Let_Me_Solo_Her)[^solo]（意思是「讓我單挑她」）反覆協助其他玩家擊敗頭目瑪蓮妮亞，成為社群傳奇；也有人在《魔物獵人》（Monster Hunter）裏花上百小時，[挑戰製作一千把一模一樣的武器](https://www.gamesradar.com/why-one-monster-hunter-rise-player-is-spending-hundreds-of-hours-making-the-same-switch-axe/)[^axe]。
 
-西洋棋則提供了一個有趣的反例。棋類引擎早已超越人類頂尖棋手，但人類之間的西洋棋競爭仍然具有意義，傳奇棋手 Magnus Carlsen 依然受到廣泛關注。我們可以重新劃定競爭的邊界，將人類之間的對決保留為一場獨立的遊戲。即使 AI 消除了許多人類必須面對的困難，人類也可能主動創造新的困難。
+西洋棋則提供了一個有趣的反例。棋類引擎早已超越人類頂尖棋手，但人類之間的西洋棋競爭仍然具有意義，傳奇棋手卡爾森（Magnus Carlsen） 依然受到廣泛關注。我們可以重新劃定競爭的邊界，將人類之間的對決保留為一場獨立的遊戲。即使 AI 消除了許多人類必須面對的困難，人類也可能主動創造新的困難。
 
 所以真正值得思考的是：如果沒有觀眾，甚至沒有其他人知道我們取得的成就，我們還會願意追求卓越嗎？我想到那些自行增加遊戲難度的玩家。即使沒有實際報酬，人類仍然可以選擇一個難題，接受一套限制，並享受克服限制的過程。人類不必首先獲得外界認可，才有追求某件事情的理由。
 
 另一方面，AI 生成的專屬電影、遊戲和故事，可能令文化世界更加個人化。但觀看同一場比賽、與朋友討論同一部作品、共同認可一位傑出的人，本身也是人類的享受。名人和共同文化因而未必會消失。
 
-更難回答的問題是，假如每個人都可以進入一個無限生成的私人世界，在裏面經歷冒險、突破重重困難、受到虛擬角色的仰慕，那麼我們或許都能體驗成為英雄的感覺，而不需要其他真實的人當配角。Robert Nozick 的[體驗機（Experience Machine）](https://en.wikipedia.org/wiki/Experience_machine)[^nozick]，或者《Limbus Company》裏那種打開就能吞下從未經歷過的感受的[「經驗罐頭」](https://limbuscompany.wiki.gg/wiki/Dante%27s_Notes#Canned_Experience)[^limbus]，提醒我們：吞下一份完成某件事的感受，與真正完成那件事，未必具有相同的價值。
+更難回答的問題是，假如每個人都可以進入一個無限生成的私人世界，在裏面經歷冒險、突破重重困難、受到虛擬角色的仰慕，那麼我們或許都能體驗成為英雄的感覺，而不需要其他真實的人當配角。哲學家諾齊克（Robert Nozick）的[體驗機](https://en.wikipedia.org/wiki/Experience_machine)[^nozick]，或者遊戲《邊獄公司》（Limbus Company）裏那種打開就能吞下從未經歷過的感受的[「經驗罐頭」](https://limbuscompany.wiki.gg/wiki/Dante%27s_Notes#Canned_Experience)[^limbus]，提醒我們：吞下一份完成某件事的感受，與真正完成那件事，未必具有相同的價值。
 
 我不認為英雄必須有觀眾。一個匿名改變他人命運的人仍然可能具有英雄性；一個多年後才被發現的科學成果也具有真實的價值。即使在虛擬世界中，只要其他參與者具有獨立意志，而行動會真實影響他們的處境，虛擬世界也可以成為一個有意義的共同世界。
 
@@ -147,36 +152,36 @@ AI 時代或許只是把這種分離放大了。真正推動領域的工作，�
 
 如果少數組織控制了現實世界的算力、資本和規則，一邊收集人類的真實經驗餵養模型，一邊把加工好的私人英雄罐頭分發給大眾，讓每個人在其中都可以成為主角，那麼這種虛擬世界究竟是自由的擴展，還是個體失去現實力量之後的補償？
 
-## 四、改變世界的自由（The Freedom to Change the World）
+## 四、改變世界的自由
 
-才華、名望與工作都只是人類取得力量的途徑。真正值得保留的，或許是這些途徑一直承諾給我們的東西：能動性（Agency）。
+才華、名望與工作都只是人類取得力量的途徑。真正值得保留的，或許是這些途徑一直承諾給我們的東西：能動性（agency），也就是一個人按照自己的意願行動、並真正對世界產生影響的能力。
 
 討論 AI 對社會的影響時，我們很容易把「能力」理解為一個單一的數值。然而，一個人在世界中能夠發揮多大作用，至少取決於五個互相關聯的面向：
 
 <figure class="layer-pyramid" aria-label="能動性的五個面向，由底層的執行到頂層的規則制定">
 <div class="lp-head"><span></span><span>面向</span><span>核心問題</span></div>
 <div class="lp-axis" aria-hidden="true"><span>集中</span><i></i><span>普及</span></div>
-<div class="lp-row" style="--i: 0"><div class="lp-band"><span class="lp-num">5</span><span class="lp-name">規則制定<small>Rule-making</small></span></div><div class="lp-q">誰能決定甚麼事情可以發生，以及制度如何運作？</div></div>
-<div class="lp-row" style="--i: 1"><div class="lp-band"><span class="lp-num">4</span><span class="lp-name">所有權<small>Ownership</small></span></div><div class="lp-q">誰擁有算力、資本及生產基礎設施？</div></div>
-<div class="lp-row" style="--i: 2"><div class="lp-band"><span class="lp-num">3</span><span class="lp-name">協調<small>Coordination</small></span></div><div class="lp-q">誰能組織人才、建立信任及促成合作？</div></div>
-<div class="lp-row" style="--i: 3"><div class="lp-band"><span class="lp-num">2</span><span class="lp-name">驗證<small>Verification</small></span></div><div class="lp-q">如何知道誰真正具備能力？</div></div>
-<div class="lp-row lp-open" style="--i: 4"><div class="lp-band"><span class="lp-num">1</span><span class="lp-name">執行<small>Execution</small></span></div><div class="lp-q">誰能完成一件事情？<span class="lp-tag">AI 正在開放這一層</span></div></div>
+<div class="lp-row" style="--i: 0"><div class="lp-band"><span class="lp-num">5</span><span class="lp-name">規則制定</span></div><div class="lp-q">誰能決定甚麼事情可以發生，以及制度如何運作？</div></div>
+<div class="lp-row" style="--i: 1"><div class="lp-band"><span class="lp-num">4</span><span class="lp-name">所有權</span></div><div class="lp-q">誰擁有算力、資本及生產基礎設施？</div></div>
+<div class="lp-row" style="--i: 2"><div class="lp-band"><span class="lp-num">3</span><span class="lp-name">協調</span></div><div class="lp-q">誰能組織人才、建立信任及促成合作？</div></div>
+<div class="lp-row" style="--i: 3"><div class="lp-band"><span class="lp-num">2</span><span class="lp-name">驗證</span></div><div class="lp-q">如何知道誰真正具備能力？</div></div>
+<div class="lp-row lp-open" style="--i: 4"><div class="lp-band"><span class="lp-num">1</span><span class="lp-name">執行</span></div><div class="lp-q">誰能完成一件事情？<span class="lp-tag">AI 正在開放這一層</span></div></div>
 <figcaption>執行的普及，並不意味着能動性的普及。</figcaption>
 </figure>
 
-AI 可以同時令這五個面向朝不同方向發展。執行能力的普及，未必意味着驗證、協調、所有權及規則制定的權力同樣開放。一個人可以生成一個完整的虛擬世界，卻無法改變自己所處機構的規則。他可以是一個極其有效率的 agent，卻沒有修改 reward function 的權限。
+AI 可以同時令這五個面向朝不同方向發展。執行能力的普及，未必意味着驗證、協調、所有權及規則制定的權力同樣開放。一個人可以生成一個完整的虛擬世界，卻無法改變自己所處機構的規則。他可以是一個極其高效的執行者，卻無權修改決定甚麼才算「做得好」的評分規則。
 
-在自己的 [World Editing](https://vinesmsuic.github.io/IGMWorld/)[^igm] 研究中，我愈來愈意識到，在一個世界裏採取行動、理解它的規則，以及改寫規則本身，是完全不同層次的能力。我們研究如何介入一個既有的遊戲世界，在實現指定改動的同時，保留不應受到影響的部分。由於不同介入涉及世界的不同結構，我們把介入深度（Intervention Depth）分為四個層次：修改屬性、引入新實體、改變互動規則，以及重新設計相互關聯的系統。
+在自己的[「世界編輯」（World Editing）](https://vinesmsuic.github.io/IGMWorld/)[^igm]研究中，我愈來愈意識到，在一個世界裏採取行動、理解它的規則，以及改寫規則本身，是完全不同層次的能力。我們研究如何介入一個既有的遊戲世界，在實現指定改動的同時，保留不應受到影響的部分。由於不同介入涉及世界的不同結構，我們把「介入深度」分為四個層次：修改屬性、引入新實體、改變互動規則，以及重新設計相互關聯的系統。
 
 人類社會同樣可以被視為一個由個體、組織、互動規則和制度構成的世界。沿用這套分類，我們可以嘗試理解 AI 正在對這個共同世界作出甚麼深度的改變。
 
 <figure class="depth-ladder" aria-label="介入深度的四個層次，由屬性到系統，分別套用於遊戲世界與社會世界">
 <div class="dl-head"><span></span><span>介入層次</span><span>遊戲世界</span><span>社會世界</span></div>
 <div class="dl-axis" aria-hidden="true"><span>淺</span><i></i><span>深</span></div>
-<div class="dl-row" style="--d: 0"><div class="dl-level"><span class="dl-badge">L1</span><span class="dl-name">屬性<small>Property</small></span><span class="dl-def">改變世界中既有事物的屬性。</span></div><div class="dl-cell" data-label="遊戲世界">提高武器的傷害數值</div><div class="dl-cell" data-label="社會世界">提升研究者的生產能力，保留既有分配規則</div></div>
-<div class="dl-row" style="--d: 1"><div class="dl-level"><span class="dl-badge">L2</span><span class="dl-name">實體<small>Entity</small></span><span class="dl-def">加入遵循既有規則的新內容。</span></div><div class="dl-cell" data-label="遊戲世界">加入符合既有機制的新物品</div><div class="dl-cell" data-label="社會世界">引入 AI agents 或新的研究組織，沿用既有運作機制</div></div>
-<div class="dl-row" style="--d: 2"><div class="dl-level"><span class="dl-badge">L3</span><span class="dl-name">互動規則<small>Dynamics</small></span><span class="dl-def">改變行為與互動的規則。</span></div><div class="dl-cell" data-label="遊戲世界">加入新的移動或戰鬥機制</div><div class="dl-cell" data-label="社會世界">改變人才發現、招聘與合作的機制</div></div>
-<div class="dl-row" style="--d: 3"><div class="dl-level"><span class="dl-badge">L4</span><span class="dl-name">系統<small>System</small></span><span class="dl-def">同時改變世界中多個相互耦合的部分。</span></div><div class="dl-cell" data-label="遊戲世界">重新設計遊戲的經濟系統</div><div class="dl-cell" data-label="社會世界">重構勞動、收入、所有權與生存資源之間的關係</div></div>
+<div class="dl-row" style="--d: 0"><div class="dl-level"><span class="dl-badge">L1</span><span class="dl-name">屬性</span><span class="dl-def">改變世界中既有事物的屬性。</span></div><div class="dl-cell" data-label="遊戲世界">提高武器的傷害數值</div><div class="dl-cell" data-label="社會世界">提升研究者的生產能力，保留既有分配規則</div></div>
+<div class="dl-row" style="--d: 1"><div class="dl-level"><span class="dl-badge">L2</span><span class="dl-name">實體</span><span class="dl-def">加入遵循既有規則的新內容。</span></div><div class="dl-cell" data-label="遊戲世界">加入符合既有機制的新物品</div><div class="dl-cell" data-label="社會世界">引入 AI 代理或新的研究組織，沿用既有運作機制</div></div>
+<div class="dl-row" style="--d: 2"><div class="dl-level"><span class="dl-badge">L3</span><span class="dl-name">互動規則</span><span class="dl-def">改變行為與互動的規則。</span></div><div class="dl-cell" data-label="遊戲世界">加入新的移動或戰鬥機制</div><div class="dl-cell" data-label="社會世界">改變人才發現、招聘與合作的機制</div></div>
+<div class="dl-row" style="--d: 3"><div class="dl-level"><span class="dl-badge">L4</span><span class="dl-name">系統</span><span class="dl-def">同時改變世界中多個相互耦合的部分。</span></div><div class="dl-cell" data-label="遊戲世界">重新設計遊戲的經濟系統</div><div class="dl-cell" data-label="社會世界">重構勞動、收入、所有權與生存資源之間的關係</div></div>
 <figcaption>同一套介入深度，分別套用於遊戲世界與社會世界。</figcaption>
 </figure>
 這些層次描述的是介入的範圍及不同部分之間的耦合程度，並非必然依次出現的歷史階段。同一種技術，視乎它實際改變了世界的哪些部分，也可以造成不同深度的介入。
@@ -199,7 +204,7 @@ AI 可以同時令這五個面向朝不同方向發展。執行能力的普及�
 
 我最希望保留的是第三種意義。一個人可以開創新的研究方向，可以建立一個開源社群，可以改變一項不合理的制度，也可以為其他人創造原本無法取得的選擇。他不必成為名人，甚至不必獨自完成任何事情。
 
-James P. Carse 在[《有限與無限的遊戲》（Finite and Infinite Games）](https://jamescarse.com/books/finite-and-infinite-games/)[^carse]中提出，有限遊戲以勝出為目的，無限遊戲則以延續遊戲為目的。
+美國哲學家詹姆斯·卡斯（James P. Carse）在[《有限與無限的遊戲》](https://jamescarse.com/books/finite-and-infinite-games/)[^carse]中提出，有限遊戲以勝出為目的，無限遊戲則以延續遊戲為目的。
 
 發表一篇論文、取得一個職位、登上一個排行榜，都可以是有限遊戲。研究科學、探索未知、創造新的世界，卻可以是一場沒有終點的無限遊戲。我願意參與前者，因為它們可以為我換取繼續參與後者的時間、資源與自由。
 
@@ -211,13 +216,13 @@ James P. Carse 在[《有限與無限的遊戲》（Finite and Infinite Games）
 
 自由包括進入自己選擇的世界，在其中按照自己的價值追求卓越。自由也包括離開這些世界，回到共同生活的現實之中，改變一些事情。
 
-Twilight 既可以指黃昏，也可以指黎明前的微光。今天所感受到的黃昏，或許是舊有的個體英雄主義正在消逝。那種英雄主義依賴一個承諾：一個人可以透過長期修煉取得稀缺的能力，並以此換取資源、自由和改變世界的機會。而未來的黎明，也許意味着人類不必首先向別人證明自己值得被需要，就能夠自由探索、創造和影響共同世界。
+本文英文標題中的「twilight」一詞，既可以指黃昏，也可以指黎明前的微光。今天所感受到的黃昏，或許是舊有的個體英雄主義正在消逝。那種英雄主義依賴一個承諾：一個人可以透過長期修煉取得稀缺的能力，並以此換取資源、自由和改變世界的機會。而未來的黎明，也許意味着人類不必首先向別人證明自己值得被需要，就能夠自由探索、創造和影響共同世界。
 
 我們暫時還不知道，正在消失的是英雄主義本身，還是成為英雄所依賴的舊有條件。
 
-## AI 使用披露與文章背後（AI Disclosure and Behind the Scenes）
+## AI 使用聲明與寫作背景
 
-這篇文章源於過去約半年的思考。靈感來自自身的研究經歷、對學術界及 AI 產業的觀察，亦來自與不同學生研究者及前沿 AI 研究機構研究者的 coffee chats，以及我在這些交流之後與 AI 展開的討論。
+這篇文章源於過去約半年的思考。靈感來自自身的研究經歷、對學術界及 AI 產業的觀察，亦來自與不同學生研究者及前沿 AI 研究機構研究者的非正式交流，以及我在這些交流之後與 AI 展開的討論。
 
 以下是過去半年部分討論的時間脈絡，以及它們與本文的對應關係：
 
@@ -229,21 +234,21 @@ Twilight 既可以指黃昏，也可以指黎明前的微光。今天所感受�
 | 8 月 23 日 | 機構品牌與個人實力之間的地位差異 | 才華的黃昏、名望的黃昏 |
 | 9 月 9 日 | AI 壓縮初階工作，令年輕人失去累積經驗的機會 | 才華的黃昏、工作的黃昏 |
 | 9 月 21 日 | 學術競爭、既得利益及入場資格 | 才華的黃昏 |
-| 10–11 月 | 論文貶值、人脈、注意力、World Editing | 多個核心章節 |
+| 10–11 月 | 論文貶值、人脈、注意力、世界編輯研究 | 多個核心章節 |
 | 12 月 | 英雄主義、後工作社會及個體自由 | 全文思想整合 |
 
 AI 協助我整合這些觀察與想法，並生成初稿，其後我對內容進行了大量質疑、重組和修改。部分概念框架及術語亦是在這個反覆討論的過程中逐漸形成，而非完全由我獨立提出。
 
 這篇文章是我對自己正在見證的時代變化的一次理解與梳理。文中的觀點只代表我自己。
 
-[^weber]: Max Weber，[《以學術為志業》（Science as a Vocation）](https://en.wikipedia.org/wiki/Science_as_a_Vocation)，1917 年於慕尼黑發表的演講，1919 年出版。
-[^hoey]: Jesse Hoey 在滑鐵盧大學開設的[認知科學研究生研討課](https://cs.uwaterloo.ca/~jhoey/teaching/cogsci600/index.html)。
-[^taleb]: Nassim Nicholas Taleb，[《Skin in the Game: Hidden Asymmetries in Daily Life》](https://en.wikipedia.org/wiki/Skin_in_the_Game_(book))（2018）。
-[^igm]: 出自 Ku 等，[《World Editing: Intervening on Executable Worlds at Increasing Depth》](https://vinesmsuic.github.io/IGMWorld/)（2026；[arXiv:2610.02331](https://arxiv.org/abs/2610.02331)）。論文以「介入深度」（intervention depth）為修改既有世界的程度排序，即一次修改需要保持一致的相互作用部分有多少，由改動一項屬性，到重構整個系統。研究在可執行的世界中驗證這套框架，例如 Minecraft 和 Terraria 等商業遊戲，每一次修改都能在運行中的遊戲裏檢驗。
-[^solo]: [Let Me Solo Her](https://en.wikipedia.org/wiki/Let_Me_Solo_Her)：《Elden Ring》玩家，2022 年因協助陌生玩家擊敗遊戲中最難的頭目之一 Malenia 而成名。
-[^axe]: GamesRadar+ 報道：[一位《Monster Hunter Rise》玩家花上數百小時打造同一把斬擊斧](https://www.gamesradar.com/why-one-monster-hunter-rise-player-is-spending-hundreds-of-hours-making-the-same-switch-axe/)。
-[^nozick]: Robert Nozick 在《Anarchy, State, and Utopia》（1974）中提出的[體驗機](https://en.wikipedia.org/wiki/Experience_machine)思想實驗。
-[^limbus]: 在《Limbus Company》（Project Moon，2023）中，「經驗罐頭」是一種只要吃下內容物，就能獲得自己從未有過的經驗的罐頭。在遊戲裏的 N 社，量產的經驗罐頭是日常娛樂：有人用它代替正餐，孩子在遊樂場吃罐頭而不是玩耍，觀眾坐在戲院裏各自吃着罐頭，而不是看電影。Dante 的筆記把這種依賴比作成癮。見 Limbus Company Wiki〈Dante's Notes〉中的 [Canned Experience](https://limbuscompany.wiki.gg/wiki/Dante%27s_Notes#Canned_Experience) 條目。
-[^quixote]: 塞萬提斯（Miguel de Cervantes）的[《堂吉訶德》](https://en.wikipedia.org/wiki/Don_Quixote)分上下兩部，於 1605 年和 1615 年出版，常被稱為第一部現代小說。年老的鄉紳吉哈諾讀了太多騎士小說，自稱「堂吉訶德」，在騎士早已消失的年代出門行俠。他把風車當成巨人衝鋒，出自上部第八章。
-[^commonknowledge]: 一件事成為[共同知識](https://plato.stanford.edu/entries/common-knowledge/)，是指人人都知道它，人人都知道人人都知道它，如此無限推下去。David Lewis（《Convention》，1969）與 Robert Aumann（1976）等人研究這個概念，用來解釋協調：人們的行動取決於他們預期別人知道甚麼、會做甚麼，而不只是自己私下相信甚麼。即使投資者私下判斷某位無名者更強，仍可能支持知名創辦人，因為其他人都認識她。
-[^carse]: James P. Carse，[《Finite and Infinite Games: A Vision of Life as Play and Possibility》](https://jamescarse.com/books/finite-and-infinite-games/)（1986）。全書開首寫道：「至少有兩種遊戲：一種可稱為有限，另一種可稱為無限。有限遊戲以勝出為目的，無限遊戲以延續遊戲為目的。」有限遊戲有固定的規則、公認的邊界和終點；在無限遊戲中，參與者可以改變規則，讓遊戲得以延續。
+[^weber]: 馬克斯·韋伯（Max Weber），[《以學術為志業》](https://en.wikipedia.org/wiki/Science_as_a_Vocation)，1917 年於慕尼黑發表的演講，1919 年出版（連結為英文頁面）。
+[^hoey]: 傑西·霍伊（Jesse Hoey）教授在加拿大滑鐵盧大學開設的[認知科學研究生研討課](https://cs.uwaterloo.ca/~jhoey/teaching/cogsci600/index.html)（英文頁面）。
+[^taleb]: 納西姆·塔雷伯（Nassim Nicholas Taleb），[《非對稱風險》](https://en.wikipedia.org/wiki/Skin_in_the_Game_(book))（英文原名 Skin in the Game，2018）。書名指「切身利害」：做決定的人應當親自承擔決定的後果。
+[^igm]: 出自 Max Ku 等人的論文[《世界編輯：在不同深度介入可執行的世界》](https://vinesmsuic.github.io/IGMWorld/)（2026；[論文預印本](https://arxiv.org/abs/2610.02331)，英文）。論文以「介入深度」為修改既有世界的程度排序，即一次修改需要保持一致的相互作用部分有多少，由改動一項屬性，到重構整個系統。研究在可執行的世界中驗證這套框架，例如《我的世界》（Minecraft）和《泰拉瑞亞》（Terraria）等商業遊戲，每一次修改都能在運行中的遊戲裏檢驗。
+[^solo]: [Let Me Solo Her](https://en.wikipedia.org/wiki/Let_Me_Solo_Her)（英文頁面）：《艾爾登法環》的一位玩家，2022 年因不斷協助陌生玩家擊敗遊戲中最難的頭目之一瑪蓮妮亞而成名。
+[^axe]: 遊戲媒體 GamesRadar+ 的報道：[一位《魔物獵人 崛起》玩家花上數百小時打造同一把斬擊斧](https://www.gamesradar.com/why-one-monster-hunter-rise-player-is-spending-hundreds-of-hours-making-the-same-switch-axe/)（英文）。
+[^nozick]: 哲學家諾齊克（Robert Nozick）在《無政府、國家與烏托邦》（1974）中提出的[體驗機](https://en.wikipedia.org/wiki/Experience_machine)思想實驗（連結為英文頁面）：假如有一部機器能讓你一生都感受到任何你想要的經歷，你會願意接上它，從此不再回到真實世界嗎？
+[^limbus]: 在韓國遊戲《邊獄公司》（Limbus Company，Project Moon 開發，2023）中，「經驗罐頭」是一種只要吃下內容物，就能獲得自己從未有過的經驗的罐頭。在遊戲裏的 N 社，量產的經驗罐頭是日常娛樂：有人用它代替正餐，孩子在遊樂場吃罐頭而不是玩耍，觀眾坐在戲院裏各自吃着罐頭，而不是看電影。角色但丁的筆記把這種依賴比作成癮。詳見遊戲維基「但丁筆記」中的[經驗罐頭](https://limbuscompany.wiki.gg/wiki/Dante%27s_Notes#Canned_Experience)條目（英文）。
+[^quixote]: 西班牙作家塞萬提斯的[《堂吉訶德》](https://en.wikipedia.org/wiki/Don_Quixote)（連結為英文頁面）分上下兩部，於 1605 年和 1615 年出版，常被稱為第一部現代小說。年老的鄉紳吉哈諾讀了太多騎士小說，自稱「堂吉訶德」，在騎士早已消失的年代出門行俠。他把風車當成巨人衝鋒，出自上部第八章。
+[^commonknowledge]: 一件事成為[共同知識](https://plato.stanford.edu/entries/common-knowledge/)（連結為英文頁面），是指人人都知道它，人人都知道人人都知道它，如此無限推下去。哲學家大衛·路易斯（David Lewis，《慣例》，1969）與經濟學家奧曼（Robert Aumann，1976）等人研究這個概念，用來解釋協調：人們的行動取決於他們預期別人知道甚麼、會做甚麼，而不只是自己私下相信甚麼。即使投資者私下判斷某位無名者更強，仍可能支持知名創辦人，因為其他人都認識她。
+[^carse]: 詹姆斯·卡斯（James P. Carse），[《有限與無限的遊戲》](https://jamescarse.com/books/finite-and-infinite-games/)（1986，連結為英文頁面）。全書開首寫道：「至少有兩種遊戲：一種可稱為有限，另一種可稱為無限。有限遊戲以勝出為目的，無限遊戲以延續遊戲為目的。」有限遊戲有固定的規則、公認的邊界和終點；在無限遊戲中，參與者可以改變規則，讓遊戲得以延續。
