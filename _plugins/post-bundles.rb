@@ -158,6 +158,8 @@ module Jekyll
         full = File.join(folder_path, rel)
         next if File.directory?(full) || skip.include?(full)
         next if File.basename(rel).start_with?(".", "_", "#") || rel.end_with?("~")
+        # Folders listed in post_bundle_exclude (e.g. xarticle/) stay in the repo but are not published.
+        next if Array(site.config["post_bundle_exclude"]).include?(rel.split("/").first)
 
         sub = File.dirname(rel)
         rel_dir = File.dirname(full).delete_prefix(site.source + "/")

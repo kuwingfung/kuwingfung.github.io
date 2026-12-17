@@ -232,6 +232,9 @@ exclude:
   - README.md
   - readme_preview/
   - vendor
+# Sub-folders of post folders that are kept in the repo but never published
+post_bundle_exclude:
+  - xarticle
 keep_files:
   - CNAME
   - .nojekyll
