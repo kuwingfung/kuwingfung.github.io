@@ -1,0 +1,61 @@
+{% comment %}
+  "Follow me" row at the bottom of writing posts: X, Threads, LinkedIn.
+  Handles come from _config.yml (x_username, threads_username, linkedin_username).
+{% endcomment %}
+{% assign is_zh = false %}
+{% if page.translation_en %}{% assign is_zh = true %}{% endif %}
+{% if site.x_username or site.threads_username or site.linkedin_username %}
+  <section class="post-follow" aria-label="{% if is_zh %}關注我{% else %}Follow me{% endif %}">
+    <p class="pf-text">{% if is_zh %}喜歡這篇文章？歡迎關注我，獲取更多文章與研究更新。{% else %}Enjoyed this? Follow me for more writing and research updates.{% endif %}</p>
+    <div class="pf-links">
+      {% if site.x_username %}
+        <a class="pf-btn" href="https://x.com/{{ site.x_username }}" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i><span>@{{ site.x_username }}</span></a>
+      {% endif %}
+      {% if site.threads_username %}
+        <a class="pf-btn" href="https://www.threads.net/@{{ site.threads_username }}" target="_blank" rel="noopener"><i class="fa-brands fa-threads"></i><span>@{{ site.threads_username }}</span></a>
+      {% endif %}
+      {% if site.linkedin_username %}
+        <a class="pf-btn" href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i><span>LinkedIn</span></a>
+      {% endif %}
+    </div>
+  </section>
+  <style>
+    .post-follow {
+      margin: 2rem 0 1.5rem;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 0.5rem;
+      text-align: center;
+    }
+    .post-follow .pf-text {
+      margin: 0 0 0.8rem;
+      font-size: 0.98rem;
+    }
+    .post-follow .pf-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+    .post-follow .pf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      color: var(--global-text-color);
+      text-decoration: none;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .post-follow .pf-btn:hover {
+      border-color: var(--global-theme-color);
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+    .post-follow .pf-btn i {
+      font-size: 1.05rem;
+    }
+  </style>
+{% endif %}

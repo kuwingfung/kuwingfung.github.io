@@ -123,6 +123,10 @@ layout: default
     {% include post-citation.liquid %}
   {% endif %}
 
+  {% if url_beginning == '/writing/' and page.follow != false %}
+    {% include post-follow.liquid %}
+  {% endif %}
+
   {% if page.related_publications %}
     <h2>References</h2>
     <div class="publications">
