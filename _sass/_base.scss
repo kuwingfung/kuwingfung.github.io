@@ -1700,10 +1700,13 @@ a.x-card {
     width: 2.6rem;
     height: 2.6rem;
     border-radius: 50%;
+    max-width: none;
+    flex: 0 0 2.6rem;
     object-fit: cover;
     margin: 0;
   }
   .x-card-who {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     line-height: 1.25;
@@ -1716,6 +1719,7 @@ a.x-card {
     margin-left: auto;
     width: 1.2rem;
     height: 1.2rem;
+    flex: 0 0 1.2rem;
     fill: var(--global-text-color);
   }
   .x-card-text {
@@ -1723,6 +1727,7 @@ a.x-card {
     margin: 0.8rem 0 0.7rem;
     font-size: 1.05rem;
     line-height: 1.45;
+    overflow-wrap: anywhere;
   }
   .x-card-foot {
     display: block;

@@ -102,7 +102,7 @@ AI 正在改變這個前提。當愈來愈多能力可以按需調用，決定�
 >
 > 經典的論文會改變你的思考方式，即使你早已忘記它的作者和方法。
 
-<a class="x-card" href="https://x.com/vinesmsuic/status/2111720619880702344" target="_blank" rel="noopener"><span class="x-card-head"><img class="x-card-avatar" src="/assets/img/profile.jpg" alt=""><span class="x-card-who"><strong>Max Ku</strong><span>@vinesmsuic</span></span><svg class="x-card-logo" viewBox="0 0 24 24" aria-label="X"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span><span class="x-card-text">An average paper wants you to believe.<br><br>A great paper wants you to understand.<br><br>A classic paper changes how you think, even if you have forgotten the authors and the methods.</span><span class="x-card-foot">2026 年 10 月 18 日 · 在 X 上查看</span></a>
+<a class="x-card" href="https://x.com/vinesmsuic/status/2111720619880702344" target="_blank" rel="noopener"><span class="x-card-head"><img class="x-card-avatar" src="/assets/img/profile.jpg" alt="" width="42" height="42"><span class="x-card-who"><strong>Max Ku</strong><span>@vinesmsuic</span></span><svg class="x-card-logo" width="20" height="20" viewBox="0 0 24 24" aria-label="X"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span><span class="x-card-text">An average paper wants you to believe.<br><br>A great paper wants you to understand.<br><br>A classic paper changes how you think, even if you have forgotten the authors and the methods.</span><span class="x-card-foot">2026 年 10 月 18 日 · 在 X 上查看</span></a>
 
 AI 時代或許只是把這種分離放大了。真正推動領域的工作，愈來愈不需要附着在創作者的名氣上，也能滲進世界並留下痕跡。
 
