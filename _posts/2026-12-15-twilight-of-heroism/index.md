@@ -38,6 +38,8 @@ All of these questions point to the same underlying tension: as civilization bec
 
 ## 1. The Twilight of Talent
 
+<aside class="section-overview" aria-label="In this section"><p class="so-label">In this section</p><p class="so-q"><span class="so-k">The question</span>When AI makes skills cheap to call on, can talent still be a ladder for people without money or connections?</p><p class="so-k">What it covers</p><ul><li>why research once felt heroic, and how compute and capital are reshaping it</li><li><em>Signal Migration</em>: what hiring falls back on when everyone looks alike on paper</li><li>the <em>Gatekeeper's Paradox</em>: more people can do the work, fewer decide who gets to</li><li>skills losing value faster than people can learn them</li></ul></aside>
+
 I've always felt that there is something heroic about scientific research. Doing a PhD can be a quiet heroic wager built on that ideal.
 
 You spend years digging into a hard problem nobody else cares about yet, putting time, income, and your career prospects on the line, betting that your ideas can cut through barriers of background and resources to reshape how a field thinks.
@@ -71,6 +73,8 @@ When skills depreciate faster than they can be accumulated, people may find that
 Heroism takes time to build, and the world may no longer wait for heroes to grow.
 
 ## 2. The Twilight of Fame
+
+<aside class="section-overview" aria-label="In this section"><p class="so-label">In this section</p><p class="so-q"><span class="so-k">The question</span>If attention is the new scarce resource, will fame stay the currency that opens doors?</p><p class="so-k">What it covers</p><ul><li>three eras, each defined by a different scarcity</li><li>the three jobs fame does: filtering information, coordinating people, and giving us someone to admire</li><li>three forces quietly eroding fame's monopoly</li><li>AI that discovers talent, and what it would cost our privacy</li></ul></aside>
 
 Lately, almost every researcher I talk to gives the same advice: share ideas more often on X, post half-baked prototypes, keep showing people what you are working on. Honestly, X yapping feels like a fucking second job. Having good research taste and constantly proving to the timeline that you have taste have split into two separate careers.
 
@@ -124,6 +128,8 @@ This is what I mean by the twilight of fame. Celebrities may still exist, but fa
 
 ## 3. The Twilight of Work
 
+<aside class="section-overview" aria-label="In this section"><p class="so-label">In this section</p><p class="so-q"><span class="so-k">The question</span>If people no longer need to work to survive, does that set us free or only keep us comfortable?</p><p class="so-k">What it covers</p><ul><li>why losing a job and not needing one are different conditions</li><li>two post-work futures that look alike in comfort but differ in power</li><li>why humans keep inventing scoreboards, from games to chess</li><li>heroism without an audience versus heroic experience without real consequences</li></ul></aside>
+
 I sometimes wonder: if over the next few years almost everyone loses their job, or simply no longer needs to work, could that eventually turn out to be a good thing? The transition years could bring economic shocks, social upheaval, and institutional friction. Yet if civilization no longer needs most human labor, could we build a freer way to live?
 
 Unemployment and not needing to work are two completely different conditions. Under today's institutions, losing a job is a personal crisis; mass job loss becomes a social one. The darkest stretch may be the gap where the market value of human labor drops while access to basic survival remains tied to employment. Seen this way, today's obsession with personal branding may partly be a symptom of institutional lag: as more people reach similar execution baselines while competing for limited roles, fame, connections, and credentials command an extra premium.
@@ -159,6 +165,8 @@ We need to distinguish between heroism without an audience and heroic experience
 If a handful of institutions control the compute, capital, and rules of the real world, harvesting real human experience to train their models while handing back bespoke, canned adventures where everyone gets to feel like a hero, is that an expansion of freedom, or a consolation prize for losing real-world power?
 
 ## 4. The Freedom to Change the World
+
+<aside class="section-overview" aria-label="In this section"><p class="so-label">In this section</p><p class="so-q"><span class="so-k">The question</span>What would it take for ordinary people to keep the power to change the shared world?</p><p class="so-k">What it covers</p><ul><li>five dimensions of agency, and why opening one does not open the rest</li><li>intervention depth: from changing a property to rewriting a whole system</li><li>small teams and guilds as the next vehicle for heroism</li><li>recognition, excellence, and agency, and why agency matters most</li><li>finite and infinite games</li></ul></aside>
 
 Talent, fame, and work are all ways through which humans acquire power. What may truly be worth preserving is what these things have always promised us: agency.
 
