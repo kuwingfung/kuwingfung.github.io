@@ -142,13 +142,17 @@ related_blog_posts:
   enabled: false # "Enjoy Reading This Article?" list under each post
   max_related: 5
 
-# Giscus comments (RECOMMENDED)
-# Follow instructions on https://giscus.app/ to setup for your repo to fill out the information below.
+# Show per-article Vercount page views on published Writing posts.
+writing_view_counts: true
+
+# Enable GitHub Discussions and install https://github.com/apps/giscus on this
+# repository. Choose an Announcements category at https://giscus.app/ and copy
+# the generated category ID below to enable Writing comments.
 giscus:
-  repo: # <your-github-user-name>/<your-github-repo-name>
-  repo_id: # leave empty or specify your repo_id (see https://giscus.app/)
-  category: Comments # name of the category under which discussions will be created
-  category_id: # leave empty or specify your category_id (see https://giscus.app/)
+  repo: kuwingfung/kuwingfung.github.io
+  repo_id: R_kgDOMHvcIw
+  category: Announcements # use the name of the category selected at giscus.app
+  category_id: DIC_kwDOMHvcI84DOcLo
   mapping: title # identify discussions by post title
   strict: 1 # use strict identification mode
   reactions_enabled: 1 # enable (1) or disable (0) emoji reactions

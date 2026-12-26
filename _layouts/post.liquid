@@ -13,6 +13,11 @@ layout: default
 {% endif %}
 
 {% assign url_beginning = page.url | slice: 0, 9 %}
+{% assign public_writing_post = false %}
+{% if url_beginning == '/writing/' and jekyll.environment == 'production' and site.serving != true and page.draft != true and page.show != false %}
+  {% assign public_writing_post = true %}
+  {% assign article_path = page.translation_en | default: page.url %}
+{% endif %}
 
 <div class="post"{% if page.lang %} lang="{{ page.lang }}"{% endif %}>
   {% if page.banner %}
@@ -61,6 +66,13 @@ layout: default
       {% if page.author and url_beginning != '/writing/' %}by {{ page.author }}{% endif %}
       {% if page.last_updated %}, last updated in {{ page.last_updated | date: '%B %d, %Y' }}{% endif %}
       {% if page.meta %}• {{ page.meta }}{% endif %}
+      {% if public_writing_post and site.writing_view_counts and page.view_count != false %}
+        <span id="post-view-count" data-article-url="{{ article_path | absolute_url | escape }}" hidden>
+          <span aria-hidden="true"> · </span>
+          <span data-view-count-label lang="{{ page.lang | default: 'en' | escape }}"></span>
+        </span>
+        <script defer src="{{ '/assets/js/post-view-count.js' | relative_url | bust_file_cache }}"></script>
+      {% endif %}
     </p>
     <p class="post-tags">
       {% if url_beginning == '/writing/' %}
@@ -143,7 +155,12 @@ layout: default
   {% if site.disqus_shortname and page.disqus_comments %}
     {% include disqus.liquid %}
   {% endif %}
-  {% if site.giscus and page.giscus_comments %}
+  {% if public_writing_post and page.giscus_comments != false and site.giscus.repo and site.giscus.repo_id and site.giscus.category_id %}
+    <section class="mt-4" aria-labelledby="post-comments-heading">
+      <h2 id="post-comments-heading">{% if page.translation_en %}留言{% else %}Comments{% endif %}</h2>
+      {% include giscus.liquid term=article_path %}
+    </section>
+  {% elsif url_beginning != '/writing/' and site.giscus and page.giscus_comments %}
     {% include giscus.liquid %}
   {% endif %}
 </div>
