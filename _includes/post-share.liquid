@@ -1,0 +1,79 @@
+{% assign share_page_url = page.url | replace: 'index.html', '' | absolute_url %}
+{% assign share_page_title = page.title | strip_html %}
+{% assign share_url = share_page_url | url_encode %}
+{% assign share_title = share_page_title | url_encode %}
+{% if page.translation_en %}
+  {% assign share_label = '分享文章' %}
+  {% assign share_prefix = '分享到 ' %}
+  {% assign share_more = '更多分享選項' %}
+  {% assign share_copy = '複製連結' %}
+  {% assign share_copied = '已複製連結' %}
+  {% assign share_address = '文章網址' %}
+{% else %}
+  {% assign share_label = 'Share this article' %}
+  {% assign share_prefix = 'Share on ' %}
+  {% assign share_more = 'More sharing options' %}
+  {% assign share_copy = 'Copy link' %}
+  {% assign share_copied = 'Link copied' %}
+  {% assign share_address = 'Article URL' %}
+{% endif %}
+<nav class="post-share d-flex flex-wrap mt-4" aria-label="{{ share_label }}">
+  <a
+    class="btn btn-sm btn-outline-secondary rounded-pill mt-0 ml-0 mr-2 mb-2"
+    href="https://twitter.com/intent/tweet?text={{ share_title }}&amp;url={{ share_url }}"
+    target="_blank"
+    rel="noopener"
+  >
+    <i class="fa-brands fa-x-twitter mr-1" aria-hidden="true"></i>
+    {{ share_prefix }}X
+  </a>
+  <a
+    class="btn btn-sm btn-outline-secondary rounded-pill mt-0 ml-0 mr-2 mb-2"
+    href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}"
+    target="_blank"
+    rel="noopener"
+  >
+    <i class="fa-brands fa-linkedin mr-1" aria-hidden="true"></i>
+    {{ share_prefix }}LinkedIn
+  </a>
+  <a
+    class="btn btn-sm btn-outline-secondary rounded-pill mt-0 ml-0 mr-2 mb-2"
+    href="https://www.threads.com/intent/post?text={{ share_title }}&amp;url={{ share_url }}"
+    target="_blank"
+    rel="noopener"
+  >
+    <i class="fa-brands fa-threads mr-1" aria-hidden="true"></i>
+    {{ share_prefix }}Threads
+  </a>
+  <a
+    class="btn btn-sm btn-outline-secondary rounded-pill mt-0 ml-0 mr-2 mb-2"
+    href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}"
+    target="_blank"
+    rel="noopener"
+  >
+    <i class="fa-brands fa-facebook mr-1" aria-hidden="true"></i>
+    {{ share_prefix }}Facebook
+  </a>
+  <button
+    id="post-share-more"
+    class="btn btn-sm btn-outline-secondary rounded-pill mt-0 ml-0 mr-2 mb-2"
+    type="button"
+    data-share-title="{{ share_page_title | escape }}"
+    data-copy-label="{{ share_copy }}"
+    data-copied-label="{{ share_copied }}"
+    hidden
+  >
+    <span>{{ share_more }}</span>
+  </button>
+</nav>
+<input
+  id="post-share-address"
+  class="form-control form-control-sm"
+  type="url"
+  value="{{ share_page_url | escape }}"
+  aria-label="{{ share_address }}"
+  readonly
+  hidden
+>
+<div id="post-share-status" class="small" role="status"></div>
+<script defer src="{{ '/assets/js/post-share.js' | relative_url | bust_file_cache }}"></script>

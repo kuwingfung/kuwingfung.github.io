@@ -67,7 +67,14 @@ layout: default
       {% if page.last_updated %}, last updated in {{ page.last_updated | date: '%B %d, %Y' }}{% endif %}
       {% if page.meta %}• {{ page.meta }}{% endif %}
       {% if public_writing_post and site.writing_view_counts and page.view_count != false %}
-        <span id="post-view-count" data-article-url="{{ article_path | absolute_url | escape }}" hidden>
+        <span
+          id="post-view-count"
+          data-article-url="{{ article_path | absolute_url | escape }}"
+          {% if page.threads_discussion.metrics.views %}
+            data-threads-views="{{ page.threads_discussion.metrics.views | jsonify | escape }}"
+          {% endif %}
+          hidden
+        >
           <span aria-hidden="true"> · </span>
           <span data-view-count-label lang="{{ page.lang | default: 'en' | escape }}"></span>
         </span>
@@ -133,6 +140,10 @@ layout: default
 
   {% if page.citation != false and url_beginning == '/writing/' %}
     {% include post-citation.liquid %}
+  {% endif %}
+
+  {% if public_writing_post %}
+    {% include post-share.liquid %}
   {% endif %}
 
   {% if url_beginning == '/writing/' and page.follow != false %}

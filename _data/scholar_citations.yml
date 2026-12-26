@@ -1,24 +1,24 @@
 # Google Scholar citation counts, written by _plugins/google-scholar-citations.rb
 # on a build that could reach Scholar. Used when Scholar blocks the build (CI).
 ---
-updated: '2026-12-15'
+updated: '2026-12-26'
 counts:
-  0EnyYjriUFMC: 75
-  2osOgNQ5qMEC: 109
-  3fE2CSJIrl8C: 10
-  5nxA0vEk-isC: 11
-  IjCSPb-OGe4C: 371
+  0EnyYjriUFMC: 82
+  2osOgNQ5qMEC: 111
+  3fE2CSJIrl8C: 13
+  5nxA0vEk-isC: 12
+  IjCSPb-OGe4C: 384
   R3hNpaxXUhUC: 2
-  Se3iqnhoufwC: 62
+  Se3iqnhoufwC: 64
   UebtZRa9Y70C: 0
-  W7OEmFMy1HYC: 293
-  Y0pCki6q_DkC: 120
+  W7OEmFMy1HYC: 310
+  Y0pCki6q_DkC: 124
   YsMSGLbcyi4C: 0
-  _Qo2XoVZTnwC: 0
-  d1gkVwhDpl0C: 352
-  e5wmG9Sq2KIC: 0
-  qjMakFHDy7sC: 297
-  u-x6o8ySG0sC: 65
+  _Qo2XoVZTnwC: 1
+  d1gkVwhDpl0C: 359
+  e5wmG9Sq2KIC: 1
+  qjMakFHDy7sC: 310
+  u-x6o8ySG0sC: 69
   u5HHmVD_uO8C: 8
-  ufrVoPGSRksC: 288
-  zYLM7Y9cAGgC: 3205
+  ufrVoPGSRksC: 295
+  zYLM7Y9cAGgC: 3310

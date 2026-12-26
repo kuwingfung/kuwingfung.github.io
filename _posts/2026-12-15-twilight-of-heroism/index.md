@@ -14,6 +14,11 @@ thumbnail: img/thumbnail.jpg
 thumbnail_alt: Don Quixote caught on a windmill sail while Sancho Panza looks on
 banner: img/banner.jpg
 banner_caption: Gustave Doré, *Don Quixote* (1863), Part I, Chapter 8. Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Don_Quijote_Illustration_by_Gustave_Dore_VII.jpg).
+threads_discussion:
+  url: https://www.threads.com/@kwfmax_/post/DhC2luHllM4
+  as_of: '2026-12-26'
+  metrics:
+    views: 5105
 ---
 
 AI is giving more people the ability to change the world, but not necessarily the power to do so.
